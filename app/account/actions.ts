@@ -1,8 +1,12 @@
 "use server";
 import { redirect } from "next/navigation";
+import { cookies } from "next/headers";
+import { createSession, SESSION_COOKIE, SESSION_DAYS } from "@/lib/session";
+import { sendVerification } from "@/lib/verify-email";
+import { site } from "@/content/site";
 import { revalidatePath } from "next/cache";
 import { db } from "@/lib/db";
-import { currentUser, logActivity } from "@/lib/accounts";
+import { currentUser, logActivity, overLimit } from "@/lib/accounts";
 import { hashPassword } from "@/lib/password";
 import { isFrequency, cleanTopics, newToken, frequencyLabel, topicLabel } from "@/lib/newsletter";
 import { getEvent } from "@/lib/events";
@@ -10,6 +14,8 @@ import { getEvent } from "@/lib/events";
 const str = (fd: FormData, k: string) => { const v = fd.get(k); return typeof v === "string" ? v.trim() : ""; };
 const back = (tab: string, msg: string): never => redirect(`/account?tab=${tab}&msg=${encodeURIComponent(msg)}`);
 async function me() { const u = await currentUser(); if (!u) redirect("/signin?next=/account"); return u!; }
+/** Only an owner who confirmed the address may act on what is tied to it. */
+async function verifiedMe() { const u = await me(); if (!u.emailVerifiedAt && u.role !== "admin") back("events", "Please confirm your email address first — use the link we sent you."); return u; }
 async function myReg(id: string, email: string) {
   const r = await db.registration.findUnique({ where: { id } });
   return r && r.email.toLowerCase() === email ? r : null;
@@ -18,7 +24,7 @@ const eventName = async (slug: string) => { const e = await getEvent(slug, { inc
 
 /** Ask for a cancellation (paid) or withdraw a pending request / enquiry. */
 export async function cancelRegistration(fd: FormData) {
-  const u = await me();
+  const u = await verifiedMe();
   const r = await myReg(str(fd, "id"), u.email);
   if (!r || r.status === "CANCELLED") back("events", "That registration can’t be changed.");
   const name = await eventName(r!.eventSlug);
@@ -33,7 +39,7 @@ export async function cancelRegistration(fd: FormData) {
 }
 
 export async function transferRegistration(fd: FormData) {
-  const u = await me();
+  const u = await verifiedMe();
   const r = await myReg(str(fd, "id"), u.email);
   const name = str(fd, "name"), email = str(fd, "email").toLowerCase();
   if (!r || r.status !== "PAID") back("events", "Only paid passes can be transferred.");
@@ -44,7 +50,7 @@ export async function transferRegistration(fd: FormData) {
 }
 
 export async function withdrawRequest(fd: FormData) {
-  const u = await me();
+  const u = await verifiedMe();
   const r = await myReg(str(fd, "id"), u.email);
   if (!r) back("events", "That registration can’t be changed.");
   await db.registration.update({ where: { id: r!.id }, data: { requestType: null, requestedAt: null, transferTo: undefined } });
@@ -54,7 +60,7 @@ export async function withdrawRequest(fd: FormData) {
 
 /** Newsletter: subscribe / save / unsubscribe. Signed-in members are confirmed straight away (their email is verified by the account). */
 export async function saveNewsletter(fd: FormData) {
-  const u = await me();
+  const u = await verifiedMe();
   const intent = str(fd, "intent");
   const sub = await db.subscriber.findUnique({ where: { email: u.email } });
   if (intent === "unsubscribe") {
@@ -89,7 +95,9 @@ export async function changePassword(fd: FormData) {
   const u = await me();
   const pw = String(fd.get("password") ?? "");
   if (pw.length < 10) back("profile", "Choose a password of at least 10 characters.");
-  await db.member.update({ where: { id: u.id }, data: { passwordHash: await hashPassword(pw) } });
+  const m = await db.member.update({ where: { id: u.id }, data: { passwordHash: await hashPassword(pw), sessionVersion: { increment: 1 } } });
+  // Every other device is signed out; this one gets a fresh session.
+  (await cookies()).set(SESSION_COOKIE, await createSession(u.email, u.role, m.sessionVersion), { httpOnly: true, secure: site.url.startsWith("https:"), sameSite: "lax", path: "/", maxAge: SESSION_DAYS * 86400 });
   await logActivity(u.email, "Changed password");
   back("profile", "Password changed.");
 }
@@ -101,4 +109,13 @@ export async function deleteAccount() {
   await db.member.delete({ where: { id: u.id } });
   await db.activity.deleteMany({ where: { email: u.email } });
   redirect("/api/auth/logout-get");
+}
+
+/** Sends the email-confirmation link again (at most every few minutes). */
+export async function resendVerification() {
+  const u = await me();
+  if (u.emailVerifiedAt) back("events", "Your email address is already confirmed.");
+  if (await overLimit(`verify:${u.email}`, 3, 60 * 60_000)) back("events", "We’ve sent several links already — please check your inbox and spam folder.");
+  await sendVerification(u.email, u.name);
+  back("events", `We sent a new confirmation link to ${u.email}.`);
 }

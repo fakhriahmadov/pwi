@@ -2,9 +2,12 @@ import { NextResponse } from "next/server";
 import { revalidatePath } from "next/cache";
 import { db } from "@/lib/db";
 import { deleteImage } from "@/lib/media";
+import { adminFromRequest } from "@/lib/accounts";
 
 /** Publish / unpublish / gate / ungate / delete (plain form posts from the reports page). */
 export async function POST(req: Request, { params }: { params: Promise<{ id: string }> }) {
+  const admin = await adminFromRequest(req);
+  if (admin instanceof Response) return admin;
   const { id } = await params;
   const action = String((await req.formData()).get("action") ?? "");
   const r = await db.report.findUnique({ where: { id } });

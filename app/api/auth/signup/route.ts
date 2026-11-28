@@ -4,7 +4,8 @@ import { db, dbConfigured } from "@/lib/db";
 import { hashPassword } from "@/lib/password";
 import { withSession } from "@/lib/auth-response";
 import { isAdminEmail } from "@/lib/session";
-import { logActivity } from "@/lib/accounts";
+import { logActivity, overLimit, clientIp } from "@/lib/accounts";
+import { sendVerification } from "@/lib/verify-email";
 import { fail, parseBody, rateLimited } from "@/lib/http";
 import { newToken, sendConfirmation } from "@/lib/newsletter";
 
@@ -22,11 +23,14 @@ export async function POST(req: Request) {
   if (error) return error;
   if (!dbConfigured() || !process.env.AUTH_SECRET) return fail("Accounts aren't available yet.", 503);
   const email = data!.email.toLowerCase();
+  if (await overLimit(`signup:ip:${clientIp(req)}`, 10, 60 * 60_000)) return fail("Too many attempts. Please try again later.", 429);
   if (isAdminEmail(email)) return fail("This address already has an account. Sign in instead.", 409);
   const exists = await db.member.findUnique({ where: { email } });
   if (exists) return fail("There’s already an account for this address. Sign in instead, or email yourself a sign-in link.", 409);
   await db.member.create({ data: { email, name: data!.name, passwordHash: await hashPassword(data!.password), method: "password", lastSignIn: new Date() } });
   await logActivity(email, "Created an account");
+  // Nothing tied to this address (registrations, tickets) is shown until its owner clicks the link.
+  await sendVerification(email, data!.name);
   if (data!.newsletter) {
     const sub = await db.subscriber.findUnique({ where: { email } });
     if (!sub?.confirmedAt || sub.unsubscribed) {
@@ -36,5 +40,5 @@ export async function POST(req: Request) {
       await logActivity(email, "Asked for the monthly newsletter (confirmation email sent)");
     }
   }
-  return withSession(NextResponse.json({ ok: true, redirect: "/account" }), email, req, "member");
+  return withSession(NextResponse.json({ ok: true, redirect: "/account?confirm=1" }), email, req, "member");
 }

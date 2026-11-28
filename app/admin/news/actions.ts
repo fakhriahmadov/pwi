@@ -2,7 +2,7 @@
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { db } from "@/lib/db";
-import { currentUser } from "@/lib/accounts";
+import { requireAdmin, currentUser } from "@/lib/accounts";
 import { gatherNews, REGIONS, TOPICS } from "@/lib/news";
 import { draftStories, aiConfigured, BUDGETS, compareModels } from "@/lib/news-ai";
 import { slugify } from "@/lib/markdown";
@@ -51,13 +51,18 @@ async function storyAction(fd: FormData, act: "publish" | "save" | "dismiss" | "
   refresh(s.slug);
   back(fd, act === "publish" ? "Published — it’s on the homepage and in All news." : act === "dismiss" ? "Dismissed." : act === "restore" ? "Moved back to drafts." : "Saved.");
 }
-export async function publishStory(fd: FormData) { await storyAction(fd, "publish"); }
-export async function saveStory(fd: FormData) { await storyAction(fd, "save"); }
-export async function dismissStory(fd: FormData) { await storyAction(fd, "dismiss"); }
-export async function restoreStory(fd: FormData) { await storyAction(fd, "restore"); }
+export async function publishStory(fd: FormData) {
+  await requireAdmin(); await storyAction(fd, "publish"); }
+export async function saveStory(fd: FormData) {
+  await requireAdmin(); await storyAction(fd, "save"); }
+export async function dismissStory(fd: FormData) {
+  await requireAdmin(); await storyAction(fd, "dismiss"); }
+export async function restoreStory(fd: FormData) {
+  await requireAdmin(); await storyAction(fd, "restore"); }
 
 /** An editor writes a story by hand (no AI needed). It starts as a draft. */
 export async function createStory(fd: FormData) {
+  await requireAdmin();
   await admin();
   const f = fields(fd);
   if (!f.title || !f.body) back(fd, "Please add at least a headline and the story text.");
@@ -70,6 +75,7 @@ export async function createStory(fd: FormData) {
 
 /** Gather headlines now, then have AI draft stories from them. */
 export async function fetchNow(fd: FormData) {
+  await requireAdmin();
   await admin();
   const g = await gatherNews();
   if (g.failed === g.feeds) back(fd, "Couldn’t reach the news feeds just now. Please try again in a minute.");
@@ -81,6 +87,7 @@ export async function fetchNow(fd: FormData) {
 
 /** One-off: draft one region with Haiku and with Opus from the same headlines, to compare quality. */
 export async function runComparison(fd: FormData) {
+  await requireAdmin();
   await admin();
   if (!aiConfigured()) back(fd, "Add ANTHROPIC_API_KEY in Vercel first.");
   const region = String(fd.get("region") || "");
@@ -95,6 +102,7 @@ export async function runComparison(fd: FormData) {
 
 /** Change the daily AI budget for news drafting. */
 export async function setBudget(fd: FormData) {
+  await requireAdmin();
   await admin();
   const v = Number(fd.get("budget"));
   if (!BUDGETS.includes(v)) back(fd, "Please choose one of the budgets in the list.");

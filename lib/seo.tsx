@@ -38,7 +38,8 @@ export function JsonLd({ data }: { data: object | object[] }) {
 
 /** "2027-06-11" + "09:00" + "Europe/Madrid" → "2027-06-11T09:00:00+02:00" (Google wants the event's own offset). */
 export function isoInZone(date: string, time: string | undefined, tz: string | undefined) {
-  if (!time) return date;
+  time = time?.trim();
+  if (!time || !/^\d{1,2}:\d{2}$/.test(time)) return date;
   const [h, m] = time.split(":").map(Number);
   const guess = new Date(`${date}T${String(h).padStart(2, "0")}:${String(m || 0).padStart(2, "0")}:00Z`);
   try {

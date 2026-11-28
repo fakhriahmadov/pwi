@@ -53,7 +53,7 @@ export function NewsRow({ n, when, whenIcon = "clock" }: { n: Card; when: string
       </span>
       <span className="news-side">
         {n.figure && <span className="news-fig">{n.figure}</span>}
-        <span className="news-meta">{n.sourceCount > 0 && <span className="news-src">{n.sourceCount} {n.sourceCount === 1 ? "source" : "sources"}</span>}{when && <span className="news-when"><NewsIcon name={whenIcon} size={13} />{when}</span>}<Reads n={n.reads} /></span>
+        <span className="news-meta">{n.sourceCount > 0 && <span className="news-src">{n.sourceCount} {n.sourceCount === 1 ? "source" : "sources"}</span>}{when && <span className="news-when" suppressHydrationWarning><NewsIcon name={whenIcon} size={13} />{when}</span>}<Reads n={n.reads} /></span>
       </span>
     </li>
   );

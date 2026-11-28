@@ -12,6 +12,8 @@ export async function GET(_req: Request, { params }: { params: Promise<{ id: str
       // Each upload gets a new id, so the file at this URL never changes.
       "cache-control": "public, max-age=31536000, immutable",
       "x-content-type-options": "nosniff",
+      // An SVG (or anything that isn't a plain image or PDF) opened directly is a sandboxed document: no scripts, no access to the site.
+      ...(/^(image\/(png|jpe?g|gif|webp|avif)|application\/pdf)$/.test(m.mime) ? {} : { "content-security-policy": "default-src 'none'; img-src 'self' data:; style-src 'unsafe-inline'; sandbox" }),
     },
   });
 }

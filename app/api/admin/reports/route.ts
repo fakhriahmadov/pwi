@@ -2,9 +2,12 @@ import { revalidatePath } from "next/cache";
 import { db } from "@/lib/db";
 import { storePdf, UploadError } from "@/lib/media";
 import { fail, ok } from "@/lib/http";
+import { adminFromRequest } from "@/lib/accounts";
 
 /** Upload a new report (multipart form). Starts as a draft. */
 export async function POST(req: Request) {
+  const admin = await adminFromRequest(req);
+  if (admin instanceof Response) return admin;
   try {
     const fd = await req.formData();
     const title = String(fd.get("title") ?? "").trim();

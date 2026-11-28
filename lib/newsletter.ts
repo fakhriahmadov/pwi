@@ -68,21 +68,25 @@ export async function buildDraft(freq: Frequency, today = todayISO()): Promise<D
   const dueDate = currentDue(freq, today);
   const label = frequencyLabel(freq);
   const issue = dbConfigured() ? await db.newsletterIssue.findUnique({ where: { frequency_dueDate: { frequency: freq, dueDate } } }).catch(() => null) : null;
+  // Skipped editions don't count: their items roll over into this one.
   const lastSent = dbConfigured()
-    ? await db.newsletterIssue.findFirst({ where: { frequency: freq, status: { in: ["sent", "skipped"] }, dueDate: { lt: dueDate } }, orderBy: { dueDate: "desc" } }).catch(() => null)
+    ? await db.newsletterIssue.findFirst({ where: { frequency: freq, status: "sent", dueDate: { lt: dueDate } }, orderBy: { dueDate: "desc" } }).catch(() => null)
     : null;
-  const since = lastSent?.dueDate ?? previousDue(freq, dueDate);
+  // Start from the day the last edition actually went out (it may have included items dated after its due date)…
+  const since = lastSent ? iso(lastSent.sentAt ?? new Date(`${lastSent.dueDate}T00:00:00Z`)) : previousDue(freq, dueDate);
+  // …and never repeat anything that edition already carried.
+  const already = new Set(Array.isArray(lastSent?.items) ? (lastSent!.items as unknown as Item[]).map((i) => i.key) : []);
 
   const items: Item[] = [];
   if (issue?.status === "sent" && Array.isArray(issue.items)) {
     items.push(...(issue.items as unknown as Item[]));
   } else {
     for (const a of await getArticles())
-      if (a.date > since && a.date <= today)
+      if ((lastSent ? a.date >= since : a.date > since) && a.date <= today && !already.has(`article:${a.slug}`))
         items.push({ key: `article:${a.slug}`, topic: "insights", label: "Article", title: a.title, sub: `${a.topic} · ${longDate(a.date)}`, text: a.excerpt, url: `${site.url}/insights/${a.slug}` });
 
     const lastUpload = dbConfigured() ? await db.dataUpload.findFirst({ orderBy: { createdAt: "desc" } }).catch(() => null) : null;
-    if (lastUpload && iso(lastUpload.createdAt) > since) {
+    if (lastUpload && iso(lastUpload.createdAt) > since && !already.has(`indexes:${iso(lastUpload.createdAt)}`)) {
       const idx = await getPublishedIndexes();
       const f = featuredIndex(idx);
       if (f?.result.latest)
@@ -145,6 +149,16 @@ export async function sendEdition(freq: Frequency, by: string | null): Promise<{
   const d = await buildDraft(freq);
   if (d.status !== "draft") throw new Error("This edition has already been " + d.status + ".");
   const items = d.items.filter((i) => !d.excluded.includes(i.key));
+  // Claim the edition first, so a double click or a retry can't send it twice.
+  const key = { frequency_dueDate: { frequency: freq, dueDate: d.dueDate } };
+  const existing = await db.newsletterIssue.findUnique({ where: key });
+  if (existing) {
+    const claimed = await db.newsletterIssue.updateMany({ where: { id: existing.id, status: "draft" }, data: { status: "sending" } });
+    if (claimed.count !== 1) throw new Error("This edition is already being sent.");
+  } else {
+    try { await db.newsletterIssue.create({ data: { frequency: freq, dueDate: d.dueDate, status: "sending", subject: d.subject, intro: d.intro, excluded: d.excluded, by } }); }
+    catch { throw new Error("This edition is already being sent."); }
+  }
   const subs = await db.subscriber.findMany({ where: { frequency: freq, confirmedAt: { not: null }, unsubscribed: false } });
   let sent = 0;
   for (const s of subs) {
@@ -152,8 +166,8 @@ export async function sendEdition(freq: Frequency, by: string | null): Promise<{
     if (!mine.length) continue;
     let token = s.manageToken;
     if (!token) { token = newToken(); await db.subscriber.update({ where: { id: s.id }, data: { manageToken: token } }); }
-    await sendMail({ to: s.email, subject: d.subject, html: renderDigest(d, mine, token), headers: { "List-Unsubscribe": `<${unsubscribeUrl(token)}>`, "List-Unsubscribe-Post": "List-Unsubscribe=One-Click" } });
-    sent++;
+    const delivered = await sendMail({ to: s.email, subject: d.subject, html: renderDigest(d, mine, token), headers: { "List-Unsubscribe": `<${unsubscribeUrl(token)}>`, "List-Unsubscribe-Post": "List-Unsubscribe=One-Click" } });
+    if (delivered) sent++;
   }
   await db.newsletterIssue.upsert({
     where: { frequency_dueDate: { frequency: freq, dueDate: d.dueDate } },

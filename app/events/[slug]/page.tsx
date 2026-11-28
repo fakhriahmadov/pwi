@@ -73,7 +73,7 @@ export default async function EventPage({ params }: P) {
     location: { "@type": "Place", name: e.venue || e.city, address: { "@type": "PostalAddress", streetAddress: addr[0] || undefined, postalCode: postal?.[1], addressLocality: postal?.[2] || e.city, addressCountry: countryOf(e.timezone) } },
     organizer: { "@id": orgId }, url: abs(`/events/${e.slug}`), inLanguage: "en-GB",
     ...(isPast(e) || e.registration === "closed" ? {} : { offers: { "@type": "Offer", url: regUrl, availability: "https://schema.org/InStock", ...(e.registration === "approval" ? { description: "By invitation — every request is reviewed" } : {}) } }),
-    ...(e.programme?.length ? { subEvent: e.programme.filter((x) => !x.isBreak && !x.isExtra).map((x) => ({ "@type": "Event", name: x.title, ...(x.detail ? { description: x.detail } : {}), startDate: isoInZone(e.date, x.time?.split("–")[0], e.timezone), endDate: isoInZone(e.date, x.time?.split("–")[1] || x.time?.split("–")[0], e.timezone), location: { "@type": "Place", name: e.venue || e.city } })) } : {}),
+    ...(e.programme?.length ? { subEvent: e.programme.filter((x) => !x.isBreak && !x.isExtra).map((x) => ({ "@type": "Event", name: x.title, ...(x.detail ? { description: x.detail } : {}), startDate: isoInZone(e.date, x.time?.split(/[–-]/)[0], e.timezone), endDate: isoInZone(e.date, x.time?.split(/[–-]/)[1] || x.time?.split(/[–-]/)[0], e.timezone), location: { "@type": "Place", name: e.venue || e.city } })) } : {}),
   }, breadcrumbLd([["Home", "/"], ["Events", "/events"], [`${e.series} ${e.city}`, `/events/${e.slug}`]])];
 
   return (

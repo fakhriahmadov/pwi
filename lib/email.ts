@@ -10,7 +10,8 @@ type Mail = { to: string; subject: string; html: string; attachments?: { filenam
  * Resend still works if RESEND_API_KEY is set instead. With neither, it only logs, so local development works.
  */
 let smtp: ReturnType<typeof nodemailer.createTransport> | null = null;
-export async function sendMail(m: Mail) {
+/** Returns true when the email was handed to the mail server. */
+export async function sendMail(m: Mail): Promise<boolean> {
   const user = process.env.SMTP_USER, pass = process.env.SMTP_PASS?.replace(/\s+/g, "");
   if (user && pass) {
     smtp ??= nodemailer.createTransport({ host: process.env.SMTP_HOST || "smtp.gmail.com", port: Number(process.env.SMTP_PORT) || 465, secure: (Number(process.env.SMTP_PORT) || 465) === 465, auth: { user, pass } });
@@ -22,13 +23,14 @@ export async function sendMail(m: Mail) {
       });
     } catch (e) {
       console.error("[email] send failed", e instanceof Error ? e.message : e);
+      return false;
     }
-    return;
+    return true;
   }
   const key = process.env.RESEND_API_KEY;
   if (!key) {
     console.info(`[email:dev] to=${m.to} subject="${m.subject}"`);
-    return;
+    return false;
   }
   const resend = new Resend(key);
   const { error } = await resend.emails.send({
@@ -40,6 +42,7 @@ export async function sendMail(m: Mail) {
     headers: m.headers,
   });
   if (error) console.error("[email] send failed", error);
+  return !error;
 }
 
 export const inbox = () => process.env.CONTACT_INBOX || site.email;

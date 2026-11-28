@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { db } from "@/lib/db";
 import { createSession, sha256, SESSION_COOKIE, SESSION_DAYS } from "@/lib/session";
-import { ensureMember, roleOf } from "@/lib/accounts";
+import { ensureMember, roleOf, markVerified } from "@/lib/accounts";
 import { safeNext } from "@/lib/auth-response";
 
 export async function GET(req: Request) {
@@ -18,9 +18,10 @@ export async function GET(req: Request) {
   if (claimed.count !== 1) return bad();
 
   const role = roleOf(member);
-  await db.member.update({ where: { id: member.id }, data: { lastSignIn: new Date(), method: "link" } });
+  await markVerified(member);
+  const fresh = await db.member.update({ where: { id: member.id }, data: { lastSignIn: new Date(), method: "link" } });
   const res = NextResponse.redirect(new URL(safeNext(next, role), url));
-  res.cookies.set(SESSION_COOKIE, await createSession(row.email, role), {
+  res.cookies.set(SESSION_COOKIE, await createSession(row.email, role, fresh.sessionVersion), {
     httpOnly: true, secure: url.protocol === "https:", sameSite: "lax", path: "/", maxAge: SESSION_DAYS * 86400,
   });
   return res;

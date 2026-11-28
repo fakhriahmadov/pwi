@@ -138,6 +138,12 @@ if (!process.env.DATABASE_URL) {
       } else console.log(`[data-updates] ${u.id}: ${u.slug} not in the database (the event file is used) — nothing to change.`);
       await db.contentBlock.create({ data: { key, published: { appliedAt: new Date().toISOString() }, updatedBy: "deploy" } });
     }
+    // Email confirmation started in Nov 2026: accounts that already existed keep seeing their registrations.
+    if (!(await db.contentBlock.findUnique({ where: { key: "data-update:members-verified-2026-11" } }))) {
+      const r = await db.member.updateMany({ where: { emailVerifiedAt: null }, data: { emailVerifiedAt: new Date() } });
+      await db.contentBlock.create({ data: { key: "data-update:members-verified-2026-11", published: { appliedAt: new Date().toISOString(), members: r.count }, updatedBy: "deploy" } });
+      console.log(`[data-updates] members-verified-2026-11: ${r.count} existing accounts marked as confirmed.`);
+    }
     for (const slug of ARTICLES) {
       if (await db.article.findUnique({ where: { slug } })) { console.log(`[data-updates] article ${slug}: already in Admin → Insights.`); continue; }
       const file = `content/articles/${slug}.md`;

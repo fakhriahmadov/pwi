@@ -2,7 +2,7 @@ import crypto from "node:crypto";
 import { z } from "zod";
 import { db, dbConfigured } from "@/lib/db";
 import { sha256 } from "@/lib/session";
-import { ensureMember } from "@/lib/accounts";
+import { ensureMember, overLimit, clientIp } from "@/lib/accounts";
 import { sendMail, layout } from "@/lib/email";
 import { fail, ok, parseBody, rateLimited } from "@/lib/http";
 import { site } from "@/content/site";
@@ -16,6 +16,7 @@ export async function POST(req: Request) {
   if (error) return error;
   if (!dbConfigured() || !process.env.AUTH_SECRET) return fail("Sign-in isn't configured yet (DATABASE_URL and AUTH_SECRET).", 503);
   const email = data!.email.toLowerCase();
+  if ((await overLimit(`link:ip:${clientIp(req)}`, 20)) || (await overLimit(`link:email:${email}`, 5))) return ok({ message: SAME });
   // Same answer whether or not the address is an admin, so nobody can probe the list.
   const member = await ensureMember(email);
   if (!member || member.status !== "active") return ok({ message: SAME });
@@ -24,7 +25,8 @@ export async function POST(req: Request) {
   await db.loginToken.create({ data: { email, tokenHash: await sha256(token), expiresAt: new Date(Date.now() + 15 * 60_000) } });
   const next = data!.next && /^\/(admin|account|investors)/.test(data!.next) ? data!.next : "";
   const link = `${site.url}/api/auth/verify?token=${token}&next=${encodeURIComponent(next)}`;
-  if (!process.env.RESEND_API_KEY) console.info(`[auth:dev] sign-in link for ${email}: ${link}`);
+  // Only on a developer machine with no mail set up at all — never in production, never when mail can be sent.
+  if (process.env.NODE_ENV !== "production" && !process.env.RESEND_API_KEY && !(process.env.SMTP_USER && process.env.SMTP_PASS)) console.info(`[auth:dev] sign-in link for ${email}: ${link}`);
   await sendMail({
     to: email,
     subject: "Your sign-in link",

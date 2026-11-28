@@ -2,6 +2,7 @@
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { db } from "@/lib/db";
+import { requireAdmin } from "@/lib/accounts";
 
 const MAX_BYTES = 5 * 1024 * 1024;
 const TYPES = ["image/jpeg", "image/png", "image/webp", "image/svg+xml", "image/avif"];
@@ -41,6 +42,7 @@ function failed(section: string, e: unknown): never {
 
 // ---------- Intro + founder ----------
 export async function saveIntro(fd: FormData) {
+  await requireAdmin();
   try {
     const data = { intro: str(fd, "intro") || null, subIntro: str(fd, "subIntro") || null };
     await db.aboutContent.upsert({ where: { id: "about" }, create: { id: "about", ...data }, update: data });
@@ -49,6 +51,7 @@ export async function saveIntro(fd: FormData) {
 }
 
 export async function saveFounder(fd: FormData) {
+  await requireAdmin();
   try {
     const current = await db.aboutContent.findUnique({ where: { id: "about" } });
     const uploaded = await saveUpload(fd, "photo");
@@ -66,6 +69,7 @@ export async function saveFounder(fd: FormData) {
 
 // ---------- Team ----------
 export async function saveMember(fd: FormData) {
+  await requireAdmin();
   const id = str(fd, "id");
   try {
     const name = str(fd, "name");
@@ -84,6 +88,7 @@ export async function saveMember(fd: FormData) {
   done("team", id ? "Team member saved" : "Team member added");
 }
 export async function deleteMember(fd: FormData) {
+  await requireAdmin();
   try {
     const m = await db.teamMember.delete({ where: { id: str(fd, "id") } });
     await dropMedia(m.photoId);
@@ -93,6 +98,7 @@ export async function deleteMember(fd: FormData) {
 
 // ---------- Milestones ----------
 export async function saveMilestone(fd: FormData) {
+  await requireAdmin();
   const id = str(fd, "id");
   try {
     const year = str(fd, "year"), text = str(fd, "text");
@@ -104,11 +110,13 @@ export async function saveMilestone(fd: FormData) {
   done("milestones", id ? "Milestone saved" : "Milestone added");
 }
 export async function deleteMilestone(fd: FormData) {
+  await requireAdmin();
   try { await db.milestone.delete({ where: { id: str(fd, "id") } }); } catch (e) { failed("milestones", e); }
   done("milestones", "Milestone removed");
 }
 /** Copies the built-in milestones into the database so they can be edited. */
 export async function importDefaultMilestones(fd: FormData) {
+  await requireAdmin();
   try {
     const rows = JSON.parse(str(fd, "rows") || "[]") as { year: string; text: string }[];
     await db.milestone.createMany({ data: rows.map((r, i) => ({ year: r.year, text: r.text, order: i })) });
@@ -118,6 +126,7 @@ export async function importDefaultMilestones(fd: FormData) {
 
 // ---------- Partners & press ----------
 export async function savePartner(fd: FormData) {
+  await requireAdmin();
   const id = str(fd, "id");
   try {
     const name = str(fd, "name");
@@ -138,6 +147,7 @@ export async function savePartner(fd: FormData) {
   done("partners", id ? "Partner saved" : "Partner added");
 }
 export async function deletePartner(fd: FormData) {
+  await requireAdmin();
   try {
     const p = await db.partner.delete({ where: { id: str(fd, "id") } });
     await dropMedia(p.logoId);

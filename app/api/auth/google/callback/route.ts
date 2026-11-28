@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { cookies } from "next/headers";
-import { ensureMember, roleOf } from "@/lib/accounts";
+import { ensureMember, roleOf, markVerified } from "@/lib/accounts";
 import { db } from "@/lib/db";
 import { withSession, safeNext } from "@/lib/auth-response";
 import { site } from "@/content/site";
@@ -31,6 +31,7 @@ export async function GET(req: Request) {
   const email = info.email.toLowerCase();
   const member = (await ensureMember(email)) ?? (await db.member.create({ data: { email, name: String((info as { name?: string }).name ?? ""), method: "google" } }));
   if (member.status !== "active") return back("disabled");
+  await markVerified(member);
   await db.member.update({ where: { id: member.id }, data: { lastSignIn: new Date(), method: "google" } });
   const role = roleOf(member);
 

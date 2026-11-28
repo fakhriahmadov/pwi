@@ -34,8 +34,10 @@ export async function createCheckout(reg: Registration, unitCents: number) {
 export async function issueTicket(regId: string) {
   const reg = await db.registration.findUnique({ where: { id: regId } });
   if (!reg || reg.status === "PAID") return reg;
-  const updated = await db.registration.update({ where: { id: regId }, data: { status: "PAID", ticketCode: reg.ticketCode ?? newTicketCode() } });
-  await sendTicketEmail(updated);
+  // Only the first caller wins the switch to PAID; the other just reads the result (no second code, no second email).
+  const won = await db.registration.updateMany({ where: { id: regId, status: { not: "PAID" } }, data: { status: "PAID", ticketCode: reg.ticketCode ?? newTicketCode() } });
+  const updated = await db.registration.findUnique({ where: { id: regId } });
+  if (won.count === 1 && updated) await sendTicketEmail(updated);
   return updated;
 }
 

@@ -5,7 +5,7 @@ import { db, dbConfigured } from "@/lib/db";
 import { isAdminEmail } from "@/lib/session";
 import { verifyPassword, hashPassword } from "@/lib/password";
 import { withSession, safeNext } from "@/lib/auth-response";
-import { ensureMember, roleOf } from "@/lib/accounts";
+import { ensureMember, roleOf, overLimit, clientIp } from "@/lib/accounts";
 import { fail, parseBody, rateLimited } from "@/lib/http";
 
 const schema = z.object({ email: z.email("Please enter a valid email address."), password: z.string().min(1, "Please enter your password.").max(200), next: z.string().max(300).optional() });
@@ -19,8 +19,8 @@ export async function POST(req: Request) {
   if (error) return error;
   if (!dbConfigured() || !process.env.AUTH_SECRET) return fail("Sign-in isn't configured yet (DATABASE_URL and AUTH_SECRET).", 503);
   const email = data!.email.toLowerCase();
+  if ((await overLimit(`pw:ip:${clientIp(req)}`, 30)) || (await overLimit(`pw:email:${email}`, 10))) return fail("Too many attempts. Please wait 15 minutes, or email yourself a sign-in link.", 429);
   const member = await ensureMember(email);
-  if (member && member.status !== "active") return fail("This account is disabled. Write to info@privatewealth.institute.", 403);
   // Admins may still have their password in the older AdminUser table.
   const legacy = !member?.passwordHash && isAdminEmail(email) ? await db.adminUser.findUnique({ where: { email } }) : null;
   let stored = member?.passwordHash ?? legacy?.passwordHash ?? null;
@@ -38,6 +38,7 @@ export async function POST(req: Request) {
   dummy ??= await hashPassword("not-a-real-password");
   const okPw = await verifyPassword(data!.password, stored ?? dummy);
   if (!member || !stored || !okPw) return fail(WRONG, 401);
+  if (member.status !== "active") return fail("This account is disabled. Write to info@privatewealth.institute.", 403);
   if (legacy && !member.passwordHash) await db.member.update({ where: { id: member.id }, data: { passwordHash: legacy.passwordHash } });
   await db.member.update({ where: { id: member.id }, data: { lastSignIn: new Date(), method: "password" } });
   const role = roleOf(member);

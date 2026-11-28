@@ -8,7 +8,7 @@ import { longDate, weekday } from "@/lib/format";
 import { accentVars } from "@/lib/accent";
 import { bgStyle } from "@/lib/image-specs";
 import { FREQUENCIES, TOPICS, frequencyLabel, topicLabel, nextDue, currentDue } from "@/lib/newsletter";
-import { cancelRegistration, transferRegistration, withdrawRequest, saveNewsletter, saveProfile, changePassword, deleteAccount } from "./actions";
+import { cancelRegistration, transferRegistration, withdrawRequest, saveNewsletter, saveProfile, changePassword, deleteAccount, resendVerification } from "./actions";
 import s from "./account.module.css";
 
 export const metadata: Metadata = { title: "My account", robots: { index: false } };
@@ -27,15 +27,17 @@ const EXPLAIN: Record<string, string> = {
 };
 const pill = (st: string) => /Paid|Approved|Attended/.test(st) ? { background: "var(--ink)", color: "var(--paper)" } : /Cancel/.test(st) ? { background: "#FBE9E9", color: "var(--red-dark)" } : { background: "var(--sand-2)", color: "var(--ink-body)" };
 
-export default async function Account({ searchParams }: { searchParams: Promise<{ tab?: string; msg?: string; notice?: string; setup?: string }> }) {
+export default async function Account({ searchParams }: { searchParams: Promise<{ tab?: string; msg?: string; notice?: string; setup?: string; confirm?: string; verified?: string }> }) {
   const sp = await searchParams;
   const me = await currentUser();
   if (!me) redirect("/signin?next=/account");
   const tab = TABS.some(([k]) => k === sp.tab) ? sp.tab! : "events";
+  // An address that was never confirmed may not belong to the person signed in: show nothing tied to it yet.
+  const verified = !!me.emailVerifiedAt || me.role === "admin";
   const [regs, sub, acts, events] = await Promise.all([
-    db.registration.findMany({ where: { email: { equals: me.email, mode: "insensitive" } }, orderBy: { createdAt: "desc" } }),
-    db.subscriber.findUnique({ where: { email: me.email } }),
-    db.activity.findMany({ where: { email: me.email }, orderBy: { createdAt: "desc" }, take: 100 }),
+    verified ? db.registration.findMany({ where: { email: { equals: me.email, mode: "insensitive" } }, orderBy: { createdAt: "desc" } }) : Promise.resolve([]),
+    verified ? db.subscriber.findUnique({ where: { email: me.email } }) : Promise.resolve(null),
+    verified ? db.activity.findMany({ where: { email: me.email }, orderBy: { createdAt: "desc" }, take: 100 }) : Promise.resolve([]),
     allEvents({ includeDrafts: true }),
   ]);
   const ev = new Map(events.map((e) => [e.slug, e]));
@@ -69,6 +71,13 @@ export default async function Account({ searchParams }: { searchParams: Promise<
         </div>
 
         {sp.notice === "admin-only" && <p className={s.note} role="status">That page is for the institute’s team only.</p>}
+        {sp.verified && verified && <p className={s.note} role="status">Thank you — your email address is confirmed.</p>}
+        {!verified && (
+          <form action={resendVerification} style={{ display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: 12, padding: "16px 20px", background: "var(--sand-2)" }}>
+            <span style={{ fontSize: 14, maxWidth: "62ch" }}><b style={{ fontWeight: 600 }}>Please confirm your email address.</b> We sent a link to {me.email}. Your registrations, tickets and newsletter settings appear here once it is confirmed.</span>
+            <button className={`${s.btn} ${s.btnGhost}`}>Send the link again</button>
+          </form>
+        )}
         {isAdmin && (
           <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: 12, padding: "16px 20px", background: "var(--ink)", color: "var(--paper)" }}>
             <span style={{ fontSize: 14 }}>You also have <b style={{ fontWeight: 600 }}>admin access</b> — events, insights, newsletter and people.</span>

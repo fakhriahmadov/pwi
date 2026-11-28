@@ -96,7 +96,7 @@ export default async function NewsletterAdmin({ searchParams }: { searchParams: 
             <table className="table" style={{ fontSize: 14 }}>
               <thead><tr><th>Edition</th><th>Due</th><th>Subject</th><th>Result</th></tr></thead>
               <tbody>
-                {history.map((h) => <tr key={h.id}><td>{frequencyLabel(h.frequency)}</td><td>{longDate(h.dueDate)}</td><td>{h.subject}</td><td>{h.status === "sent" ? `Sent to ${h.recipients}${h.by ? ` · by ${h.by}` : ""}` : "Skipped"}</td></tr>)}
+                {history.map((h) => <tr key={h.id}><td>{frequencyLabel(h.frequency)}</td><td>{longDate(h.dueDate)}</td><td>{h.subject}</td><td>{h.status === "sent" ? `Sent to ${h.recipients}${h.by ? ` · by ${h.by}` : ""}` : h.status === "sending" ? "Sending…" : "Skipped"}</td></tr>)}
                 {history.length === 0 && <tr><td colSpan={4} className="muted">No editions sent yet.</td></tr>}
               </tbody>
             </table>

@@ -5,6 +5,7 @@ import { db } from "@/lib/db";
 import { slugify } from "@/lib/markdown";
 import { storeImage, deleteImage, UploadError } from "@/lib/media";
 import { getFileArticles } from "@/lib/articles";
+import { requireAdmin } from "@/lib/accounts";
 
 const str = (fd: FormData, k: string) => { const v = fd.get(k); return typeof v === "string" ? v.trim() : ""; };
 
@@ -15,6 +16,7 @@ function refresh(slugs: string[] = []) {
 }
 
 export async function saveArticle(fd: FormData) {
+  await requireAdmin();
   const id = str(fd, "id");
   const intent = str(fd, "intent"); // draft | publish | save
   let savedId = id;
@@ -37,7 +39,9 @@ export async function saveArticle(fd: FormData) {
 
     const status = intent === "publish" ? "published" : intent === "draft" ? "draft" : current?.status ?? "draft";
     const featured = fd.get("featured") === "on";
-    const data = { slug, title, excerpt: str(fd, "excerpt"), topic, author: str(fd, "author") || "Fakhri Ahmadov", date, body: str(fd, "body"), coverId, status, featured };
+    // When the web address changes, the old one keeps working (it redirects to the new one).
+    const legacySlug = current && current.slug !== slug && current.status === "published" ? current.slug : current?.legacySlug ?? null;
+    const data = { slug, legacySlug, title, excerpt: str(fd, "excerpt"), topic, author: str(fd, "author") || "Fakhri Ahmadov", date, body: str(fd, "body"), coverId, status, featured };
     if (featured) await db.article.updateMany({ where: { featured: true, NOT: id ? { id } : undefined }, data: { featured: false } });
     const saved = current ? await db.article.update({ where: { id }, data }) : await db.article.create({ data });
     savedId = saved.id;
@@ -52,6 +56,7 @@ export async function saveArticle(fd: FormData) {
 }
 
 export async function deleteArticle(fd: FormData) {
+  await requireAdmin();
   const a = await db.article.delete({ where: { id: str(fd, "id") } }).catch(() => null);
   if (a) { await deleteImage(a.coverId); refresh([a.slug]); }
   redirect(`/admin/insights?ok=${encodeURIComponent("Article deleted")}`);
@@ -59,6 +64,7 @@ export async function deleteArticle(fd: FormData) {
 
 /** Copies the original Markdown-file articles into the database so they can be edited. */
 export async function importFileArticles() {
+  await requireAdmin();
   const existing = new Set((await db.article.findMany({ select: { slug: true } })).map((a) => a.slug));
   const toAdd = getFileArticles().filter((f) => !existing.has(f.slug));
   for (const f of toAdd)

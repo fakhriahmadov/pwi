@@ -300,6 +300,10 @@ model Member {
   passwordHash String?
   method       String?   // how they last signed in: password | link | google | linkedin
   lastSignIn   DateTime?
+  /// Set once the person proved they own the address (sign-in link, Google/LinkedIn, or the confirmation email after sign-up)
+  emailVerifiedAt DateTime?
+  /// Raised on password change: older sessions stop working
+  sessionVersion  Int      @default(0)
   /// Investor-area confirmation: { confirmed: date, country, professional: true }
   investor     Json?
 }
@@ -388,4 +392,11 @@ model StoryRead {
 
   @@id([storyId, day])
   @@index([day])
+}
+
+/// Attempt counters shared by all server instances (sign-in, sign-up, sign-in links).
+model RateHit {
+  key     String   @id
+  count   Int      @default(0)
+  resetAt DateTime
 }

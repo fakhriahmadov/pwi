@@ -4,11 +4,14 @@ import { db } from "@/lib/db";
 import { fromForm, toForm } from "@/lib/event-schema";
 import { events as fileEvents } from "@/content/events";
 import { fail, ok } from "@/lib/http";
+import { adminFromRequest } from "@/lib/accounts";
 
 const refresh = (slug?: string) => { revalidatePath("/", "layout"); if (slug) revalidatePath(`/events/${slug}`); };
 
 /** Actions: save (keep status), publish, unpublish, delete, import (copy a file event into the editor). */
 export async function POST(req: Request, { params }: { params: Promise<{ id: string }> }) {
+  const admin = await adminFromRequest(req);
+  if (admin instanceof Response) return admin;
   const { id } = await params;
   let body: { action?: string; values?: Record<string, unknown>; slug?: string };
   try { body = await req.json(); } catch { return fail("The form could not be read."); }
@@ -33,9 +36,12 @@ export async function POST(req: Request, { params }: { params: Promise<{ id: str
 
   let event;
   try { event = fromForm(body.values ?? {}, existing?.slug); } catch (e) { return fail((e as Error).message); }
+  // Fields that aren't in the editor (e.g. capacity) are kept as they were.
+  const prev = (existing?.data ?? {}) as Record<string, unknown>;
+  for (const k of ["capacity"] as const) if ((event as Record<string, unknown>)[k] == null && prev[k] != null) (event as Record<string, unknown>)[k] = prev[k];
   if (!existing) {
     let slug = event.slug, n = 2;
-    while (await db.eventItem.findUnique({ where: { slug } })) slug = `${event.slug}-${n++}`;
+    while ((await db.eventItem.findUnique({ where: { slug } })) || fileEvents.some((f) => f.slug === slug)) slug = `${event.slug}-${n++}`;
     event.slug = slug;
   }
   const status = body.action === "publish" ? "published" : body.action === "unpublish" ? "draft" : existing?.status ?? "draft";

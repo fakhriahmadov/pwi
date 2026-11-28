@@ -6,6 +6,7 @@ import { db } from "@/lib/db";
 import { importTable, normTag, STARTER_INDEXES, FIELDS, type Mapping, type Unit } from "@/lib/indexes";
 import { readTable } from "@/lib/sheets";
 import { slugify } from "@/lib/markdown";
+import { requireAdmin } from "@/lib/accounts";
 
 const str = (fd: FormData, k: string) => { const v = fd.get(k); return typeof v === "string" ? v.trim() : ""; };
 const refresh = () => { revalidatePath("/"); revalidatePath("/insights"); revalidatePath("/indexes/[slug]", "page"); revalidatePath("/admin/research"); };
@@ -13,6 +14,7 @@ const back = (q: string, hash = "") => redirect(`/admin/research?${q}${hash}`);
 
 /** Step 1: store the uploaded spreadsheet and go to the column-matching screen. */
 export async function uploadData(fd: FormData) {
+  await requireAdmin();
   const f = fd.get("file");
   if (!f || typeof f === "string" || f.size === 0) back(`error=${encodeURIComponent("Please choose a spreadsheet (.xlsx or .csv).")}`, "#data");
   const file = f as File;
@@ -26,6 +28,7 @@ export async function uploadData(fd: FormData) {
 
 /** Step 2: import with the columns the admin matched. */
 export async function confirmImport(fd: FormData) {
+  await requireAdmin();
   const id = str(fd, "id");
   const p = await db.pendingUpload.findUnique({ where: { id } });
   if (!p) back(`error=${encodeURIComponent("That upload has expired. Please upload the file again.")}`, "#data");
@@ -43,11 +46,13 @@ export async function confirmImport(fd: FormData) {
 }
 
 export async function cancelImport(fd: FormData) {
+  await requireAdmin();
   await db.pendingUpload.delete({ where: { id: str(fd, "id") } }).catch(() => {});
   back("", "#data");
 }
 
 export async function deleteYear(fd: FormData) {
+  await requireAdmin();
   const year = Number(str(fd, "year"));
   await db.fortune.deleteMany({ where: { year } });
   refresh();
@@ -55,6 +60,7 @@ export async function deleteYear(fd: FormData) {
 }
 
 export async function createStarters() {
+  await requireAdmin();
   for (const s of STARTER_INDEXES) {
     const exists = await db.indexDef.findUnique({ where: { slug: s.slug } });
     if (!exists) await db.indexDef.create({ data: { ...s, published: false, order: STARTER_INDEXES.indexOf(s) } });
@@ -66,6 +72,7 @@ export async function createStarters() {
 const tagList = (fd: FormData, k: string) => Array.from(new Set(fd.getAll(k).map((v) => normTag(String(v))).filter(Boolean)));
 
 export async function saveIndex(fd: FormData) {
+  await requireAdmin();
   const id = str(fd, "id");
   const name = str(fd, "name");
   if (!name) redirect(`/admin/research/${id || "new"}?error=${encodeURIComponent("Please give the index a name.")}`);
@@ -87,6 +94,7 @@ export async function saveIndex(fd: FormData) {
 }
 
 export async function deleteIndex(fd: FormData) {
+  await requireAdmin();
   await db.indexDef.delete({ where: { id: str(fd, "id") } }).catch(() => {});
   refresh();
   back(`ok=${encodeURIComponent("Index removed")}`, "#indexes");

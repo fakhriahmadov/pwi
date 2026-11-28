@@ -28,6 +28,30 @@ const nextConfig: NextConfig = {
           { key: "X-Content-Type-Options", value: "nosniff" },
           { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
           { key: "X-Frame-Options", value: "SAMEORIGIN" },
+          { key: "Strict-Transport-Security", value: "max-age=63072000; includeSubDomains; preload" },
+          { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()" },
+        ],
+      },
+      {
+        // Uploaded files (/media/…) set their own, stricter policy (SVGs are sandboxed), so they are left out here.
+        source: "/((?!media/).*)",
+        headers: [
+          // Where the site may load things from. Next.js needs inline scripts/styles; everything else is limited to the
+          // site itself plus the few services it uses (Google Fonts, Plausible, the PDF library on the investor simulator).
+          { key: "Content-Security-Policy", value: [
+            "default-src 'self'",
+            "script-src 'self' 'unsafe-inline' https://plausible.io https://cdnjs.cloudflare.com",
+            "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
+            "font-src 'self' data: https://fonts.gstatic.com",
+            "img-src 'self' data: blob: https:",
+            "connect-src 'self' https://plausible.io",
+            "frame-src 'self'",
+            "frame-ancestors 'self'",
+            "form-action 'self' https://checkout.stripe.com https://accounts.google.com https://www.linkedin.com",
+            "object-src 'none'",
+            "base-uri 'self'",
+            "upgrade-insecure-requests",
+          ].join("; ") },
         ],
       },
     ];

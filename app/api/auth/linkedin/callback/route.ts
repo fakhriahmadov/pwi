@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { cookies } from "next/headers";
-import { ensureMember, roleOf } from "@/lib/accounts";
+import { ensureMember, roleOf, markVerified } from "@/lib/accounts";
 import { db } from "@/lib/db";
 import { withSession, safeNext } from "@/lib/auth-response";
 import { site } from "@/content/site";
@@ -27,10 +27,11 @@ export async function GET(req: Request) {
   const infoRes = await fetch("https://api.linkedin.com/v2/userinfo", { headers: { authorization: `Bearer ${access_token}` } }).catch(() => null);
   if (!infoRes?.ok) return back("linkedin-failed");
   const info = (await infoRes.json()) as { email?: string; email_verified?: boolean; name?: string };
-  if (!info.email || info.email_verified === false) return back("linkedin-failed");
+  if (!info.email || info.email_verified !== true) return back("linkedin-failed");
   const email = info.email.toLowerCase();
   const member = (await ensureMember(email)) ?? (await db.member.create({ data: { email, name: String(info.name ?? ""), method: "linkedin" } }));
   if (member.status !== "active") return back("disabled");
+  await markVerified(member);
   await db.member.update({ where: { id: member.id }, data: { lastSignIn: new Date(), method: "linkedin" } });
   const role = roleOf(member);
 

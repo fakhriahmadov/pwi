@@ -105,7 +105,8 @@ export async function importTable(table: string[][], mapping: Mapping, opts: { f
     if (/\(delete\)/i.test(get("name"))) return; // template example rows
     const year = Number.parseInt(get("year"), 10);
     const rawWorth = get("netWorthBn").replace(/\s/g, "").replace(/€|eur/gi, "");
-    const worth = Number.parseFloat(/^\d{1,3}(\.\d{3})+(,\d+)?$/.test(rawWorth) ? rawWorth.replace(/\./g, "").replace(",", ".") : rawWorth.replace(/,(?=\d{1,2}$)/, ".").replace(/,/g, "")) * factor;
+    // "1.234.567" or "1.234,5" are German thousands; a single "1.234" is a decimal (1.234 bn), never 1,234 bn.
+    const worth = Number.parseFloat(/^\d{1,3}(\.\d{3}){2,}(,\d+)?$|^\d{1,3}(\.\d{3})+,\d+$/.test(rawWorth) ? rawWorth.replace(/\./g, "").replace(",", ".") : rawWorth.replace(/,(?=\d{1,2}$)/, ".").replace(/,/g, "")) * factor;
     const country = get("country");
     if (!year || year < 1900 || year > 2100) return void errors.push(`Row ${line}: year “${get("year")}” isn't a valid year.`);
     if (!country) return void errors.push(`Row ${line}: country is empty.`);

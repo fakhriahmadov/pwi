@@ -9,7 +9,7 @@ export async function readTable(buf: Buffer, filename: string): Promise<string[]
     await wb.xlsx.load(buf as unknown as ArrayBuffer);
     const ws = wb.getWorksheet("Data") ?? wb.worksheets.find((w) => w.actualRowCount > 1) ?? wb.worksheets[0];
     if (!ws) return [];
-    const width = ws.actualColumnCount || ws.columnCount;
+    const width = Math.max(ws.columnCount || 0, ws.actualColumnCount || 0); // keeps the last column even when a middle one is empty
     const rows: string[][] = [];
     ws.eachRow({ includeEmpty: false }, (row) => {
       const out: string[] = [];

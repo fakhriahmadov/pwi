@@ -4,12 +4,14 @@ import { redirect } from "next/navigation";
 import { headers } from "next/headers";
 import { db } from "@/lib/db";
 import { buildDraft, sendEdition, isFrequency } from "@/lib/newsletter";
+import { requireAdmin } from "@/lib/accounts";
 
 const str = (fd: FormData, k: string) => { const v = fd.get(k); return typeof v === "string" ? v.trim() : ""; };
 const back = (freq: string, msg: string) => redirect(`/admin/newsletter?f=${freq}&msg=${encodeURIComponent(msg)}`);
 
 /** Save subject, intro and which items to leave out — and optionally send or skip. */
 export async function saveEdition(fd: FormData) {
+  await requireAdmin();
   const freq = str(fd, "frequency");
   if (!isFrequency(freq)) return back("monthly", "Unknown newsletter.");
   const intent = str(fd, "intent"); // save | send | skip

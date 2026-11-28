@@ -1,11 +1,14 @@
 import { NextResponse } from "next/server";
 import { db } from "@/lib/db";
 import { getEvent, getPass } from "@/lib/events";
-import { createCheckout, issueTicket, sendTicketEmail } from "@/lib/registrations";
+import { createCheckout, issueTicket, sendTicketEmail, newTicketCode } from "@/lib/registrations";
+import { Prisma } from "@prisma/client";
 import { sendMail, layout, esc } from "@/lib/email";
-import { logActivity } from "@/lib/accounts";
+import { adminFromRequest, logActivity } from "@/lib/accounts";
 
 export async function POST(req: Request, { params }: { params: Promise<{ id: string }> }) {
+  const admin = await adminFromRequest(req);
+  if (admin instanceof Response) return admin;
   const { id } = await params;
   const action = String((await req.formData()).get("action") || "");
   const back = (q = "done=1") => NextResponse.redirect(new URL(`/admin?${q}`, req.url), 303);
@@ -49,7 +52,7 @@ export async function POST(req: Request, { params }: { params: Promise<{ id: str
     } else {
       const to = (reg.transferTo ?? {}) as { name?: string; email?: string };
       const [first, ...rest] = String(to.name ?? "").split(" ");
-      const updated = await db.registration.update({ where: { id }, data: { firstName: first || reg.firstName, lastName: rest.join(" ") || reg.lastName, email: (to.email ?? reg.email).toLowerCase(), requestType: null, requestedAt: null, transferTo: undefined } });
+      const updated = await db.registration.update({ where: { id }, data: { firstName: first || reg.firstName, lastName: rest.join(" ") || reg.lastName, email: (to.email ?? reg.email).toLowerCase(), requestType: null, requestedAt: null, transferTo: Prisma.DbNull, ...(reg.status === "PAID" ? { ticketCode: newTicketCode(), checkedInAt: null } : {}) } });
       await sendMail({ to: reg.email, subject: `Pass transferred — ${name}`, html: layout("Your pass has been transferred.", `<p>Dear ${esc(reg.firstName)},</p><p>Your pass for ${esc(name)} now belongs to ${esc(String(to.name ?? ""))}, who receives a new ticket by email.</p>`) });
       if (updated.status === "PAID") await sendTicketEmail(updated);
       await logActivity(reg.email, `Transfer of the ${name} pass to ${to.name ?? "a colleague"} confirmed`);
@@ -57,7 +60,7 @@ export async function POST(req: Request, { params }: { params: Promise<{ id: str
     return back(tab);
   }
   if (action === "request-decline" && reg.requestType) {
-    await db.registration.update({ where: { id }, data: { requestType: null, requestedAt: null, transferTo: undefined } });
+    await db.registration.update({ where: { id }, data: { requestType: null, requestedAt: null, transferTo: Prisma.DbNull } });
     await logActivity(reg.email, "Your request was declined — the registration stays as it was");
     return back(tab);
   }

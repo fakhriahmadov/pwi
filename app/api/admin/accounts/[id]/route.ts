@@ -1,10 +1,12 @@
 import { NextResponse } from "next/server";
 import { db } from "@/lib/db";
 import { isAdminEmail } from "@/lib/session";
-import { logActivity } from "@/lib/accounts";
+import { adminFromRequest, logActivity } from "@/lib/accounts";
 
 /** Admin → Accounts: change a member's role or disable/enable the account. */
 export async function POST(req: Request, { params }: { params: Promise<{ id: string }> }) {
+  const admin = await adminFromRequest(req);
+  if (admin instanceof Response) return admin;
   const { id } = await params;
   const action = String((await req.formData()).get("action") || "");
   const back = () => NextResponse.redirect(new URL("/admin?tab=accounts&done=1", req.url), 303);

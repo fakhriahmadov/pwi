@@ -118,7 +118,7 @@ export async function getStory(slug: string) {
   if (!dbConfigured()) return null;
   const s = await db.newsStory.findUnique({ where: { slug } }).catch(() => null);
   if (!s || s.status !== "published") return null;
-  const more = await db.newsStory.findMany({ where: { status: "published", region: s.region, id: { not: s.id } }, orderBy: { eventDate: "desc" }, take: 4 });
+  const more = await db.newsStory.findMany({ where: { status: "published", region: s.region, id: { not: s.id } }, orderBy: { eventDate: "desc" }, take: 4 }).catch(() => []);
   const [one] = await withReads([card(s)]);
   return { story: { ...one, body: s.body, aiDrafted: s.aiDrafted, approvedAt: s.approvedAt }, more: await withReads(more.map(card)) };
 }

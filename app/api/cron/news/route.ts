@@ -10,9 +10,8 @@ export const maxDuration = 300;
  */
 export async function GET(req: Request) {
   const secret = process.env.CRON_SECRET;
-  const auth = req.headers.get("authorization");
-  const fromCron = (req.headers.get("user-agent") || "").startsWith("vercel-cron/");
-  if (secret ? auth !== `Bearer ${secret}` : !fromCron) return new Response("Not allowed", { status: 401 });
+  // Vercel Cron sends "Authorization: Bearer <CRON_SECRET>" automatically once the variable exists. Without it, nobody may run the job.
+  if (!secret || secret.length < 16 || req.headers.get("authorization") !== `Bearer ${secret}`) return new Response("Not allowed", { status: 401 });
   const gathered = await gatherNews();
   const drafted = await draftStories();
   return Response.json({ gathered, drafted });

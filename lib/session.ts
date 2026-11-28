@@ -34,14 +34,14 @@ async function hmac(data: string) {
 
 export type Role = "admin" | "member";
 
-export async function createSession(email: string, role: Role = isAdminEmail(email) ? "admin" : "member") {
+export async function createSession(email: string, role: Role = isAdminEmail(email) ? "admin" : "member", version = 0) {
   const r: Role = isAdminEmail(email) ? "admin" : role;
-  const payload = b64url(enc.encode(JSON.stringify({ e: email.toLowerCase(), r, x: Date.now() + SESSION_DAYS * 864e5 })));
+  const payload = b64url(enc.encode(JSON.stringify({ e: email.toLowerCase(), r, v: version, x: Date.now() + SESSION_DAYS * 864e5 })));
   return `${payload}.${await hmac(payload)}`;
 }
 
 /** The signed-in person ({ email, role }), or null. */
-export async function readUser(value?: string | null): Promise<{ email: string; role: Role } | null> {
+export async function readUser(value?: string | null): Promise<{ email: string; role: Role; v: number } | null> {
   if (!value) return null;
   const [payload, sig] = value.split(".");
   if (!payload || !sig) return null;
@@ -50,9 +50,9 @@ export async function readUser(value?: string | null): Promise<{ email: string; 
     if (expected.length !== sig.length) return null;
     let diff = 0; for (let i = 0; i < sig.length; i++) diff |= sig.charCodeAt(i) ^ expected.charCodeAt(i);
     if (diff) return null;
-    const { e, r, x } = JSON.parse(fromB64url(payload)) as { e: string; r?: Role; x: number };
+    const { e, r, v, x } = JSON.parse(fromB64url(payload)) as { e: string; r?: Role; v?: number; x: number };
     if (Date.now() > x) return null;
-    return { email: e, role: isAdminEmail(e) || r === "admin" ? "admin" : "member" };
+    return { email: e, role: isAdminEmail(e) || r === "admin" ? "admin" : "member", v: v ?? 0 };
   } catch {
     return null;
   }

@@ -1,13 +1,20 @@
 import { db } from "@/lib/db";
+import { adminFromRequest } from "@/lib/accounts";
 
 const csv = (rows: Record<string, unknown>[]) => {
   if (!rows.length) return "";
   const head = Object.keys(rows[0]);
-  const cell = (v: unknown) => { const s = v == null ? "" : v instanceof Date ? v.toISOString() : String(v); return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s; };
+  const cell = (v: unknown) => {
+    let s = v == null ? "" : v instanceof Date ? v.toISOString() : String(v);
+    if (/^[=+\-@\t\r]/.test(s)) s = "'" + s; // a guest-typed "=HYPERLINK(...)" stays text in Excel
+    return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+  };
   return [head.join(","), ...rows.map((r) => head.map((h) => cell(r[h])).join(","))].join("\n");
 };
 
 export async function GET(req: Request) {
+  const admin = await adminFromRequest(req);
+  if (admin instanceof Response) return admin;
   const url = new URL(req.url);
   const type = url.searchParams.get("type");
   let rows: Record<string, unknown>[] = [];

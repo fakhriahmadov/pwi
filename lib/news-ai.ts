@@ -100,10 +100,10 @@ function check(d: Draft): string | null {
 }
 
 async function uniqueSlug(title: string, date: string) {
-  const base = slugify(`${title}`).slice(0, 80) || "story";
+  const base = slugify(`${title}`).slice(0, 80).replace(/-+$/, "") || `story-${date}`;
   let slug = base, i = 2;
   while (await db.newsStory.findUnique({ where: { slug } })) slug = `${base}-${i++}`;
-  return `${slug}`.replace(/-+$/, "") || `story-${date}`;
+  return slug;
 }
 
 type Head = { id: string; topic: string; title: string; source: string | null; url: string; publishedAt: Date };
@@ -188,6 +188,8 @@ async function draftRegion(client: Anthropic, region: (typeof REGIONS)[number], 
 /** Drafts stories region by region, one call each, stopping before the daily budget would be passed. */
 export async function draftStories(opts: { region?: string } = {}) {
   if (!dbConfigured() || !aiConfigured()) return { drafted: 0, rejected: 0, failed: 0, skipped: true, budgetReached: false, spent: 0, budget: 0 };
+  if (!(await takeDraftLock())) return { drafted: 0, rejected: 0, failed: 0, skipped: true, budgetReached: false, spent: await spentToday(), budget: await dailyBudget() };
+  try {
   const client = new Anthropic();
   const budget = await dailyBudget();
   const searches = searchesFor(budget);
@@ -204,6 +206,15 @@ export async function draftStories(opts: { region?: string } = {}) {
     }
   }
   return { drafted, rejected, failed, skipped: false, budgetReached, spent: await spentToday(), budget };
+  } finally { await db.rateHit.delete({ where: { key: LOCK } }).catch(() => {}); }
+}
+
+const LOCK = "news-draft-lock";
+/** A short-lived lock row (expires after 15 minutes in case a run dies), so only one drafting run spends the budget at a time. */
+async function takeDraftLock() {
+  const now = new Date(), until = new Date(now.getTime() + 15 * 60_000);
+  try { await db.rateHit.create({ data: { key: LOCK, count: 1, resetAt: until } }); return true; }
+  catch { return (await db.rateHit.updateMany({ where: { key: LOCK, resetAt: { lt: now } }, data: { resetAt: until } })).count === 1; }
 }
 
 export type TrialSide = { model: string; usd: number; searched: number; seconds: number; error?: string; drafts: (Draft & { rejected?: string })[] };

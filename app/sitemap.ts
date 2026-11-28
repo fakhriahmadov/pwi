@@ -5,6 +5,9 @@ import { site } from "@/content/site";
 import { getPublishedIndexes } from "@/lib/research";
 import { allNews } from "@/lib/news";
 
+// Rebuilt at least hourly, so new news stories and events reach search engines without a deploy.
+export const revalidate = 3600;
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const articles = await getArticles();
   const topics = await getTopics();

@@ -3,9 +3,12 @@ import { Prisma } from "@prisma/client";
 import { db } from "@/lib/db";
 import { pageDef } from "@/lib/content-schema";
 import { fail, ok } from "@/lib/http";
+import { adminFromRequest } from "@/lib/accounts";
 
 /** Save draft / publish / discard draft / reset to default for one content block. */
 export async function POST(req: Request, { params }: { params: Promise<{ key: string }> }) {
+  const admin = await adminFromRequest(req);
+  if (admin instanceof Response) return admin;
   const { key } = await params;
   const def = pageDef(key);
   if (!def) return fail("Unknown page.", 404);
