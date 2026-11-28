@@ -22,6 +22,12 @@ const UPDATES = [
       return JSON.parse(s);
     },
   },
+  {
+    id: "ibiza-register-link-2026-11",
+    slug: "future-summit-ibiza-2027",
+    // The yellow "Register →" button opens the Weezevent page (editable in Admin → Events → “Register →” button link).
+    apply(d) { if (!d.ticketUrl) d.ticketUrl = "https://my.weezevent.com/future-summit-ibiza"; return d; },
+  },
 ];
 
 // Articles kept as files that should also be editable in Admin → Insights right away (same as "Make them editable").

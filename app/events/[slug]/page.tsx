@@ -89,7 +89,7 @@ export default async function EventPage({ params }: P) {
       <nav className={s.subnav} aria-label="On this page">
         <div className={s.wrap}>
           {menu.map(([l, h]) => <a key={h} href={h}>{l}</a>)}
-          {canRegister && <RegLink e={e} className={s.cta}>Register →</RegLink>}
+          {e.ticketUrl && !past ? <a className={s.cta} href={e.ticketUrl} target="_blank" rel="noopener">Register →</a> : canRegister && <RegLink e={e} className={s.cta}>Register →</RegLink>}
         </div>
       </nav>
 

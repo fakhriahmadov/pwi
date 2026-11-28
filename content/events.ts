@@ -58,6 +58,7 @@ export type SummitEvent = {
   capacity?: string;
   registration: "checkout" | "approval" | "closed";
   externalRegistrationUrl?: string; // while an event still sells on another platform
+  ticketUrl?: string; // where the "Register →" button in the page menu goes (e.g. a Weezevent page); invitation buttons are unaffected
   passes: Pass[];
   programme: ProgrammeItem[];
   speakers: Speaker[];
@@ -168,6 +169,7 @@ export const events: SummitEvent[] = [
     cardPhoto: "/images/events/ibiza.jpg",
     venueDesc: "On the seafront of Santa Eulària, on an island that has long set the tone for how the world spends its summer.",
     cityGuide: "https://ibiza.travel/en/",
+    ticketUrl: "https://my.weezevent.com/future-summit-ibiza",
     eveningTime: "19:00–19:40",
     eveningTitle: "Sunset Cocktail",
     eveningLocation: "Drinks, conversations and partner activations",
