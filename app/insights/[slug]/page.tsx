@@ -49,7 +49,7 @@ export default async function ArticlePage({ params }: P) {
           {a.image ? <img src={a.image} alt="" style={{ aspectRatio: "21/9", objectFit: "cover", width: "100%" }} /> : <div className="ph ph-wide">{a.topic}<span className="dot">.</span></div>}
         </div>
         <div className="wrap row" style={{ ["--g" as string]: "48px 80px", alignItems: "flex-start", paddingTop: "clamp(30px,7vw,72px)" }}>
-          <aside aria-label="Share" className="stack" style={{ flex: "0 1 min(200px, 100%)", ["--g" as string]: "16px" }}>
+          <aside aria-label="Share" className="stack art-aside" style={{ flex: "0 1 min(200px, 100%)", ["--g" as string]: "16px" }}>
             <span className="label" style={{ color: "var(--ink-muted)" }}>Share</span>
             <ShareButtons url={url} title={a.title} />
             <span className="label" style={{ color: "var(--ink-muted)", marginTop: 16 }}>Topic</span>

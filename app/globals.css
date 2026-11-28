@@ -1007,3 +1007,9 @@ body:has(.admin) .site-header,body:has(.admin) .site-footer{display:none}
 .home-cal .ev .tag{background:var(--paper)}
 .wk{background:var(--sand)}
 @media (hover:hover){.wk .wk-item:not(.wk-top):hover{background:var(--paper)}}
+
+/* Article page on tablets and phones: share buttons and topic in one row above the text, not a tall column */
+@media (max-width:1000px){
+  .art-aside{flex-direction:row!important;flex-wrap:wrap;align-items:center;gap:12px 20px!important;flex-basis:100%!important}
+  .art-aside .label{margin:0!important}
+}

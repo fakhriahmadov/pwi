@@ -71,4 +71,11 @@
   .pi-ins .art-feat,.pi-ins .art-row{flex:0 0 min(78%,300px);scroll-snap-align:start;border:0;padding:14px;background:var(--sand);box-sizing:border-box}
   .pi-ins .art-row:last-child{padding-bottom:14px}
 }
+/* Tablets: latest articles as a two-column list (featured story left, the rest right) instead of a sideways scroller */
+@media (min-width:641px) and (max-width:1000px){
+  .pi-ins .arts{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);column-gap:28px;align-items:start;overflow:visible;padding-bottom:0}
+  .pi-ins .art-feat{grid-row:1 / span 8;flex:none;background:none;padding:0;border:0}
+  .pi-ins .art-row{flex:none;background:none;padding:14px 0;border:0;border-bottom:1px solid var(--line)}
+  .pi-ins .art-row:last-child{border-bottom:0;padding-bottom:0}
+}
 @media (prefers-reduced-motion:reduce){.pi-ins .rv,.pi-ins .hero-line,.pi-ins .fade-a,.pi-ins .rise,.pi-ins .grow,.pi-ins .ticker{animation:none;opacity:1;transform:none;stroke-dashoffset:0;clip-path:none}.pi-ins .arrow{transition:none}}
