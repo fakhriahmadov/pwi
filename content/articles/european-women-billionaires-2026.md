@@ -12,8 +12,6 @@ Europe now counts 146 women billionaires with a combined net worth of $784.5bn �
 
 These are the headline findings of *Women Billionaires — Wealth Report 2026 No. 1*, the institute's first structural study of Europe's women billionaires, sponsored by Vanessium. Built on the Forbes Billionaires lists for 2016 and 2026, it codes every woman on two questions: where her wealth came from, and how actively she takes part in the business that holds it today.
 
-**[Download the full report (PDF, 16 pages)](/reports/women-billionaires-2026-vanessium.pdf)** — including the directory of all 146 women, ordered by net worth.
-
 ## 146 women, 17 countries, $784.5bn
 
 The 2026 universe covers 146 named women across 17 European countries, every one with a valued net worth. Their average age is 60.6, ranging from 26 to 91. Almost half — 48.6% — entered the Forbes list in 2020 or later, as inheritances crystallised and valuations rose through the pandemic years and a wave of listings.
@@ -85,6 +83,6 @@ Three conclusions stand out. First, European women's capital is overwhelmingly i
 
 *Women Billionaires — Wealth Report 2026 No. 1: Fathers, Widows, and the Rise of European Women's Capital* was produced by the Private Wealth Institute and sponsored by Vanessium. It covers the full Forbes 2026 European universe of 146 named women, each coded by source of wealth (father, husband, mother, sibling, self-made or co-founded) and by involvement in the business (executive, board, family office, passive or unknown), and sets the results against the 2016 lists.
 
-**[Download the full report (PDF, 16 pages)](/reports/women-billionaires-2026-vanessium.pdf)**
+**[Download the full report (PDF, 16 pages)](/reports/women-billionaires-2026-vanessium.pdf)** — including the directory of all 146 women, ordered by net worth.
 
 For questions about the data, or to discuss the report, write to [info@privatewealth.institute](mailto:info@privatewealth.institute).
