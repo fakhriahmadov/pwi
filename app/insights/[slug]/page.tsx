@@ -4,6 +4,7 @@ import type { Metadata } from "next";
 import { JsonLd, abs, breadcrumbLd, orgId } from "@/lib/seo";
 import { getArticle, getArticles, findByLegacySlug, topicSlug } from "@/lib/articles";
 import { longDate } from "@/lib/format";
+import { optimized, srcSet } from "@/lib/image-specs";
 import { ShareButtons } from "./ShareButtons";
 import { site } from "@/content/site";
 
@@ -47,7 +48,7 @@ export default async function ArticlePage({ params }: P) {
           </div>
         </header>
         <div style={{ maxWidth: "var(--content-max)", margin: "0 auto", padding: "0 var(--gutter)" }}>
-          {a.image ? <img src={a.image} alt={a.title} width={1800} height={772} fetchPriority="high" style={{ aspectRatio: "21/9", objectFit: "cover", width: "100%", height: "auto" }} /> : <div className="ph ph-wide">{a.topic}<span className="dot">.</span></div>}
+          {a.image ? <img src={optimized(a.image, 1920)} srcSet={srcSet(a.image, [828, 1200, 1920])} sizes="100vw" alt={a.title} width={1800} height={772} fetchPriority="high" style={{ aspectRatio: "21/9", objectFit: "cover", width: "100%", height: "auto" }} /> : <div className="ph ph-wide">{a.topic}<span className="dot">.</span></div>}
         </div>
         <div className="wrap row" style={{ ["--g" as string]: "48px 80px", alignItems: "flex-start", paddingTop: "clamp(30px,7vw,72px)" }}>
           <aside aria-label="Share" className="stack art-aside" style={{ flex: "0 1 min(200px, 100%)", ["--g" as string]: "16px" }}>

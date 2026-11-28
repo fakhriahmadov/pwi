@@ -3,12 +3,12 @@ import type { Article } from "@/lib/articles";
 import type { SummitEvent } from "@/content/events";
 import { longDate, dayOfMonth, monthYear, weekday } from "@/lib/format";
 import { accentVars } from "@/lib/accent";
-import { bgStyle } from "@/lib/image-specs";
+import { bgStyle, optimized, srcSet } from "@/lib/image-specs";
 
 export function ArticleCard({ a }: { a: Article }) {
   return (
     <Link href={`/insights/${a.slug}`} className="stack" style={{ ["--g" as string]: "14px", textDecoration: "none" }}>
-      {a.image ? <img src={a.image} alt="" style={{ aspectRatio: "4/3", objectFit: "cover" }} /> : <div className="ph">{a.topic}<span className="dot">.</span></div>}
+      {a.image ? <img src={optimized(a.image, 828)} srcSet={srcSet(a.image, [640, 828, 1200])} sizes="(max-width: 700px) 100vw, 33vw" alt="" loading="lazy" decoding="async" width={1200} height={900} style={{ aspectRatio: "4/3", objectFit: "cover", width: "100%", height: "auto" }} /> : <div className="ph">{a.topic}<span className="dot">.</span></div>}
       <div className="meta"><span className="topic">{a.topic}</span><span>{longDate(a.date)}</span>{a.read && <span>{a.read} read</span>}</div>
       <h3 className="h3">{a.title}</h3>
     </Link>
@@ -44,7 +44,7 @@ export function EventCard({ e }: { e: SummitEvent }) {
       </div>
       </div>
       {/* The card photo if one is set (same rule as the Events page), otherwise the venue photo */}
-      {(e.cardPhoto || e.photo) && <Link href={`/events/${e.slug}`} className="ev-photo" style={bgStyle(e.cardPhoto || e.photo)} aria-label={`${e.series} ${e.city}`} />}
+      {(e.cardPhoto || e.photo) && <Link href={`/events/${e.slug}`} className="ev-photo" style={bgStyle(e.cardPhoto || e.photo, "cover", 1080)} aria-label={`${e.series} ${e.city}`} />}
     </article>
   );
 }

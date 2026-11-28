@@ -14,7 +14,7 @@ const md = new Marked({
       return `<a href="${esc(safeUrl(href))}"${title ? ` title="${esc(title)}"` : ""}${ext ? ' target="_blank" rel="noopener noreferrer"' : ""}>${inner}</a>`;
     },
     image({ href, title, text }) {
-      return `<figure><img src="${esc(safeUrl(href))}" alt="${esc(text)}" loading="lazy">${title ? `<figcaption>${esc(title)}</figcaption>` : ""}</figure>`;
+      return `<figure><img src="${esc(safeUrl(href))}" alt="${esc(text)}" loading="lazy" decoding="async">${title ? `<figcaption>${esc(title)}</figcaption>` : ""}</figure>`;
     },
   },
 });

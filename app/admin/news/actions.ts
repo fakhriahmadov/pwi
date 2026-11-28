@@ -13,7 +13,7 @@ async function admin() {
   return me!;
 }
 const back = (fd: FormData, msg: string): never => redirect(`/admin/news?${new URLSearchParams({ ...Object.fromEntries(new URLSearchParams(String(fd.get("qs") || ""))), msg })}`);
-const refresh = (slug?: string) => { revalidatePath("/"); revalidatePath("/news"); if (slug) revalidatePath(`/news/${slug}`); };
+const refresh = (slug?: string) => { revalidatePath("/"); revalidatePath("/news"); revalidatePath("/news/r/[region]", "page"); if (slug) revalidatePath(`/news/${slug}`); };
 
 /** Sources typed one per line as "Name | https://…" (or just the link). */
 function parseSources(text: string) {

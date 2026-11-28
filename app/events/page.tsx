@@ -65,7 +65,7 @@ export default async function Events() {
                         : <Link className={`${s.xbtn} ${s.ghost}`} href={`/events/${e.slug}/register`}>{e.registration === "approval" ? "Request invitation" : "Register"}</Link>)}
                     </div>
                   </div>
-                  <Link className={s.photo} href={`/events/${e.slug}`} aria-label={`${e.city} event page`} style={bgStyle(photo)} />
+                  <Link className={s.photo} href={`/events/${e.slug}`} aria-label={`${e.city} event page`} style={bgStyle(photo, "cover", 1080)} />
                 </li>
               );
             })}

@@ -102,7 +102,7 @@ function Person({ x, y, r = 8 }: { x: number; y: number; r?: number }) {
 
 export function HeroGrow() {
   const co = [[0, 1], [1, 2], [0, 2]];
-  const label = { fontFamily: "var(--font-body), Poppins, sans-serif", fontSize: 12, fontWeight: 500, fill: MUTE } as const;
+  const label = { style: { fontFamily: "var(--font-sans)" }, fontSize: 12, fontWeight: 500, fill: MUTE } as const;
   return (
     <div className="hero-grow hg-on" aria-hidden="true">
       <style>{STYLE}</style>
@@ -124,7 +124,7 @@ export function HeroGrow() {
           <path d={`M${CARD.x + 44},${CARD.y + 10} H${CARD.x + 96}`} stroke={MUTE} strokeWidth="1.6" />
           <path d={`M${CARD.x + 14},${GROUND - 10} H${CARD.x + CARD.w - 14}`} stroke={DIM} strokeWidth="1" />
         </g>
-        <g fontFamily="var(--font-body), Poppins, sans-serif" fontSize="9.5" fontWeight="500" letterSpacing="2.6" fill={MUTE}>
+        <g style={{ fontFamily: "var(--font-sans)" }} fontSize="9.5" fontWeight="500" letterSpacing="2.6" fill={MUTE}>
           <text x={CARD.x} y={GROUND + 26}>PROJECT</text>
           <text x={318} y={102} textAnchor="end">INVESTORS</text>
         </g>
@@ -146,7 +146,7 @@ export function HeroGrow() {
       <Layer box={span([HUB, HAND])} className={entFade}><path d={seg(HUB, HAND, 20, 2)} fill="none" stroke={W} strokeWidth="1.3" strokeLinecap="round" /></Layer>
       <Layer box={around(HUB, 21)} className={hub}>
         <circle cx={HUB.x} cy={HUB.y} r={19} fill="#0A0A0A" stroke={W} strokeWidth="1.6" />
-        <text x={HUB.x - 1} y={HUB.y + 7} textAnchor="middle" fontFamily="var(--font-display), 'Space Grotesk', sans-serif" fontWeight="600" fontSize="20" fill={W}>P<tspan fill={RED}>.</tspan></text>
+        <text x={HUB.x - 1} y={HUB.y + 7} textAnchor="middle" style={{ fontFamily: "var(--font-display)" }} fontWeight="600" fontSize="20" fill={W}>P<tspan fill={RED}>.</tspan></text>
       </Layer>
 
       {/* 3. capital flows through the network; the project grows */}

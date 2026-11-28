@@ -130,7 +130,7 @@ export default async function EventPage({ params }: P) {
                     {p.detail && <p className={s.panelFocus}>{p.detail}</p>}
                     {sps.map((sp) => (
                       <div key={sp.name} className={s.spRow}>
-                        {sp.photo && <span className={s.spPh} style={bgStyle(sp.photo)} role="img" aria-label={sp.name} />}
+                        {sp.photo && <span className={s.spPh} style={bgStyle(sp.photo, "cover", 256)} role="img" aria-label={sp.name} />}
                         <div><div className={s.spName}>{sp.name}</div><div className={s.spTitle}>{sp.title}</div></div>
                       </div>
                     ))}
@@ -151,7 +151,7 @@ export default async function EventPage({ params }: P) {
             <div className={s.prevGrid}>
               {prev.map((p) => (
                 <div key={p.name} className={s.prev}>
-                  <div className={s.prevPhoto} style={bgStyle(p.photo)} role="img" aria-label={p.name} />
+                  <div className={s.prevPhoto} style={bgStyle(p.photo, "cover", 640)} role="img" aria-label={p.name} />
                   <div><div className={s.gName}>{p.name}</div><div className={s.gTitle}>{p.title}</div></div>
                 </div>
               ))}
@@ -183,8 +183,8 @@ export default async function EventPage({ params }: P) {
             <div className={s.headRow}><div className={s.stack8}><span className={s.kicker}>Organising partners</span><h2 className={s.h2x}>In partnership with</h2></div><a className={s.partnerLink} href={`mailto:${e.email || "info@privatewealth.institute"}?subject=${encodeURIComponent(`${e.series} ${e.city} — Partnership`)}`}>Partnership opportunities →</a></div>
             <div className={s.partnerGrid}>
               {partners.map((p) => (
-                p.link ? <a key={p.name} className={s.partner} href={p.link} target="_blank" rel="noopener">{p.logo ? <span className={s.partnerLogo} style={bgStyle(p.logo, "contain")} role="img" aria-label={p.name} /> : <span>{p.name}</span>}</a>
-                  : <div key={p.name} className={s.partner}>{p.logo ? <span className={s.partnerLogo} style={bgStyle(p.logo, "contain")} role="img" aria-label={p.name} /> : <span>{p.name}</span>}</div>
+                p.link ? <a key={p.name} className={s.partner} href={p.link} target="_blank" rel="noopener">{p.logo ? <span className={s.partnerLogo} style={bgStyle(p.logo, "contain", 640)} role="img" aria-label={p.name} /> : <span>{p.name}</span>}</a>
+                  : <div key={p.name} className={s.partner}>{p.logo ? <span className={s.partnerLogo} style={bgStyle(p.logo, "contain", 640)} role="img" aria-label={p.name} /> : <span>{p.name}</span>}</div>
               ))}
             </div>
           </div>

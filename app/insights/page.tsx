@@ -181,7 +181,7 @@ export default async function Insights() {
             <div className="arts">
               {side.map((a, n) => n === 0 ? (
                 <Link key={a.slug} className="art-feat" href={`/insights/${a.slug}`}>
-                  <span className="art-cover" style={a.image ? { color: "transparent", ...bgStyle(a.image) } : undefined}>{a.image ? "" : `${a.topic}.`}</span>
+                  <span className="art-cover" style={a.image ? { color: "transparent", ...bgStyle(a.image, "cover", 828) } : undefined}>{a.image ? "" : `${a.topic}.`}</span>
                   <span className="art-meta">{a.topic} <span>· {longDate(a.date)}</span></span>
                   <span className="art-t">{a.title}</span>
                   {a.excerpt && <span className="art-x">{a.excerpt}</span>}

@@ -21,9 +21,19 @@ export function splitFocus(url?: string | null): { src: string; fx: number; fy: 
   const clamp = (n: number) => Math.max(0, Math.min(100, n));
   return { src, fx: m ? clamp(Number(m[1])) : 50, fy: m ? clamp(Number(m[2])) : 50 };
 }
+/** The site's own photos are resized and sent as WebP by the image service. Widths must be one of Next's standard sizes. */
+export type ImgWidth = 256 | 384 | 640 | 828 | 1080 | 1200 | 1920;
+export function optimized(src: string, w: ImgWidth = 1200): string {
+  const own = src.startsWith("/") && !src.startsWith("//") && !/\.svg($|\?)/i.test(src);
+  return own ? `/_next/image?url=${encodeURIComponent(src)}&w=${w}&q=75` : src;
+}
+/** srcset for an <img> of one of the site's own photos. */
+export function srcSet(src: string, widths: ImgWidth[]): string | undefined {
+  return optimized(src) === src ? undefined : widths.map((w) => `${optimized(src, w)} ${w}w`).join(", ");
+}
 /** CSS for a cropped background image that keeps its focus point in view. */
-export function bgStyle(url?: string | null, fit: "cover" | "contain" = "cover"): React.CSSProperties | undefined {
+export function bgStyle(url?: string | null, fit: "cover" | "contain" = "cover", w: ImgWidth = 1200): React.CSSProperties | undefined {
   if (!url) return undefined;
   const { src, fx, fy } = splitFocus(url);
-  return { backgroundImage: `url(${src})`, backgroundSize: fit, backgroundPosition: `${fx}% ${fy}%`, backgroundRepeat: "no-repeat" };
+  return { backgroundImage: `url("${optimized(src, w)}")`, backgroundSize: fit, backgroundPosition: `${fx}% ${fy}%`, backgroundRepeat: "no-repeat" };
 }

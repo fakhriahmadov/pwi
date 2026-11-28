@@ -12,6 +12,8 @@ const THEME: Record<string, string> = { billionaires: "Fortunes", unicorns: "New
 import { site } from "@/content/site";
 
 export const revalidate = 300;
+// Each story page is built on its first visit and then served from the cache (refreshed every 5 minutes or when edited).
+export const generateStaticParams = async () => [] as { slug: string }[];
 type P = { params: Promise<{ slug: string }> };
 
 export async function generateMetadata({ params }: P): Promise<Metadata> {

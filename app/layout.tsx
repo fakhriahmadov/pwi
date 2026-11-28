@@ -4,6 +4,7 @@ import { Footer } from "@/components/Footer";
 import { site } from "@/content/site";
 import { isPreview } from "@/lib/content";
 import { upcomingEvents } from "@/lib/events";
+import "@/styles/fonts.css";
 import "@/styles/design-system/tokens.css";
 import "@/styles/design-system/bundle.css";
 import "./globals.css";
@@ -29,10 +30,10 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   return (
     <html lang="en">
       <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
-        {/* eslint-disable-next-line @next/next/no-page-custom-font */}
-        <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet" />
+        {/* Fonts come from this site, not Google. The three used above the fold start downloading straight away. */}
+        <link rel="preload" href="/fonts/space-grotesk-300-600-latin.woff2" as="font" type="font/woff2" crossOrigin="" />
+        <link rel="preload" href="/fonts/poppins-300-latin.woff2" as="font" type="font/woff2" crossOrigin="" />
+        <link rel="preload" href="/fonts/poppins-400-latin.woff2" as="font" type="font/woff2" crossOrigin="" />
         <JsonLd data={[organizationLd(), websiteLd()]} />
         {plausible && <script defer data-domain={plausible} src="https://plausible.io/js/script.js" />}
       </head>

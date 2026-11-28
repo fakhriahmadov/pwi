@@ -15,7 +15,7 @@ const short = (n: string) => n.replace(/ Index$/, "");
 const P = (v: number) => (v / 10).toFixed(2) + "%";
 const pct = (x: number) => (x >= 0 ? "+" : "−") + Math.abs(x).toFixed(1) + "%";
 const fmtW = (bn: number) => (bn >= 1000 ? "€" + (bn / 1000).toFixed(1) + " tn" : "€" + Math.round(bn) + " bn");
-const GD = "'Space Grotesk', sans-serif";
+const GD = "var(--font-display)";
 const NUM: React.CSSProperties = { fontFamily: GD, fontSize: "clamp(18px, 2.4vw, 22px)", fontWeight: 500, fontVariantNumeric: "tabular-nums" };
 const COMPARE_STYLES: [string, string, number][] = [["#0A0A0A", "", 3], ["#C42F33", "", 3], ["#5E5A54", "10 6", 2.5], ["#8C877F", "2 6", 3], ["#3D3B38", "14 5 3 5", 2.5], ["#B5B0A8", "4 4", 2.5]];
 

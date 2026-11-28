@@ -3,9 +3,14 @@ import type { NextConfig } from "next";
 // Old Wix URLs → new URLs, so links and search rankings survive the move.
 const nextConfig: NextConfig = {
   // Admin image uploads (5 MB max per image, checked in app/admin/about/actions.ts)
-  experimental: { serverActions: { bodySizeLimit: "6mb" } },
+  // inlineCss: styles arrive inside the page itself, so the first paint does not wait for separate style-sheet downloads.
+  experimental: { serverActions: { bodySizeLimit: "6mb" }, inlineCss: true },
   // The investor simulator is served only to confirmed members, so it lives outside public/.
   outputFileTracingIncludes: { "/investors/simulator": ["./content/investors/**"] },
+  // The region filter on All news is a pre-built page per region; the address visitors see stays /news?region=…
+  async rewrites() {
+    return { beforeFiles: [{ source: "/news", has: [{ type: "query", key: "region", value: "(?<region>[a-z-]+)" }], destination: "/news/r/:region" }] };
+  },
   async redirects() {
     return [
       { source: "/post/:slug", destination: "/insights/:slug", permanent: true },
@@ -22,6 +27,7 @@ const nextConfig: NextConfig = {
   },
   async headers() {
     return [
+      { source: "/fonts/:file*", headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }] },
       {
         source: "/:path*",
         headers: [
@@ -41,8 +47,8 @@ const nextConfig: NextConfig = {
           { key: "Content-Security-Policy", value: [
             "default-src 'self'",
             "script-src 'self' 'unsafe-inline' https://plausible.io https://cdnjs.cloudflare.com",
-            "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
-            "font-src 'self' data: https://fonts.gstatic.com",
+            "style-src 'self' 'unsafe-inline'",
+            "font-src 'self' data:",
             "img-src 'self' data: blob: https:",
             "connect-src 'self' https://plausible.io",
             "frame-src 'self'",

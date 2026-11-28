@@ -7,6 +7,12 @@ import { IndexChart } from "@/components/IndexChart";
 import { JsonLd, abs, breadcrumbLd, orgId } from "@/lib/seo";
 
 type P = { params: Promise<{ slug: string }> };
+
+// Built once and kept for an hour (admin changes refresh it straight away), instead of recomputed on every visit.
+export const revalidate = 3600;
+export async function generateStaticParams() {
+  return (await getPublishedIndexes()).map((i) => ({ slug: i.slug }));
+}
 const v = (k: string, val: string) => ({ [k]: val }) as React.CSSProperties;
 
 export async function generateMetadata({ params }: P): Promise<Metadata> {
