@@ -35,3 +35,21 @@ export const breadcrumbLd = (items: [string, string][]) => ({
 export function JsonLd({ data }: { data: object | object[] }) {
   return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data).replace(/</g, "\\u003c") }} />;
 }
+
+/** "2027-06-11" + "09:00" + "Europe/Madrid" → "2027-06-11T09:00:00+02:00" (Google wants the event's own offset). */
+export function isoInZone(date: string, time: string | undefined, tz: string | undefined) {
+  if (!time) return date;
+  const [h, m] = time.split(":").map(Number);
+  const guess = new Date(`${date}T${String(h).padStart(2, "0")}:${String(m || 0).padStart(2, "0")}:00Z`);
+  try {
+    const parts = Object.fromEntries(new Intl.DateTimeFormat("en-GB", { timeZone: tz || "UTC", hourCycle: "h23", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit" }).formatToParts(guess).map((p) => [p.type, p.value]));
+    const asLocal = Date.UTC(+parts.year, +parts.month - 1, +parts.day, +parts.hour, +parts.minute);
+    const off = Math.round((asLocal - guess.getTime()) / 60000); // minutes ahead of UTC
+    const sign = off >= 0 ? "+" : "-", a = Math.abs(off);
+    return `${date}T${String(h).padStart(2, "0")}:${String(m || 0).padStart(2, "0")}:00${sign}${String(Math.floor(a / 60)).padStart(2, "0")}:${String(a % 60).padStart(2, "0")}`;
+  } catch { return `${date}T${time}`; }
+}
+const TZ_COUNTRY: Record<string, string> = { "Europe/Madrid": "ES", "Europe/Vienna": "AT", "Asia/Dubai": "AE", "Europe/London": "GB", "Europe/Paris": "FR", "Europe/Berlin": "DE", "Europe/Zurich": "CH", "Europe/Rome": "IT", "Europe/Lisbon": "PT", "Europe/Athens": "GR" };
+export const countryOf = (tz?: string) => (tz && TZ_COUNTRY[tz]) || undefined;
+/** Only images we host can be relied on by search engines (Wix links may disappear). */
+export const ownImage = (...urls: (string | undefined)[]) => { const u = urls.find((x) => x && !/wixstatic/.test(x)); return u ? abs(u) : undefined; };

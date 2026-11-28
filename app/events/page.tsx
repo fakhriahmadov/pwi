@@ -6,8 +6,9 @@ import { accentVars } from "@/lib/accent";
 import { bgStyle } from "@/lib/image-specs";
 import { getContent } from "@/lib/content";
 import s from "./events.module.css";
+import { JsonLd, abs } from "@/lib/seo";
 
-export const metadata: Metadata = { title: "Events", description: "Future. Summit — private conversations on how we live, build businesses and shape wealth." };
+export const metadata: Metadata = { title: "Events — Future. Summit", description: "Future. Summit — one-day private conversations for founders, family principals and investors on how we live, build businesses and shape wealth. Upcoming summits and past editions.", alternates: { canonical: "/events" } };
 export const revalidate = 300;
 
 const WORDS = ["No summits", "One summit", "Two summits", "Three summits", "Four summits", "Five summits"];
@@ -17,8 +18,11 @@ export default async function Events() {
   const up = await upcomingEvents();
   const past = await pastEvents();
   const n = up[0];
+  // Upcoming summits as a list search engines can read (each item points to the event page's full Event data)
+  const list = { "@context": "https://schema.org", "@type": "ItemList", name: "Upcoming Future. Summit events", itemListElement: up.map((e, i) => ({ "@type": "ListItem", position: i + 1, url: abs(`/events/${e.slug}`), name: `${e.series} ${e.city} ${e.date.slice(0, 4)}` })) };
   return (
     <>
+      {up.length > 0 && <JsonLd data={list} />}
       <section className={s.hero}>
         <div className={s.wrap}>
           <div>

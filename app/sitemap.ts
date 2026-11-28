@@ -12,9 +12,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   return [
     ...["/", "/about", "/insights", "/insights/articles", "/news", "/events", "/contact", "/legal/imprint", "/legal/privacy"].map((p) => ({ url: u(p), changeFrequency: (p === "/" || p === "/news" ? "daily" : "weekly") as "daily" | "weekly" })),
     ...(await allNews()).map((n) => ({ url: u(`/news/${n.slug}`), lastModified: n.eventDate, changeFrequency: "monthly" as const })),
-    ...articles.map((a) => ({ url: u(`/insights/${a.slug}`), lastModified: a.date })),
+    ...articles.map((a) => ({ url: u(`/insights/${a.slug}`), lastModified: a.date, ...(a.image ? { images: [u(a.image)] } : {}) })),
     ...topics.map((t) => ({ url: u(`/insights/topic/${topicSlug(t)}`) })),
     ...(await getPublishedIndexes()).map((i) => ({ url: u(`/indexes/${i.slug}`) })),
-    ...(await allEvents()).map((e) => ({ url: u(`/events/${e.slug}`) })),
+    ...(await allEvents()).map((e) => { const img = [e.cardPhoto, e.photo].find((x) => x && !/wixstatic/.test(x)); return { url: u(`/events/${e.slug}`), changeFrequency: "weekly" as const, priority: e.date >= new Date().toISOString().slice(0, 10) ? 0.9 : 0.5, ...(img ? { images: [u(img)] } : {}) }; }),
   ];
 }

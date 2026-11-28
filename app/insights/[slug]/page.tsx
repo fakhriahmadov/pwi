@@ -16,7 +16,8 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: P): Promise<Metadata> {
   const a = await getArticle((await params).slug);
   if (!a) return {};
-  return { title: a.title, description: a.excerpt, alternates: { canonical: `/insights/${a.slug}` }, openGraph: { type: "article", title: a.title, description: a.excerpt, url: `/insights/${a.slug}`, publishedTime: a.date, authors: [a.author], section: a.topic } };
+  const img = a.image ? [{ url: a.image, width: 1800, height: 772, alt: a.title }] : undefined;
+  return { title: a.title, description: a.excerpt, alternates: { canonical: `/insights/${a.slug}` }, openGraph: { type: "article", title: a.title, description: a.excerpt, url: `/insights/${a.slug}`, publishedTime: a.date, authors: [a.author], section: a.topic, tags: [a.topic, "private wealth"], ...(img ? { images: img } : {}) }, twitter: { card: "summary_large_image", title: a.title, description: a.excerpt, ...(img ? { images: [a.image!] } : {}) } };
 }
 
 export default async function ArticlePage({ params }: P) {
@@ -29,7 +30,7 @@ export default async function ArticlePage({ params }: P) {
   }
   const related = (await getArticles()).filter((x) => x.slug !== a.slug).sort((x, y) => (x.topic === a.topic ? 0 : 1) - (y.topic === a.topic ? 0 : 1)).slice(0, 3);
   const url = `${site.url}/insights/${a.slug}`;
-  const jsonLd = [{ "@context": "https://schema.org", "@type": "Article", "@id": `${url}#article`, mainEntityOfPage: url, url, headline: a.title, description: a.excerpt || undefined, datePublished: a.date, articleSection: a.topic, inLanguage: "en-GB", isAccessibleForFree: true, image: abs("/icon.png"), author: { "@type": "Person", name: a.author, worksFor: { "@id": orgId } }, publisher: { "@id": orgId } }, breadcrumbLd([["Home", "/"], ["Insights", "/insights"], [a.topic, `/insights/topic/${topicSlug(a.topic)}`], [a.title, `/insights/${a.slug}`]])];
+  const jsonLd = [{ "@context": "https://schema.org", "@type": "Article", "@id": `${url}#article`, mainEntityOfPage: url, url, headline: a.title, description: a.excerpt || undefined, datePublished: a.date, articleSection: a.topic, inLanguage: "en-GB", isAccessibleForFree: true, image: a.image ? [abs(a.image)] : abs("/icon.png"), wordCount: a.html.replace(/<[^>]+>/g, " ").split(/\s+/).filter(Boolean).length, keywords: [a.topic, "private wealth", "billionaires"].join(", "), about: { "@type": "Thing", name: a.topic }, author: a.author === site.name ? { "@id": orgId } : { "@type": "Person", name: a.author, worksFor: { "@id": orgId } }, publisher: { "@id": orgId } }, breadcrumbLd([["Home", "/"], ["Insights", "/insights"], [a.topic, `/insights/topic/${topicSlug(a.topic)}`], [a.title, `/insights/${a.slug}`]])];
   return (
     <>
       <article>
@@ -46,7 +47,7 @@ export default async function ArticlePage({ params }: P) {
           </div>
         </header>
         <div style={{ maxWidth: "var(--content-max)", margin: "0 auto", padding: "0 var(--gutter)" }}>
-          {a.image ? <img src={a.image} alt="" style={{ aspectRatio: "21/9", objectFit: "cover", width: "100%" }} /> : <div className="ph ph-wide">{a.topic}<span className="dot">.</span></div>}
+          {a.image ? <img src={a.image} alt={a.title} width={1800} height={772} fetchPriority="high" style={{ aspectRatio: "21/9", objectFit: "cover", width: "100%", height: "auto" }} /> : <div className="ph ph-wide">{a.topic}<span className="dot">.</span></div>}
         </div>
         <div className="wrap row" style={{ ["--g" as string]: "48px 80px", alignItems: "flex-start", paddingTop: "clamp(30px,7vw,72px)" }}>
           <aside aria-label="Share" className="stack art-aside" style={{ flex: "0 1 min(200px, 100%)", ["--g" as string]: "16px" }}>

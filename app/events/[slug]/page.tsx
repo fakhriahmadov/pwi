@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import { JsonLd, abs, orgId } from "@/lib/seo";
+import { JsonLd, abs, orgId, isoInZone, countryOf, ownImage, breadcrumbLd } from "@/lib/seo";
 import { allEvents, getEvent, isPast, passPriceLabel, upcomingEvents } from "@/lib/events";
 import { longDate, weekday, monthYear, dayOfMonth } from "@/lib/format";
 import { accentVars, accentMarks } from "@/lib/accent";
@@ -15,7 +15,14 @@ type P = { params: Promise<{ slug: string }> };
 export async function generateStaticParams() { return (await allEvents()).map((e) => ({ slug: e.slug })); }
 export async function generateMetadata({ params }: P): Promise<Metadata> {
   const e = await getEvent((await params).slug);
-  return e ? { title: `${e.series} ${e.city}`, description: e.tagline || e.description, alternates: { canonical: `/events/${e.slug}` } } : {};
+  if (!e) return {};
+  const when = new Date(`${e.date}T12:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+  const title = `${e.series} ${e.city} ${e.date.slice(0, 4)} · ${when}`;
+  const description = `${when}${e.venue ? `, ${e.venue}` : ""}${e.city ? `, ${e.city}` : ""}. ${e.tagline || e.description || ""}`.trim().slice(0, 300);
+  const img = ownImage(e.cardPhoto, e.photo);
+  return { title, description, alternates: { canonical: `/events/${e.slug}` },
+    openGraph: { type: "website", title, description, url: `/events/${e.slug}`, ...(img ? { images: [{ url: img, alt: `${e.series} ${e.city}` }] } : {}) },
+    twitter: { card: "summary_large_image", title, description, ...(img ? { images: [img] } : {}) } };
 }
 
 const WORDS = ["", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten", "Eleven", "Twelve"];
@@ -54,11 +61,20 @@ export default async function EventPage({ params }: P) {
   const label = e.registration === "approval" ? "Request an invitation" : "Register as an attendee";
   const venue = e.venue || "Venue to be announced";
   const menu = [["About", "#about"], ["Programme", "#programme"], ...(prev.length ? [["Previous speakers", "#speakers"]] : []), ["Venue", "#venue"], ...(partners.length ? [["Partners", "#partners"]] : [])];
-  const jsonLd = {
-    "@context": "https://schema.org", "@type": "Event", name: `${e.series} ${e.city}`, startDate: e.startTime ? `${e.date}T${e.startTime}` : e.date,
-    eventStatus: "https://schema.org/EventScheduled", eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode", description: e.description,
-    location: { "@type": "Place", name: e.venue, address: e.address }, organizer: { "@id": orgId }, url: abs(`/events/${e.slug}`), inLanguage: "en-GB",
-  };
+  const addr = (e.address || "").split("·").map((x) => x.trim());
+  const postal = /^(\d{4,5})\s+(.+)$/.exec(addr[1] || "");
+  const img = ownImage(e.cardPhoto, e.photo);
+  const regUrl = e.ticketUrl || e.externalRegistrationUrl || abs(`/events/${e.slug}/register`);
+  const jsonLd = [{
+    "@context": "https://schema.org", "@type": "BusinessEvent", "@id": abs(`/events/${e.slug}#event`), name: `${e.series} ${e.city} ${e.date.slice(0, 4)}`,
+    startDate: isoInZone(e.date, e.startTime, e.timezone), endDate: isoInZone(e.date, e.endTime || e.startTime, e.timezone),
+    eventStatus: "https://schema.org/EventScheduled", eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
+    description: [e.tagline, e.description].filter(Boolean).join(" "), ...(img ? { image: [img] } : {}),
+    location: { "@type": "Place", name: e.venue || e.city, address: { "@type": "PostalAddress", streetAddress: addr[0] || undefined, postalCode: postal?.[1], addressLocality: postal?.[2] || e.city, addressCountry: countryOf(e.timezone) } },
+    organizer: { "@id": orgId }, url: abs(`/events/${e.slug}`), inLanguage: "en-GB",
+    ...(isPast(e) || e.registration === "closed" ? {} : { offers: { "@type": "Offer", url: regUrl, availability: "https://schema.org/InStock", ...(e.registration === "approval" ? { description: "By invitation — every request is reviewed" } : {}) } }),
+    ...(e.programme?.length ? { subEvent: e.programme.filter((x) => !x.isBreak && !x.isExtra).map((x) => ({ "@type": "Event", name: x.title, ...(x.detail ? { description: x.detail } : {}), startDate: isoInZone(e.date, x.time?.split("–")[0], e.timezone), endDate: isoInZone(e.date, x.time?.split("–")[1] || x.time?.split("–")[0], e.timezone), location: { "@type": "Place", name: e.venue || e.city } })) } : {}),
+  }, breadcrumbLd([["Home", "/"], ["Events", "/events"], [`${e.series} ${e.city}`, `/events/${e.slug}`]])];
 
   return (
     <div style={accentVars(e.accent, e.textColor)} className={accentMarks(e.accent, e.textColor) ? s.marks : undefined}>

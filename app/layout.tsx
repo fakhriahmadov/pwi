@@ -16,7 +16,8 @@ export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: { default: site.name, template: `%s · ${site.name}` },
   description: site.tagline,
-  openGraph: { siteName: site.name, type: "website", locale: "en_GB" },
+  openGraph: { siteName: site.name, type: "website", locale: "en_GB", images: [{ url: "/og-default.jpg", width: 1200, height: 630, alt: site.name }] },
+  twitter: { card: "summary_large_image" },
   alternates: { types: { "application/rss+xml": [{ url: "/news/rss.xml", title: "Daily brief" }, { url: "/insights/rss.xml", title: "Insights" }] } },
 };
 

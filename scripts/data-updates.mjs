@@ -28,6 +28,12 @@ const UPDATES = [
     // The yellow "Register →" button opens the Weezevent page (editable in Admin → Events → “Register →” button link).
     apply(d) { if (!d.ticketUrl) d.ticketUrl = "https://my.weezevent.com/future-summit-ibiza"; return d; },
   },
+  {
+    id: "ibiza-breaks-2026-11",
+    slug: "future-summit-ibiza-2027",
+    // Coffee breaks and lunch are breaks, not conversations ("10 conversations. One day.")
+    apply(d) { for (const x of d.programme || []) if (x && /coffee|lunch|break/i.test(x.title || "") && !x.isExtra) x.isBreak = true; return d; },
+  },
 ];
 
 // Articles kept as files that should also be editable in Admin → Insights right away (same as "Make them editable").
