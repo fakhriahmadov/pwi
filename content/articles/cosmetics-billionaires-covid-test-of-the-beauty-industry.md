@@ -5,7 +5,7 @@ excerpt: "Cosmetics has produced 32 billionaires since 2000 — 11 of them women
 topic: "Industries"
 date: "2020-11-20"
 read: "6 min"
-author: "Private Wealth Institute"
+author: "Fakhri Ahmadov"
 ---
 
 Cosmetics has produced 32 billionaires since 2000, and 11 of them are women — a higher share than almost any other industry. Yet the sector has been slow to mint new fortunes: its share of the world's billionaires has fallen from 2.5% to 1.0% over twenty years, even as the wealth it holds stays concentrated in a handful of families.
@@ -76,7 +76,7 @@ Three conclusions stand out. First, cosmetics wealth is family wealth, and it is
 
 ## About the report
 
-*Cosmetics Billionaires — Research report* was produced by the Private Wealth Institute in November 2020. It studies the cosmetics billionaires of the past two decades according to Forbes, covering their wealth as well as material events in their lives, and sets the results against the largest listed cosmetics companies. The authors are Fakhri Ahmadov, Amir Guluzade, Nadir Bakhishov and Zulfiyya Valiyeva.
+*Cosmetics Billionaires — Research report* was produced by the Private Wealth Institute in November 2020, led by Fakhri Ahmadov. It studies the cosmetics billionaires of the past two decades according to Forbes, covering their wealth as well as material events in their lives, and sets the results against the largest listed cosmetics companies.
 
 **[Download the full report (PDF, 15 pages)](/reports/cosmetics-billionaires-2020.pdf)** — including the industry map and the market-value chart of the largest listed firms.
 

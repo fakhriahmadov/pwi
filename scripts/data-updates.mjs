@@ -185,6 +185,18 @@ if (!process.env.DATABASE_URL) {
       await db.contentBlock.create({ data: { key, published: { appliedAt: new Date().toISOString() }, updatedBy: "deploy" } });
       console.log(`[data-updates] article ${slug}: full article saved in Admin → Insights.`);
     }
+    // Cosmetics report: Fakhri Ahmadov as the only author (changes only the author and that sentence, keeping any other admin edits).
+    if (!(await db.contentBlock.findUnique({ where: { key: "data-update:cosmetics-author-2026-11" } }))) {
+      const row = await db.article.findUnique({ where: { slug: "cosmetics-billionaires-covid-test-of-the-beauty-industry" } });
+      if (row) {
+        const body = row.body
+          .replace("was produced by the Private Wealth Institute in November 2020.", "was produced by the Private Wealth Institute in November 2020, led by Fakhri Ahmadov.")
+          .replace(" The authors are Fakhri Ahmadov, Amir Guluzade, Nadir Bakhishov and Zulfiyya Valiyeva.", "");
+        await db.article.update({ where: { id: row.id }, data: { author: "Fakhri Ahmadov", body } });
+        console.log("[data-updates] cosmetics-author-2026-11: author set to Fakhri Ahmadov.");
+      }
+      await db.contentBlock.create({ data: { key: "data-update:cosmetics-author-2026-11", published: { appliedAt: new Date().toISOString() }, updatedBy: "deploy" } });
+    }
     for (const slug of ARTICLES) {
       if (await db.article.findUnique({ where: { slug } })) { console.log(`[data-updates] article ${slug}: already in Admin → Insights.`); continue; }
       const file = `content/articles/${slug}.md`;
