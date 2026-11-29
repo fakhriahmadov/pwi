@@ -45,6 +45,8 @@ const WIX_IMAGES = {
 
 // Articles kept as files that should also be editable in Admin → Insights right away (same as "Make them editable").
 const ARTICLES = ["european-women-billionaires-2026"];
+// Articles rewritten in their file that must replace the copy saved in Admin → Insights, once (marker "data-update:article-<id>").
+const ARTICLE_REFRESH = [{ id: "cosmetics-2026-11", slug: "cosmetics-billionaires-covid-test-of-the-beauty-industry" }];
 
 const PROGRAMME = [
   {
@@ -167,6 +169,18 @@ if (!process.env.DATABASE_URL) {
       }
       await db.contentBlock.create({ data: { key: "data-update:wix-images-2026-11", published: { appliedAt: new Date().toISOString(), changed: n }, updatedBy: "deploy" } });
       console.log(`[data-updates] wix-images-2026-11: ${n} saved items now use the site's own copies.`);
+    }
+    for (const { id, slug } of ARTICLE_REFRESH) {
+      const key = `data-update:article-${id}`;
+      if (await db.contentBlock.findUnique({ where: { key } })) continue;
+      const file = `content/articles/${slug}.md`;
+      if (!fs.existsSync(file)) continue;
+      const { data, content } = matter(fs.readFileSync(file, "utf8"));
+      // coverId null: the cover comes from the article file (the new illustration) until a new one is uploaded in the admin.
+      const fields = { title: String(data.title), excerpt: String(data.excerpt ?? ""), topic: String(data.topic ?? "Insights"), author: String(data.author ?? "Private Wealth Institute"), date: String(data.date), body: content.replace(/<!--[\s\S]*?-->/g, "").trim(), status: "published", coverId: null };
+      await db.article.upsert({ where: { slug }, update: fields, create: { slug, ...fields } });
+      await db.contentBlock.create({ data: { key, published: { appliedAt: new Date().toISOString() }, updatedBy: "deploy" } });
+      console.log(`[data-updates] article ${slug}: full article saved in Admin → Insights.`);
     }
     for (const slug of ARTICLES) {
       if (await db.article.findUnique({ where: { slug } })) { console.log(`[data-updates] article ${slug}: already in Admin → Insights.`); continue; }
