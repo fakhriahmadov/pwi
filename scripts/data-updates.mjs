@@ -32,7 +32,7 @@ const UPDATES = [
     id: "ibiza-leave-behind-2026-11",
     slug: "future-summit-ibiza-2027",
     // 18:00 session "What We Leave Behind": a positive line that matches its themes (only if the old wording is still there).
-    apply(d) { for (const x of d.programme || []) if (x && x.detail === "How families preserve wealth without preserving the past") x.detail = "Legacy, art, philanthropy and business — what families build to last"; return d; },
+    apply(d) { for (const x of d.programme || []) if (x && x.detail === "How families preserve wealth without preserving the past") x.detail = "Legacy, art, philanthropy and the environment across generations"; return d; },
   },
   {
     id: "ibiza-breaks-2026-11",
@@ -127,7 +127,7 @@ const PROGRAMME = [
   {
     "time": "18:00–18:45",
     "title": "What We Leave Behind",
-    "detail": "Legacy, art, philanthropy and business — what families build to last"
+    "detail": "Legacy, art, philanthropy and the environment across generations"
   },
   {
     "time": "18:45–19:00",
