@@ -63,6 +63,7 @@
 .pi-ins .art-row{display:flex;flex-direction:column;gap:4px;padding:14px 0;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink)}
 .pi-ins .art-row .art-t{font-size:16px}
 .pi-ins .art-row:last-child{border-bottom:0;padding-bottom:0}
+.pi-ins .art-row .art-m{display:none}
 .pi-ins .art-feat:hover .art-t,.pi-ins .art-row:hover .art-t{color:var(--red)}
 @media (max-width:1000px){
   .pi-ins .pi-wrap{grid-template-columns:minmax(0,1fr);display:flex;flex-direction:column;align-items:stretch}
@@ -79,3 +80,11 @@
   .pi-ins .art-row:last-child{border-bottom:0;padding-bottom:0}
 }
 @media (prefers-reduced-motion:reduce){.pi-ins .rv,.pi-ins .hero-line,.pi-ins .fade-a,.pi-ins .rise,.pi-ins .grow,.pi-ins .ticker{animation:none;opacity:1;transform:none;stroke-dashoffset:0;clip-path:none}.pi-ins .arrow{transition:none}}
+
+/* Phones: every card in the sideways "Latest articles" list has a cover, title and summary, like the first */
+@media (max-width:640px){
+  .pi-ins .art-row{gap:10px}
+  .pi-ins .art-row .art-t{font-size:20px}
+  .pi-ins .art-row .art-cover.art-m{display:flex}
+  .pi-ins .art-row .art-x.art-m{display:block}
+}

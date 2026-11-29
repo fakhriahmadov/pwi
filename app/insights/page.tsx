@@ -187,7 +187,11 @@ export default async function Insights() {
                   {a.excerpt && <span className="art-x">{a.excerpt}</span>}
                 </Link>
               ) : (
-                <Link key={a.slug} className="art-row" href={`/insights/${a.slug}`}><span className="art-meta">{a.topic} <span>· {longDate(a.date)}</span></span><span className="art-t">{a.title}</span></Link>
+                <Link key={a.slug} className="art-row" href={`/insights/${a.slug}`}>
+                  {/* Cover and summary show on phones only, so every card in the sideways list looks like the first one */}
+                  <span className="art-cover art-m" aria-hidden="true" style={a.image ? { color: "transparent", ...bgStyle(a.image, "cover", 828) } : undefined}>{a.image ? "" : `${a.topic}.`}</span>
+                  <span className="art-meta">{a.topic} <span>· {longDate(a.date)}</span></span><span className="art-t">{a.title}</span>
+                  {a.excerpt && <span className="art-x art-m">{a.excerpt}</span>}</Link>
               ))}
               {side.length === 0 && <p style={{ margin: 0, fontSize: 14, color: "var(--ink-muted)" }}>The first articles are on their way.</p>}
             </div>
