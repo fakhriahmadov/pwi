@@ -38,7 +38,7 @@ const UPDATES = [
     id: "ibiza-how-we-own-2026-11",
     slug: "future-summit-ibiza-2027",
     // "How we own" theme card: a positive line (only if the old wording is still there).
-    apply(d) { for (const t of d.themes || []) if (t && t.text === "Luxury, talent and legacy — how families preserve wealth, and pass it on, without preserving the past.") t.text = "Family and legacy — how families grow their wealth and pass it on."; return d; },
+    apply(d) { for (const t of d.themes || []) if (t && t.text === "Luxury, talent and legacy — how families preserve wealth, and pass it on, without preserving the past.") t.text = "Ownership and legacy — how wealth is grown and passed on."; return d; },
   },
   {
     id: "ibiza-wellbeing-2026-11",
@@ -49,8 +49,8 @@ const UPDATES = [
   {
     id: "ibiza-how-we-own-2-2026-11",
     slug: "future-summit-ibiza-2027",
-    // "How we own" theme card, simpler wording without "luxury" and "talent" (only if not edited since).
-    apply(d) { for (const t of d.themes || []) if (t && t.text === "Luxury, talent and legacy — how families grow their wealth and pass it on.") t.text = "Family and legacy — how families grow their wealth and pass it on."; return d; },
+    // "How we own" theme card: simpler wording, about owners in general, not only families (only if not edited since).
+    apply(d) { for (const t of d.themes || []) if (t && t.text === "Luxury, talent and legacy — how families grow their wealth and pass it on.") t.text = "Ownership and legacy — how wealth is grown and passed on."; return d; },
   },
   {
     id: "ibiza-breaks-2026-11",
