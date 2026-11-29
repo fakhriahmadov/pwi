@@ -41,6 +41,12 @@ const UPDATES = [
     apply(d) { for (const t of d.themes || []) if (t && t.text === "Luxury, talent and legacy — how families preserve wealth, and pass it on, without preserving the past.") t.text = "Luxury, talent and legacy — how families grow their wealth and pass it on."; return d; },
   },
   {
+    id: "ibiza-wellbeing-2026-11",
+    slug: "future-summit-ibiza-2027",
+    // 17:15 session renamed "The New Culture of Wellbeing" with the line "Sport, health, beauty" (speakers kept; only if not edited since).
+    apply(d) { for (const x of d.programme || []) if (x && x.title === "The New Culture of Sport & Wellbeing") { x.title = "The New Culture of Wellbeing"; if (!x.detail || x.detail === "Performance, community, travel, wellbeing and the new active lifestyle economy") x.detail = "Sport, health, beauty"; } return d; },
+  },
+  {
     id: "ibiza-breaks-2026-11",
     slug: "future-summit-ibiza-2027",
     // Coffee breaks and lunch are breaks, not conversations ("10 conversations. One day.")
@@ -127,8 +133,8 @@ const PROGRAMME = [
   },
   {
     "time": "17:15–18:00",
-    "title": "The New Culture of Sport & Wellbeing",
-    "detail": "Performance, community, travel, wellbeing and the new active lifestyle economy"
+    "title": "The New Culture of Wellbeing",
+    "detail": "Sport, health, beauty"
   },
   {
     "time": "18:00–18:45",
