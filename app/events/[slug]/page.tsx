@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import { JsonLd, abs, orgId, isoInZone, countryOf, ownImage, breadcrumbLd } from "@/lib/seo";
+import { JsonLd, abs, orgId, isoInZone, countryOf, ownImage, breadcrumbLd, seoTitle, seoDesc } from "@/lib/seo";
 import { allEvents, getEvent, isPast, passPriceLabel, upcomingEvents } from "@/lib/events";
 import { longDate, weekday, monthYear, dayOfMonth } from "@/lib/format";
 import { accentVars, accentMarks } from "@/lib/accent";
@@ -18,11 +18,12 @@ export async function generateMetadata({ params }: P): Promise<Metadata> {
   if (!e) return {};
   const when = new Date(`${e.date}T12:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
   const title = `${e.series} ${e.city} ${e.date.slice(0, 4)} · ${when}`;
-  const description = `${when}${e.venue ? `, ${e.venue}` : ""}${e.city ? `, ${e.city}` : ""}. ${e.tagline || e.description || ""}`.trim().slice(0, 300);
+  const description = `${when}${e.venue ? `, ${e.venue}` : ""}${e.city ? `, ${e.city}` : ""}. ${e.tagline || e.description || ""}`.trim();
   const img = ownImage(e.cardPhoto, e.photo);
-  return { title, description, alternates: { canonical: `/events/${e.slug}` },
-    openGraph: { type: "website", title, description, url: `/events/${e.slug}`, ...(img ? { images: [{ url: img, alt: `${e.series} ${e.city}` }] } : {}) },
-    twitter: { card: "summary_large_image", title, description, ...(img ? { images: [img] } : {}) } };
+  const desc = seoDesc(description);
+  return { title: seoTitle(title), description: desc, alternates: { canonical: `/events/${e.slug}` },
+    openGraph: { type: "website", title, description: desc, url: `/events/${e.slug}`, ...(img ? { images: [{ url: img, alt: `${e.series} ${e.city}` }] } : {}) },
+    twitter: { card: "summary_large_image", title, description: desc, ...(img ? { images: [img] } : {}) } };
 }
 
 const WORDS = ["", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten", "Eleven", "Twelve"];

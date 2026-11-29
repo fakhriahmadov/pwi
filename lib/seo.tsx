@@ -53,4 +53,13 @@ export function isoInZone(date: string, time: string | undefined, tz: string | u
 const TZ_COUNTRY: Record<string, string> = { "Europe/Madrid": "ES", "Europe/Vienna": "AT", "Asia/Dubai": "AE", "Europe/London": "GB", "Europe/Paris": "FR", "Europe/Berlin": "DE", "Europe/Zurich": "CH", "Europe/Rome": "IT", "Europe/Lisbon": "PT", "Europe/Athens": "GR" };
 export const countryOf = (tz?: string) => (tz && TZ_COUNTRY[tz]) || undefined;
 /** Only images we host can be relied on by search engines (Wix links may disappear). */
+/** Page title for search results: long titles go out without " · Private Wealth Institute", so Google doesn't cut them off. */
+export const seoTitle = (t: string) => (t.length + " · Private Wealth Institute".length > 62 ? { absolute: t } : t);
+/** Search-result description: at most ~155 characters, cut at a word with "…" (the article keeps its full summary). */
+export const seoDesc = (s: string, max = 155) => {
+  const t = (s || "").replace(/\s+/g, " ").trim();
+  if (t.length <= max) return t;
+  const cut = t.slice(0, max - 1);
+  return cut.slice(0, cut.lastIndexOf(" ")).replace(/[\s,;:—–-]+$/, "") + "…";
+};
 export const ownImage = (...urls: (string | undefined)[]) => { const u = urls.find((x) => x && !/wixstatic/.test(x)); return u ? abs(u) : undefined; };

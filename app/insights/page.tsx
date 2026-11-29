@@ -11,13 +11,12 @@ import { longDate } from "@/lib/format";
 import { bgStyle } from "@/lib/image-specs";
 import "./insights.css";
 import { HeroIndexLine, IndexTicker } from "@/components/IndexVisuals";
-import { site } from "@/content/site";
 import { getContent } from "@/lib/content";
 
 // Content comes from the database: refresh at least every 5 minutes (admin saves refresh at once).
 export const revalidate = 300;
 
-export const metadata: Metadata = { title: "Insights", description: `Indexes, research and commentary on private wealth — ${site.tagline}` };
+export const metadata: Metadata = { title: "Insights", description: "Wealth indexes, research reports and commentary from the Private Wealth Institute on how private wealth is created, kept and passed on.", alternates: { canonical: "/insights" } };
 const v = (k: string, val: string) => ({ [k]: val }) as React.CSSProperties;
 
 /** Insights = the indexes (main column) + the latest articles and the newsletter (side panel). */

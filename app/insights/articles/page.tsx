@@ -4,11 +4,12 @@ import { getArticles, pickFeatured } from "@/lib/articles";
 import { InsightsList } from "./InsightsList";
 import { longDate } from "@/lib/format";
 import { getContent } from "@/lib/content";
+import { JsonLd, abs } from "@/lib/seo";
 
 // Content comes from the database: refresh at least every 5 minutes (admin saves refresh at once).
 export const revalidate = 300;
 
-export const metadata: Metadata = { title: "All articles", description: "Every article from the Private Wealth Institute, by topic." };
+export const metadata: Metadata = { title: "All articles", description: "Every research article from the Private Wealth Institute — on billionaires, family wealth, industries and countries — with charts and reports to download.", alternates: { canonical: "/insights/articles" } };
 
 /** The article archive (the Insights page shows only the latest five). */
 export default async function Articles() {
@@ -20,8 +21,11 @@ export default async function Articles() {
   const count = (n: number, one: string) => `${words[n] ?? n} ${n === 1 ? one : one + "s"}`;
   const years = all.map((a) => a.date.slice(0, 4)).filter(Boolean).sort();
   const latest = all[0];
+  // The archive as a list search engines can read (each item points to the article's full Article data)
+  const list = { "@context": "https://schema.org", "@type": "ItemList", name: "Private Wealth Institute articles", itemListElement: all.map((a, i) => ({ "@type": "ListItem", position: i + 1, url: abs(`/insights/${a.slug}`), name: a.title })) };
   return (
     <>
+      {all.length > 0 && <JsonLd data={list} />}
       <section className="dark">
         <div className="wrap stack" style={{ ["--g" as string]: "clamp(30px,7vw,72px)" }}>
           <div className="stack" style={{ ["--g" as string]: "24px" }}>

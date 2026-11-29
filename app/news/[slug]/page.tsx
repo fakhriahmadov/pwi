@@ -6,7 +6,7 @@ import { CUE, NewsIcon, Reads, dayLabel } from "@/components/NewsRow";
 import { CopyLink } from "@/components/CopyLink";
 import { StoryArt } from "@/components/StoryArt";
 import { ReadBeacon } from "@/components/ReadBeacon";
-import { JsonLd, abs, breadcrumbLd, orgId } from "@/lib/seo";
+import { JsonLd, abs, breadcrumbLd, orgId, seoTitle, seoDesc } from "@/lib/seo";
 
 const THEME: Record<string, string> = { billionaires: "Fortunes", unicorns: "New companies", bankruptcies: "Failures" };
 import { site } from "@/content/site";
@@ -19,9 +19,10 @@ type P = { params: Promise<{ slug: string }> };
 export async function generateMetadata({ params }: P): Promise<Metadata> {
   const r = await getStory((await params).slug);
   if (!r) return {};
-  const s = r.story, description = s.takeaway || s.body.slice(0, 160);
-  return { title: s.title, description, alternates: { canonical: `/news/${s.slug}` },
-    openGraph: { type: "article", title: s.title, description, url: `/news/${s.slug}`, publishedTime: s.eventDate.toISOString(), modifiedTime: (s.approvedAt ?? s.eventDate).toISOString(), section: regionLabel(s.region) } };
+  const s = r.story, description = seoDesc(s.takeaway || s.body);
+  return { title: seoTitle(s.title), description, alternates: { canonical: `/news/${s.slug}` },
+    openGraph: { type: "article", title: s.title, description, url: `/news/${s.slug}`, publishedTime: s.eventDate.toISOString(), modifiedTime: (s.approvedAt ?? s.eventDate).toISOString(), section: regionLabel(s.region), images: [{ url: "/og-default.jpg", width: 1200, height: 630, alt: "Private Wealth Institute — daily brief" }] },
+    twitter: { card: "summary_large_image", title: s.title, description, images: ["/og-default.jpg"] } };
 }
 
 /** Share buttons: LinkedIn, X, email and copy link. */

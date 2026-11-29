@@ -1019,3 +1019,6 @@ body:has(.admin) .site-header,body:has(.admin) .site-footer{display:none}
 .news-more .news-all{background:none;border:0;font:inherit;font-size:14px;font-weight:500;color:var(--ink);cursor:pointer}
 .news-more .news-all:hover{background:var(--ink);color:var(--paper)}
 .news-more .news-all[disabled]{opacity:.6;cursor:progress}
+
+/* Footer labels sit on ink: use the lighter red so they pass contrast */
+.site-footer .label{color:var(--red-dark)}
