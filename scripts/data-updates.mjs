@@ -176,7 +176,7 @@ if (!process.env.DATABASE_URL) {
       const file = `content/articles/${slug}.md`;
       if (!fs.existsSync(file)) continue;
       const { data, content } = matter(fs.readFileSync(file, "utf8"));
-      // coverId null: the cover comes from the article file (the new illustration) until a new one is uploaded in the admin.
+      // coverId null: the cover comes from the article file (the lipstick illustration) until a new one is uploaded in the admin.
       const fields = { title: String(data.title), excerpt: String(data.excerpt ?? ""), topic: String(data.topic ?? "Insights"), author: String(data.author ?? "Private Wealth Institute"), date: String(data.date), body: content.replace(/<!--[\s\S]*?-->/g, "").trim(), status: "published", coverId: null };
       await db.article.upsert({ where: { slug }, update: fields, create: { slug, ...fields } });
       await db.contentBlock.create({ data: { key, published: { appliedAt: new Date().toISOString() }, updatedBy: "deploy" } });

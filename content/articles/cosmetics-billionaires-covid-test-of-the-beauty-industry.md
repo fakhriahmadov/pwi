@@ -1,5 +1,5 @@
 ---
-image: "/images/articles/cos-2020-cover.jpg"
+image: "/images/articles/cosmetics.jpg"
 title: "Cosmetics Billionaires: COVID Test of the Beauty Industry"
 excerpt: "Cosmetics has produced 32 billionaires since 2000 — 11 of them women — yet its share of the world's billionaires has fallen from 2.5% to 1%. Our research report maps who owns the beauty industry, how the pandemic tested it, and who the next cosmetics billionaires will be."
 topic: "Industries"
