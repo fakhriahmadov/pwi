@@ -46,7 +46,10 @@ const WIX_IMAGES = {
 // Articles kept as files that should also be editable in Admin → Insights right away (same as "Make them editable").
 const ARTICLES = ["european-women-billionaires-2026"];
 // Articles rewritten in their file that must replace the copy saved in Admin → Insights, once (marker "data-update:article-<id>").
-const ARTICLE_REFRESH = [{ id: "cosmetics-2026-11", slug: "cosmetics-billionaires-covid-test-of-the-beauty-industry" }];
+const ARTICLE_REFRESH = [
+  { id: "cosmetics-2026-11", slug: "cosmetics-billionaires-covid-test-of-the-beauty-industry" },
+  { id: "gaming-2026-11", slug: "entrepreneurship-in-the-gaming-and-casino-industry" },
+];
 
 const PROGRAMME = [
   {
@@ -176,7 +179,7 @@ if (!process.env.DATABASE_URL) {
       const file = `content/articles/${slug}.md`;
       if (!fs.existsSync(file)) continue;
       const { data, content } = matter(fs.readFileSync(file, "utf8"));
-      // coverId null: the cover comes from the article file (the lipstick illustration) until a new one is uploaded in the admin.
+      // coverId null: the cover comes from the article file (its existing illustration) until a new one is uploaded in the admin.
       const fields = { title: String(data.title), excerpt: String(data.excerpt ?? ""), topic: String(data.topic ?? "Insights"), author: String(data.author ?? "Private Wealth Institute"), date: String(data.date), body: content.replace(/<!--[\s\S]*?-->/g, "").trim(), status: "published", coverId: null };
       await db.article.upsert({ where: { slug }, update: fields, create: { slug, ...fields } });
       await db.contentBlock.create({ data: { key, published: { appliedAt: new Date().toISOString() }, updatedBy: "deploy" } });
