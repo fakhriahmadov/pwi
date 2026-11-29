@@ -35,6 +35,12 @@ const UPDATES = [
     apply(d) { for (const x of d.programme || []) if (x && x.detail === "How families preserve wealth without preserving the past") x.detail = "Legacy, art, philanthropy and the environment across generations"; return d; },
   },
   {
+    id: "ibiza-how-we-own-2026-11",
+    slug: "future-summit-ibiza-2027",
+    // "How we own" theme card: a positive line (only if the old wording is still there).
+    apply(d) { for (const t of d.themes || []) if (t && t.text === "Luxury, talent and legacy — how families preserve wealth, and pass it on, without preserving the past.") t.text = "Luxury, talent and legacy — how families grow their wealth and pass it on."; return d; },
+  },
+  {
     id: "ibiza-breaks-2026-11",
     slug: "future-summit-ibiza-2027",
     // Coffee breaks and lunch are breaks, not conversations ("10 conversations. One day.")

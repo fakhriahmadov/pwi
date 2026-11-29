@@ -160,7 +160,7 @@ export const events: SummitEvent[] = [
     themes: [
       { title: "How we live", text: "Nature, climate, home and the places we return to — and the responsibility to protect the summers we love." },
       { title: "How we experience", text: "Music, gastronomy, fashion and sport — the moments people travel for, and the businesses behind them." },
-      { title: "How we own", text: "Luxury, talent and legacy — how families preserve wealth, and pass it on, without preserving the past." },
+      { title: "How we own", text: "Luxury, talent and legacy — how families grow their wealth and pass it on." },
     ],
     tags: ["10 conversations", "Sunset Cocktail"],
     accent: "#F5C400",
