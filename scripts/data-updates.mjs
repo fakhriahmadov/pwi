@@ -29,6 +29,12 @@ const UPDATES = [
     apply(d) { if (!d.ticketUrl) d.ticketUrl = "https://my.weezevent.com/future-summit-ibiza"; return d; },
   },
   {
+    id: "ibiza-leave-behind-2026-11",
+    slug: "future-summit-ibiza-2027",
+    // 18:00 session "What We Leave Behind": a positive line that matches its themes (only if the old wording is still there).
+    apply(d) { for (const x of d.programme || []) if (x && x.detail === "How families preserve wealth without preserving the past") x.detail = "Legacy, art, philanthropy and business — what families build to last"; return d; },
+  },
+  {
     id: "ibiza-breaks-2026-11",
     slug: "future-summit-ibiza-2027",
     // Coffee breaks and lunch are breaks, not conversations ("10 conversations. One day.")
@@ -121,7 +127,7 @@ const PROGRAMME = [
   {
     "time": "18:00–18:45",
     "title": "What We Leave Behind",
-    "detail": "How families preserve wealth without preserving the past"
+    "detail": "Legacy, art, philanthropy and business — what families build to last"
   },
   {
     "time": "18:45–19:00",
