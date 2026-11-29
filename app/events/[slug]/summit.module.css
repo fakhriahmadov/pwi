@@ -92,7 +92,7 @@
 .venueMeta{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-top:1px solid var(--ink-line);border-bottom:1px solid var(--ink-line);font-size:15px}
 .venueMeta span:first-child{color:var(--stone-2)}
 .venue .xbtn{min-height:48px;padding:0 22px;font-size:12px}
-.partnerGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.partnerGrid{display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .partner{overflow:hidden;height:clamp(130px,14vw,180px);display:flex;align-items:center;justify-content:center;text-align:center;padding:12px clamp(12px,2vw,32px);font-family:var(--font-display);font-size:15px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;color:var(--ink);box-sizing:border-box}
 .partner + .partner{border-left:1px solid var(--line)}
 .partnerLogo{width:100%;height:100%;max-width:300px;background:center / contain no-repeat;transition:opacity .2s}
@@ -182,4 +182,17 @@ a.partner:hover .partnerLogo{opacity:.7}
 .brk{gap:12px;padding:4px 25px}.brkTime{font-size:15px}.brkTitle{font-size:14px}
 .prevGrid{gap:28px 20px}.gName{font-size:22px;line-height:1.2}.gTitle{font-size:16px;line-height:1.4;color:color-mix(in srgb, var(--acc-ink) 60%, var(--ink-body))}
 .venueInfo{gap:24px}.venueInfo .kicker{font-size:15px}.venueCity{font-size:clamp(48px,14.5vw,60px)}.venueHotel{font-size:27px}.venueAddr{font-size:19px}.venueDesc{font-size:18.5px;line-height:1.6}.venueMeta{font-size:17px}
+}
+
+/* Phones: previous speakers as even rows (portrait left, name and role right); partner logos in equal, roomier cells */
+@media (max-width:600px){
+  .prevGrid{grid-template-columns:1fr;gap:0;margin-top:20px}
+  .prev{flex-direction:row;align-items:center;gap:18px;padding:16px 0;border-bottom:1px solid var(--line)}
+  .prev:first-child{border-top:1px solid var(--line)}
+  .prevPhoto{flex:0 0 104px;width:104px}
+  .gName{font-size:21px;line-height:1.2}
+  .gTitle{font-size:15.5px;line-height:1.45;margin-top:4px}
+  .partnerGrid{grid-template-columns:repeat(min(var(--n,2),2),minmax(0,1fr))}
+  .partner{height:120px;padding:18px 20px}
+  .partner:nth-child(3){grid-column:1 / -1;border-left:0;border-top:1px solid var(--line)}
 }
