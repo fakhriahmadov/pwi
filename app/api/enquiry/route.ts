@@ -1,6 +1,7 @@
 import { z } from "zod";
 import { db, dbConfigured } from "@/lib/db";
 import { fail, ok, parseBody, rateLimited } from "@/lib/http";
+import { overLimit, clientIp } from "@/lib/accounts";
 import { notifyTeam } from "@/lib/registrations";
 
 const schema = z.object({
@@ -19,6 +20,8 @@ export async function POST(req: Request) {
   const { data, error } = await parseBody(req, schema);
   if (error) return error;
   const d = data!;
+  // Shared across all servers (the per-minute check above only counts on one): stops bots and inbox flooding.
+  if ((await overLimit(`enquiry:ip:${clientIp(req)}`, 10, 60 * 60_000)) || (await overLimit(`enquiry:email:${d.email.toLowerCase()}`, 5, 60 * 60_000))) return fail("Too many attempts. Please try again later.", 429);
   if (dbConfigured()) await db.enquiry.create({ data: { ...d, email: d.email.toLowerCase() } });
   await notifyTeam(`${LABEL[d.topic]} — ${d.name}`, { Name: d.name, Email: d.email, Organisation: d.company, Country: d.country, Message: d.message });
   return ok({ message: "Thanks — we'll be in touch." });

@@ -5,7 +5,7 @@ import { createCheckout, notifyTeam } from "@/lib/registrations";
 import { sendMail, layout, esc } from "@/lib/email";
 import { fail, ok, parseBody, rateLimited } from "@/lib/http";
 import { longDate } from "@/lib/format";
-import { logActivity } from "@/lib/accounts";
+import { logActivity, overLimit, clientIp } from "@/lib/accounts";
 
 const schema = z.object({
   eventSlug: z.string(),
@@ -29,6 +29,8 @@ export async function POST(req: Request) {
   const { data, error } = await parseBody(req, schema);
   if (error) return error;
   const d = data!;
+  // Shared across all servers (the per-minute check above only counts on one): stops bots and inbox flooding.
+  if ((await overLimit(`checkout:ip:${clientIp(req)}`, 20, 60 * 60_000)) || (await overLimit(`checkout:email:${d.email.toLowerCase()}`, 8, 60 * 60_000))) return fail("Too many attempts. Please try again later.", 429);
   const e = await getEvent(d.eventSlug);
   if (!e || isPast(e) || e.registration === "closed") return fail("Registration for this event is closed.");
   if (e.externalRegistrationUrl) return fail("Registration for this event runs on our previous booking page.");

@@ -5,7 +5,7 @@ import { notifyTeam } from "@/lib/registrations";
 import { sendMail, layout, esc } from "@/lib/email";
 import { fail, ok, parseBody, rateLimited } from "@/lib/http";
 import { longDate } from "@/lib/format";
-import { logActivity } from "@/lib/accounts";
+import { logActivity, overLimit, clientIp } from "@/lib/accounts";
 
 /** "Request an invitation" for invitation-only events: no pass, no price — every request waits for the team in Admin → Registrations. */
 const schema = z.object({
@@ -31,6 +31,8 @@ export async function POST(req: Request) {
   const { data, error } = await parseBody(req, schema);
   if (error) return error;
   const d = data!;
+  // Shared across all servers (the per-minute check above only counts on one): stops bots and inbox flooding.
+  if ((await overLimit(`invitation-request:ip:${clientIp(req)}`, 10, 60 * 60_000)) || (await overLimit(`invitation-request:email:${d.email.toLowerCase()}`, 5, 60 * 60_000))) return fail("Too many attempts. Please try again later.", 429);
   const e = await getEvent(d.eventSlug);
   if (!e || isPast(e) || e.registration === "closed") return fail("Requests for this event are closed.");
   if (!dbConfigured()) return fail("Requests aren't available right now. Please write to info@privatewealth.institute.", 503);

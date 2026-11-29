@@ -1,6 +1,7 @@
 import { z } from "zod";
 import { db, dbConfigured } from "@/lib/db";
 import { fail, ok, parseBody, rateLimited } from "@/lib/http";
+import { overLimit, clientIp } from "@/lib/accounts";
 import { isFrequency, cleanTopics, newToken, sendConfirmation } from "@/lib/newsletter";
 
 const schema = z.object({
@@ -18,6 +19,8 @@ export async function POST(req: Request) {
   const { data, error } = await parseBody(req, schema);
   if (error) return error;
   const d = data!;
+  // Shared across all servers (the per-minute check above only counts on one): stops bots and inbox flooding.
+  if ((await overLimit(`newsletter:ip:${clientIp(req)}`, 10, 60 * 60_000)) || (await overLimit(`newsletter:email:${d.email.toLowerCase()}`, 3, 60 * 60_000))) return fail("Too many attempts. Please try again later.", 429);
   if (!d.consent) return fail("Please tick the box to agree to receive the newsletter.");
   const topics = cleanTopics(d.topics ?? ["insights", "events"]);
   if (!topics.length) return fail("Choose at least one topic.");

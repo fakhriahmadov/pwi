@@ -36,6 +36,13 @@ const UPDATES = [
   },
 ];
 
+const WIX_IMAGES = {
+  "https://static.wixstatic.com/media/29567a_ee328f4f4b9a442c84f4dd884dfb7edd~mv2.png": "/images/partners/fo-strategist.png",
+  "https://static.wixstatic.com/media/29567a_64c060e67c714656a4e10e44e48e7fad~mv2.png": "/images/partners/labmaks.png",
+  "https://static.wixstatic.com/media/29567a_ff0b31927fc84b58afc44ced3ec75c7b~mv2.png": "/images/partners/vanessium.png",
+  "https://static.wixstatic.com/media/29567a_61bebb47073f48f7be6837dd78ab9ecb~mv2.jpg": "/images/events/aguas-de-ibiza.jpg"
+};
+
 // Articles kept as files that should also be editable in Admin → Insights right away (same as "Make them editable").
 const ARTICLES = ["european-women-billionaires-2026"];
 
@@ -143,6 +150,23 @@ if (!process.env.DATABASE_URL) {
       const r = await db.member.updateMany({ where: { emailVerifiedAt: null }, data: { emailVerifiedAt: new Date() } });
       await db.contentBlock.create({ data: { key: "data-update:members-verified-2026-11", published: { appliedAt: new Date().toISOString(), members: r.count }, updatedBy: "deploy" } });
       console.log(`[data-updates] members-verified-2026-11: ${r.count} existing accounts marked as confirmed.`);
+    }
+    // Venue photo and partner logos used to load from the old Wix site; they are now stored on this site.
+    if (!(await db.contentBlock.findUnique({ where: { key: "data-update:wix-images-2026-11" } }))) {
+      const swap = (v) => { let s = JSON.stringify(v ?? null); for (const [from, to] of Object.entries(WIX_IMAGES)) s = s.replaceAll(from, to); return JSON.parse(s); };
+      let n = 0;
+      for (const row of await db.eventItem.findMany()) {
+        const next = swap(row.data);
+        if (JSON.stringify(next) !== JSON.stringify(row.data)) { await db.eventItem.update({ where: { id: row.id }, data: { data: next } }); n++; }
+      }
+      for (const row of await db.contentBlock.findMany({ where: { NOT: { key: { startsWith: "data-update:" } } } })) {
+        const draft = swap(row.draft), published = swap(row.published);
+        if (JSON.stringify(draft) !== JSON.stringify(row.draft ?? null) || JSON.stringify(published) !== JSON.stringify(row.published ?? null)) {
+          await db.contentBlock.update({ where: { key: row.key }, data: { draft: draft ?? undefined, published: published ?? undefined } }); n++;
+        }
+      }
+      await db.contentBlock.create({ data: { key: "data-update:wix-images-2026-11", published: { appliedAt: new Date().toISOString(), changed: n }, updatedBy: "deploy" } });
+      console.log(`[data-updates] wix-images-2026-11: ${n} saved items now use the site's own copies.`);
     }
     for (const slug of ARTICLES) {
       if (await db.article.findUnique({ where: { slug } })) { console.log(`[data-updates] article ${slug}: already in Admin → Insights.`); continue; }
