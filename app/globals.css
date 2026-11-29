@@ -1013,3 +1013,9 @@ body:has(.admin) .site-header,body:has(.admin) .site-footer{display:none}
   .art-aside{flex-direction:row!important;flex-wrap:wrap;align-items:center;gap:12px 20px!important;flex-basis:100%!important}
   .art-aside .label{margin:0!important}
 }
+
+/* "Show more" under All news */
+.news-more{display:flex;flex-wrap:wrap;align-items:center;gap:16px;justify-content:center;padding-top:8px}
+.news-more .news-all{background:none;border:0;font:inherit;font-size:14px;font-weight:500;color:var(--ink);cursor:pointer}
+.news-more .news-all:hover{background:var(--ink);color:var(--paper)}
+.news-more .news-all[disabled]{opacity:.6;cursor:progress}

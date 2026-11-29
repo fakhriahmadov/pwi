@@ -108,9 +108,9 @@ export async function weeklyTop(perRegion = 5) {
 }
 
 /** Published stories for /news, newest first. */
-export async function allNews(region?: string) {
+export async function allNews(region?: string, skip = 0, take = 200) {
   if (!dbConfigured()) return [];
-  return withReads((await db.newsStory.findMany({ where: { status: "published", ...(region ? { region } : {}) }, orderBy: [{ eventDate: "desc" }, { approvedAt: "desc" }], take: 200 }).catch(() => [])).map(card));
+  return withReads((await db.newsStory.findMany({ where: { status: "published", ...(region ? { region } : {}) }, orderBy: [{ eventDate: "desc" }, { approvedAt: "desc" }, { id: "asc" }], skip, take }).catch(() => [])).map(card));
 }
 
 /** One published story, and a few more from its region. */

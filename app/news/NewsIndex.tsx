@@ -1,12 +1,16 @@
 import Link from "next/link";
 import { REGIONS, regionLabel, allNews } from "@/lib/news";
 import { NewsRow } from "@/components/NewsRow";
+import { newsDay, NEWS_PAGE } from "@/lib/news-day";
+import { MoreNews } from "./MoreNews";
 
 /** All published stories (or one region's), grouped by day. */
 export async function NewsIndex({ region }: { region?: string }) {
-  const items = await allNews(region);
+  // The first 60 stories are in the page; "Show more" loads the rest 60 at a time.
+  const rows = await allNews(region, 0, NEWS_PAGE + 1);
+  const items = rows.slice(0, NEWS_PAGE);
   const days = new Map<string, typeof items>();
-  for (const n of items) { const d = n.eventDate.toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }); days.set(d, [...(days.get(d) ?? []), n]); }
+  for (const n of items) { const d = newsDay(n.eventDate); days.set(d, [...(days.get(d) ?? []), n]); }
   return (
     <>
       <section className="dark">
@@ -31,6 +35,7 @@ export async function NewsIndex({ region }: { region?: string }) {
               </ol>
             </div>
           ))}
+          {rows.length > NEWS_PAGE && <MoreNews region={region} lastDay={[...days.keys()].pop() ?? ""} />}
         </div>
       </section>
     </>
