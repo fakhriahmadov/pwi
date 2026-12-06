@@ -3,13 +3,13 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 
 const STAGES = ["Idea", "Pre-seed", "Seed", "Series A", "Growth"];
-const NEEDS = ["Investors", "Co-founder", "Advisors", "Customers", "Partners", "A new base country"];
+const NEEDS = ["Partners", "Suppliers", "Customers", "Investors", "Advisors", "Invitations to events"];
 const SECTORS = ["Software & AI", "Fintech", "Consumer & retail", "Health", "Climate & energy", "Real estate", "Hospitality", "Industry"];
 
 /** "Add your company": a short profile with a live preview. Sent to the team as a Founder hub enquiry (Admin → Enquiries). */
 export function ProfileForm() {
   const [f, setF] = useState({ name: "", line: "", sector: SECTORS[0], country: "", web: "", stage: "Pre-seed", you: "", email: "" });
-  const [needs, setNeeds] = useState<string[]>(["Investors"]);
+  const [needs, setNeeds] = useState<string[]>(["Partners"]);
   const [state, setState] = useState<{ s: "idle" | "sending" | "done" | "error"; msg?: string }>({ s: "idle" });
   useEffect(() => {
     fetch("/api/me", { cache: "no-store" }).then((r) => r.json()).then((me) => { if (me) setF((x) => ({ ...x, you: x.you || me.name || "", email: x.email || me.email || "" })); }).catch(() => {});

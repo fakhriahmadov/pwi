@@ -8,7 +8,7 @@ import "./founders.css";
 
 export const metadata: Metadata = {
   title: "Founder hub",
-  description: "Add your company, cost a company set-up in 34 countries — incorporation, accounting, tax and the residence permit that comes with it — and plan your raise.",
+  description: "Cost a company set-up in 34 countries — incorporation, accounting, tax and the residence permit that comes with it — find where to build, and join a network of partners, suppliers and customers at Future. Summit and our events.",
   alternates: { canonical: "/founders" },
 };
 
@@ -26,24 +26,13 @@ export default async function FounderHub() {
           <div className="stack" style={{ ["--g" as string]: "24px" }}>
             <span className="fh-k">For founders</span>
             <h1 className="fh-h1">Founder hub<span className="dot">.</span></h1>
-            <p className="fh-lead">Put your company in front of the institute’s network of owners, family offices and investors — and find the country to build it in.</p>
+            <p className="fh-lead">Cost your company set-up, find the country to build it in, and meet partners, suppliers and customers through the institute’s network — at Future. Summit and our events.</p>
           </div>
           <div className="fh-steps">
-            <a href="#start" className="fh-step"><span className="n">01 · Create</span><b>Add your company</b><span>A short profile: what you build, your stage and what you need.</span></a>
-            <a href="#cost" className="fh-step"><span className="n">02 · Cost it</span><b>Set up the company</b><span>Incorporation, accounting and tax — and the residence permit that comes with it.</span></a>
-            <Link href="/founders/move" className="fh-step"><span className="n">03 · Move</span><b>Build in another country</b><span>Founder visas and residence routes, country by country.</span></Link>
+            <a href="#cost" className="fh-step"><span className="n">01 · Cost it</span><b>Set up the company</b><span>Incorporation, accounting and tax — and the residence permit that comes with it.</span></a>
+            <Link href="/founders/move" className="fh-step"><span className="n">02 · Move</span><b>Build in another country</b><span>Founder visas and residence routes, country by country.</span></Link>
+            <a href="#start" className="fh-step"><span className="n">03 · Create</span><b>Add your company</b><span>Join the network — partners, suppliers and customers — and get invited to Future. Summit and our events.</span></a>
           </div>
-        </div>
-      </section>
-
-      <section id="start" className="fh-sec">
-        <div className="fh-wrap stack" style={{ ["--g" as string]: "32px" }}>
-          <div className="stack" style={{ ["--g" as string]: "10px", maxWidth: 720 }}>
-            <span className="fh-k">Create</span>
-            <h2 className="fh-h2">Add your company<span className="dot">.</span></h2>
-            <p style={{ margin: 0, color: "var(--ink-body)" }}>Our team reviews every profile before it is shared with the institute’s network.</p>
-          </div>
-          <ProfileForm />
         </div>
       </section>
 
@@ -64,6 +53,17 @@ export default async function FounderHub() {
               </Link>
             ))}
           </div>
+        </div>
+      </section>
+
+      <section id="start" className="fh-sec">
+        <div className="fh-wrap stack" style={{ ["--g" as string]: "32px" }}>
+          <div className="stack" style={{ ["--g" as string]: "10px", maxWidth: 720 }}>
+            <span className="fh-k">Create · join the network</span>
+            <h2 className="fh-h2">Add your company<span className="dot">.</span></h2>
+            <p style={{ margin: 0, color: "var(--ink-body)" }}>Tell us what you build and who you want to meet. We introduce founders to partners, suppliers and customers in the institute’s network, and invite the best fits to Future. Summit and our private events. Our team reviews every profile first.</p>
+          </div>
+          <ProfileForm />
         </div>
       </section>
     </>

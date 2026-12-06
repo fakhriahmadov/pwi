@@ -18,7 +18,7 @@ export function CompanyCost({ countries }: { countries: Country[] }) {
   const yearly = year.reduce((a, l) => a + l[1], 0);
   const ben: [string, string][] = [["Residence permit", k.permit], ["Permanent residence", c.pr], ["Family", k.family], ["Market access", k.market], ["Company tax", c.cit + "%" + (c.retained ? " on profit paid out" : "")], ["Top personal tax", c.pit], ["Renewal needs", c.renew], ["Minimum stay", c.stay], ["Citizenship", c.citizen + (c.dual === "Yes" ? " · dual allowed" : c.dual === "No" ? " · dual not allowed" : " · dual limited")]];
   return (
-    <section id="cost" className="fh-ink fh-sec">
+    <section id="cost" className="fh-ink fh-sec" style={{ borderTop: "1px solid var(--ink-line)" }}>
       <div className="fh-wrap stack" style={{ ["--g" as string]: "32px" }}>
         <div className="row between" style={{ ["--g" as string]: "16px", alignItems: "flex-end" }}>
           <div className="stack" style={{ ["--g" as string]: "10px", maxWidth: 680 }}><span className="fh-k">Calculator</span><h2 className="fh-h2">Set up your company<span className="dot">.</span></h2><p style={{ margin: 0, color: "var(--sand-2)" }}>What it costs to incorporate and run a company in each country for a year — and the residence rights it gives you.</p></div>
