@@ -61,6 +61,6 @@ export async function sendTicketEmail(reg: Registration) {
 
 export async function notifyTeam(subject: string, rows: Record<string, unknown>) {
   const body = Object.entries(rows).filter(([, v]) => v !== undefined && v !== "" && v !== null)
-    .map(([k, v]) => `<tr><td style="padding:4px 12px 4px 0;color:#5E5A54">${esc(k)}</td><td>${esc(String(v))}</td></tr>`).join("");
+    .map(([k, v]) => `<tr><td style="padding:4px 12px 4px 0;color:#5E5A54">${esc(k)}</td><td style="white-space:pre-wrap">${esc(String(v))}</td></tr>`).join("");
   await sendMail({ to: inbox(), subject, html: layout(subject, `<table>${body}</table><p><a href="${site.url}/admin">Open admin</a></p>`) });
 }

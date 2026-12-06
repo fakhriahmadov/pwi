@@ -21,7 +21,7 @@ export async function GET(req: Request) {
   if (type === "registrations") {
     rows = await db.registration.findMany({ where: { eventSlug: url.searchParams.get("event") || undefined }, orderBy: [{ lastName: "asc" }] });
   } else if (type === "enquiries") {
-    rows = (await db.enquiry.findMany({ orderBy: { createdAt: "desc" } })).map(({ meta: _m, ...r }) => r);
+    rows = (await db.enquiry.findMany({ orderBy: { createdAt: "desc" } })).map(({ meta, ...r }) => { const m = (meta && typeof meta === "object" ? meta : {}) as { subject?: string; about?: string }; return { ...r, subject: m.subject ?? "", about: m.about ?? "" }; });
   } else if (type === "subscribers") {
     rows = (await db.subscriber.findMany({ where: { confirmedAt: { not: null }, unsubscribed: false } })).map(({ confirmToken: _t, manageToken: _m, ...r }) => ({ ...r, topics: r.topics.join("; ") }));
   } else return new Response("Unknown export", { status: 400 });

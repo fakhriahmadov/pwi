@@ -1,16 +1,10 @@
 "use client";
 import { useState } from "react";
 import { useSubmit } from "@/components/useSubmit";
+import { FORM_TOPICS as TOPICS } from "@/lib/enquiry-topics";
 
-const TOPICS = [
-  { id: "general", label: "General" },
-  { id: "partner", label: "Partnership & sponsorship" },
-  { id: "press", label: "Press" },
-  { id: "speak", label: "Speaking at a summit" },
-  { id: "data", label: "Research & data" },
-];
-
-export function ContactForm({ initialTopic }: { initialTopic: string }) {
+export function ContactForm({ initialTopic, subject = "", message = "", about = "" }: { initialTopic: string; subject?: string; message?: string; about?: string }) {
+  const filled = !!(subject || message);
   const [topic, setTopic] = useState(initialTopic);
   const { state, submit } = useSubmit("/api/enquiry");
   if (state.status === "done")
@@ -21,7 +15,8 @@ export function ContactForm({ initialTopic }: { initialTopic: string }) {
       </div>
     );
   return (
-    <form className="form min0" style={{ flex: "2 1 min(560px, 100%)" }} onSubmit={(e) => submit(e, { topic })}>
+    <form id="form" className="form min0" style={{ flex: "2 1 min(560px, 100%)", scrollMarginTop: 96 }} onSubmit={(e) => submit(e, { topic, ...(about ? { about } : {}) })}>
+      {filled && <p className="notice" style={{ margin: 0 }}>We’ve filled in the subject and message from your choices{about ? ` for ${about}` : ""}. Change anything you like before sending.</p>}
       <fieldset style={{ border: 0, margin: 0, padding: 0 }}>
         <legend className="kicker" style={{ padding: 0, marginBottom: 12 }}>What is it about?</legend>
         <div className="row" style={{ ["--g" as string]: "8px" }}>
@@ -36,7 +31,8 @@ export function ContactForm({ initialTopic }: { initialTopic: string }) {
         <div className="field"><label htmlFor="c-org">Organisation</label><input id="c-org" name="company" className="input" autoComplete="organization" /></div>
         <div className="field"><label htmlFor="c-country">Country</label><input id="c-country" name="country" className="input" autoComplete="country-name" /></div>
       </div>
-      <div className="field"><label htmlFor="c-msg">Message</label><textarea id="c-msg" name="message" required className="input" rows={6} /></div>
+      <div className="field"><label htmlFor="c-subject">Subject</label><input id="c-subject" name="subject" className="input" maxLength={200} defaultValue={subject} /></div>
+      <div className="field"><label htmlFor="c-msg">Message</label><textarea id="c-msg" name="message" required className="input" rows={filled ? 18 : 6} maxLength={5000} defaultValue={message} /></div>
       <label className="check"><input type="checkbox" name="consent" required /><span>I agree that the Private Wealth Institute may store my details to answer this enquiry (<a href="/legal/privacy">privacy policy</a>).</span></label>
       <input className="hp" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" />
       {state.status === "error" && <p className="notice err" role="alert">{state.message}</p>}

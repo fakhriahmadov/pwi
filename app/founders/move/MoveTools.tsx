@@ -3,7 +3,8 @@ import Link from "next/link";
 import { useState } from "react";
 import type { Country } from "@/content/founders";
 import { eur, eurK } from "@/lib/money";
-import { CRITERIA, rank, bestPerCountry, pitN, regionOf, slugify } from "@/lib/founder-score";
+import { CRITERIA, PLAN_LABEL, rank, bestPerCountry, pitN, regionOf, slugify } from "@/lib/founder-score";
+import { IntroLink, type MoveDetails } from "../IntroLink";
 import { CountryPicker } from "../CountryPicker";
 import { CalcSlider } from "../CalcSlider";
 import type { CalcSettings } from "@/lib/founder-calc";
@@ -43,6 +44,7 @@ export function MoveTools({ countries: C, reviewed, weights, cfg }: { countries:
   // ---- Relocation cost ----
   const lines: [string, number][] = [[`Residence permits (${people} ${people === 1 ? "person" : "people"})`, c.fee * people], ["Company set-up and lawyers", c.setup], ["Accounting for the first year", c.acct], [`Living costs for ${runway} months`, live * runway]];
   const tot = lines.reduce((a, l) => a + l[1], 0), mx = Math.max(...lines.map((l) => l[1]));
+  const details: MoveDetails = { passport: nat === "eu" ? "EU / EEA" : "From outside the EU", plan: PLAN_LABEL[plan as keyof typeof PLAN_LABEL], budget: budget ? eurK(budget) : "None", family: fam === "yes" ? "Family" : "Just me", priorities: PRI.filter(([k]) => pri.includes(k)).map(([, l]) => l).join(", "), people: String(people), living: `${eur(live)} a month`, runway: String(runway), estimate: eur(tot), estimateFor: c.name };
 
   // ---- What you keep ----
   const sh = payout / 100;
@@ -199,7 +201,7 @@ export function MoveTools({ countries: C, reviewed, weights, cfg }: { countries:
             </div>
             <div className="fh-card row between" style={{ ["--g" as string]: "16px", alignItems: "center", padding: "clamp(20px, 3vw, 32px)" }}>
               <div className="stack" style={{ ["--g" as string]: "4px", maxWidth: "52ch" }}><span style={{ fontFamily: "var(--font-display)", fontSize: 22, fontWeight: 500 }}>Planning a move to {c.name}?</span><span style={{ fontSize: 14, color: "var(--ink-body)" }}>We introduce members to immigration lawyers, company-formation partners and local founders.</span></div>
-              <Link href="/contact?topic=partner" className="fh-btn">Ask for an introduction →</Link>
+              <IntroLink country={c.name} route={c.route} details={details} />
             </div>
             <p className="fh-note">An overview, not legal or tax advice. Rules, fees and processing times change — always confirm with the official source before you apply. Last reviewed: {reviewed}.</p>
           </article>

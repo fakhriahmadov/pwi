@@ -1,14 +1,16 @@
 import type { Metadata } from "next";
 import { getContent } from "@/lib/content";
 import { ContactForm } from "./ContactForm";
+import { FORM_TOPICS } from "@/lib/enquiry-topics";
 
 export const metadata: Metadata = { title: "Contact", description: "Partnerships, press, speaking and research requests." };
-const TOPICS = ["general", "partner", "press", "speak", "data"];
+const TOPICS: string[] = FORM_TOPICS.map((t) => t.id);
+const str = (v: unknown, max: number) => (typeof v === "string" ? v.slice(0, max) : "");
 
-export default async function Contact({ searchParams }: { searchParams: Promise<{ topic?: string }> }) {
+export default async function Contact({ searchParams }: { searchParams: Promise<{ topic?: string; subject?: string; message?: string; about?: string }> }) {
   const c = await getContent("contact");
   const site = (await getContent("settings")) as { email: string; pressEmail: string; address: string };
-  const t = (await searchParams).topic;
+  const sp = await searchParams, t = sp.topic;
   return (
     <>
       <section className="dark">
@@ -19,7 +21,7 @@ export default async function Contact({ searchParams }: { searchParams: Promise<
       </section>
       <section>
         <div className="wrap row" style={{ ["--g" as string]: "48px 80px", alignItems: "flex-start" }}>
-          <ContactForm initialTopic={t && TOPICS.includes(t) ? t : "general"} />
+          <ContactForm initialTopic={t && TOPICS.includes(t) ? t : "general"} subject={str(sp.subject, 200)} message={str(sp.message, 5000)} about={str(sp.about, 80)} />
           <aside className="stack min0" style={{ flex: "1 1 min(300px, 100%)", ["--g" as string]: "32px" }}>
             <div className="stack" style={{ ["--g" as string]: "8px", borderTop: "1px solid var(--ink)", paddingTop: 20 }}>
               <span className="label" style={{ color: "var(--ink-muted)" }}>General</span>

@@ -6,12 +6,15 @@ import { formatEuro } from "@/lib/events";
 import { AdminNav } from "./AdminNav";
 import { Overview } from "./Overview";
 import { frequencyLabel, topicLabel } from "@/lib/newsletter-options";
+import { topicLabel as enquiryTopic, TOPICS } from "@/lib/enquiry-topics";
 import { adminEmails, isAdminEmail } from "@/lib/session";
+
+const metaOf = (m: unknown) => ((m && typeof m === "object" ? m : {}) as { subject?: string; about?: string });
 
 export const metadata: Metadata = { title: "Admin", robots: { index: false } };
 export const dynamic = "force-dynamic";
 
-type SP = Promise<{ tab?: string; event?: string; done?: string }>;
+type SP = Promise<{ tab?: string; event?: string; done?: string; topic?: string }>;
 const dt = (d: Date) => d.toISOString().slice(0, 16).replace("T", " ");
 
 export default async function Admin({ searchParams }: { searchParams: SP }) {
@@ -90,16 +93,24 @@ export default async function Admin({ searchParams }: { searchParams: SP }) {
 
         {tab === "enquiries" && (
           <>
-            <a className="more" href="/api/admin/export?type=enquiries">Export CSV →</a>
+            <div className="row between" style={{ ["--g" as string]: "12px", alignItems: "center" }}>
+              <div className="row" style={{ ["--g" as string]: "8px" }} aria-label="Filter by category">
+                {["all", ...TOPICS.map((t) => t.id).filter((id) => enquiries.some((q) => q.topic === id))].map((id) => {
+                  const n = id === "all" ? enquiries.length : enquiries.filter((q) => q.topic === id).length, open = (id === "all" ? enquiries : enquiries.filter((q) => q.topic === id)).filter((q) => !q.handled).length;
+                  return <Link key={id} href={id === "all" ? "/admin?tab=enquiries" : `/admin?tab=enquiries&topic=${id}`} className="chip" aria-pressed={(sp.topic ?? "all") === id}>{id === "all" ? "All" : enquiryTopic(id)} {n}{open ? ` · ${open} open` : ""}</Link>;
+                })}
+              </div>
+              <a className="more" href="/api/admin/export?type=enquiries">Export CSV →</a>
+            </div>
             <div className="table-box" style={{ background: "var(--paper)" }}>
               <table className="table" style={{ fontSize: 14, minWidth: 900 }}>
                 <thead><tr><th>Date</th><th>Topic</th><th>From</th><th>Message</th><th></th></tr></thead>
                 <tbody>
-                  {enquiries.map((q) => (
+                  {enquiries.filter((q) => !sp.topic || q.topic === sp.topic).map((q) => (
                     <tr key={q.id} style={{ opacity: q.handled ? .55 : 1 }}>
-                      <td style={{ whiteSpace: "nowrap" }}>{dt(q.createdAt)}</td><td><span className="pill">{q.topic}</span></td>
+                      <td style={{ whiteSpace: "nowrap" }}>{dt(q.createdAt)}</td><td><span className="pill">{enquiryTopic(q.topic)}</span>{metaOf(q.meta).about && <><br /><span className="muted" style={{ fontSize: 13 }}>{metaOf(q.meta).about}</span></>}</td>
                       <td><b style={{ fontWeight: 500 }}>{q.name}</b><br /><a href={`mailto:${q.email}`}>{q.email}</a>{q.company && <><br /><span className="muted">{q.company}</span></>}</td>
-                      <td style={{ maxWidth: 420, whiteSpace: "pre-wrap" }}>{q.message}</td>
+                      <td style={{ maxWidth: 480, whiteSpace: "pre-wrap" }}>{metaOf(q.meta).subject && <b style={{ fontWeight: 600, display: "block", marginBottom: 6 }}>{metaOf(q.meta).subject}</b>}{q.message}</td>
                       <td>{!q.handled && <form method="post" action={`/api/admin/registrations/${q.id}`}><button className="chip" name="action" value="enquiry-done">Mark handled</button></form>}</td>
                     </tr>
                   ))}

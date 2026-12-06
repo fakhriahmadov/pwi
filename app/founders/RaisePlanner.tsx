@@ -2,6 +2,7 @@
 import { useState } from "react";
 import { eurK } from "@/lib/money";
 import { CalcSlider } from "./CalcSlider";
+import { contactHref } from "@/lib/enquiry-topics";
 import type { CalcSettings } from "@/lib/founder-calc";
 
 const pct = (v: number) => (v * 100).toFixed(1).replace(/\.0$/, "") + "%";
@@ -38,7 +39,7 @@ export function RaisePlanner({ cfg }: { cfg: CalcSettings }) {
             <div className="row" style={{ ["--g" as string]: "8px 20px", fontSize: 13 }}>{parts.map(([l, v, col]) => <span key={l} style={{ display: "inline-flex", alignItems: "center", gap: 6 }}><span style={{ display: "inline-block", width: 12, height: 12, background: col }} />{l} {pct(v)}</span>)}</div>
           </div>
           <p style={{ margin: 0, fontSize: 13, color: "var(--ink-muted)" }}>Amount to raise = monthly spend × months. For that money, new investors get {pct(inv)} of the company, and the staff shares are set aside at the same time. A simple model: it leaves out convertible notes, investor preferences and later rounds.</p>
-          <div className="row" style={{ ["--g" as string]: "12px" }}><a href="#start" className="fh-btn">Add your company</a><a href="/contact?topic=partner" className="fh-btn ghost">Talk to us about investors</a></div>
+          <div className="row" style={{ ["--g" as string]: "12px" }}><a href="#start" className="fh-btn">Add your company</a><a href={contactHref({ topic: "invest", subject: "Introductions to investors", message: ["Hello,", "I’m planning a funding round and would like introductions to investors.", [`Amount to raise: ${eurK(raise)} (${eurK(burn)} a month for ${months} months)`, `Company worth today (pre-money): ${eurK(pre)}`, `Founders own today: ${own}% — after the round: ${pct(f)}`, `Shares set aside for staff: ${pool}%`].join("\n"), "Company: \nWebsite: \nStage: \nAnything else: "].join("\n\n") })} className="fh-btn ghost">Talk to us about investors</a></div>
         </div>
       </div>
     </section>

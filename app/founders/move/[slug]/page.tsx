@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { IntroLink } from "../../IntroLink";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { countries as BASE } from "@/content/founders";
@@ -89,7 +90,7 @@ export default async function CountryPage({ params }: { params: Promise<{ slug: 
           </div>
           <div className="fh-card row between" style={{ ["--g" as string]: "16px", alignItems: "center", padding: "clamp(20px, 3vw, 32px)" }}>
             <div className="stack" style={{ ["--g" as string]: "4px", maxWidth: "52ch" }}><span style={{ fontFamily: "var(--font-display)", fontSize: 22, fontWeight: 500 }}>Planning a move to {c.name}?</span><span style={{ fontSize: 14, color: "var(--ink-body)" }}>We introduce you to lawyers, banks and accountants we work with there.</span></div>
-            <div className="row" style={{ ["--g" as string]: "10px" }}><Link href="/contact?topic=partner" className="fh-btn">Ask for an introduction →</Link><Link href="/founders/move#compare" className="fh-btn ghost">Compare countries</Link></div>
+            <div className="row" style={{ ["--g" as string]: "10px" }}><IntroLink country={c.name} route={c.route} /><Link href="/founders/move#compare" className="fh-btn ghost">Compare countries</Link></div>
           </div>
           <nav aria-label="More countries" className="row between" style={{ ["--g" as string]: "12px", borderTop: "1px solid var(--line)", paddingTop: 16, fontSize: 15 }}>
             <Link href={`/founders/move/${prev.slug}`} className="mv-link">← {prev.name}</Link>
