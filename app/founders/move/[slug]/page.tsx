@@ -57,7 +57,7 @@ export default async function CountryPage({ params }: { params: Promise<{ slug: 
         <div className="fh-wrap stack" style={{ paddingTop: "clamp(48px, 6vw, 96px)", paddingBottom: "clamp(40px, 5vw, 64px)", ["--g" as string]: "22px" }}>
           <nav aria-label="Breadcrumb" className="row" style={{ ["--g" as string]: "6px", fontSize: 13 }}><Link href="/founders" className="fh-k" style={{ textDecoration: "none" }}>Founder hub</Link><span className="fh-k" aria-hidden="true">/</span><Link href="/founders/move" className="fh-k" style={{ textDecoration: "none" }}>Move &amp; build</Link></nav>
           <h1 className="fh-h1" style={{ fontSize: "clamp(48px, 10vw, 136px)", lineHeight: .92 }}>{c.name}<span className="dot">.</span></h1>
-          <p className="fh-lead">{routes.filter((r) => r.open).length === 1 ? "One way" : `${routes.filter((r) => r.open).length} ways`} to live and build a company in {theName(c.name)} — what each asks for, how long until you can stay for good, and what you pay in tax.</p>
+          <p className="fh-lead">{routes.filter((r) => r.open).length === 1 ? "One way" : `${routes.filter((r) => r.open).length} ways`} to live and build a company in {theName(c.name)} — what {routes.filter((r) => r.open).length === 1 ? "it asks" : "each asks"} for, how long until you can stay for good, and what you pay in tax.</p>
           <div className="row" style={{ ["--g" as string]: "8px" }}>{tags.map((t) => <span key={t} className="cp-tag">{t}</span>)}</div>
         </div>
       </section>

@@ -1214,7 +1214,7 @@ export const countries: Country[] = [
   "fee": 400,
   "setup": 2000,
   "acct": 3000,
-  "time": "2–4 weeks",
+  "time": "2–4 weeks (fast track) after Business Finland approves",
   "valid": "2 years",
   "pr": "After 4 years",
   "cit": 20,
@@ -1228,12 +1228,12 @@ export const countries: Country[] = [
   "pros": [
    "One of the fastest permits in Europe",
    "Business Finland support",
-   "Helsinki tech scene"
+   "Company tax 20%, falling to 18% in 2027"
   ],
   "cons": [
    "High personal tax",
    "Cold, dark winters",
-   "Small home market"
+   "Citizenship now takes 8 years"
   ],
   "renew": "Business Finland reassesses the startup",
   "stay": "Live in Finland",
@@ -1253,6 +1253,16 @@ export const countries: Country[] = [
     "prYears": 4,
     "open": true,
     "note": "Register your business in Finland; it must give you a secure income",
+    "stay": "Live there",
+    "stayDays": 183
+   },
+   {
+    "type": "Talent",
+    "name": "Specialist permit or EU Blue Card",
+    "inv": 0,
+    "prYears": 4,
+    "open": true,
+    "note": "Job offer for a skilled role above a salary threshold; fast track available",
     "stay": "Live there",
     "stayDays": 183
    }
@@ -1321,12 +1331,22 @@ export const countries: Country[] = [
     "stayDays": 183
    },
    {
+    "type": "Talent",
+    "name": "EU Blue Card",
+    "inv": 0,
+    "prYears": 5,
+    "open": true,
+    "note": "Job offer for a skilled role above a salary threshold",
+    "stay": "Live there",
+    "stayDays": 183
+   },
+   {
     "type": "Remote work",
     "name": "Digital nomad visa",
     "inv": 0,
     "prYears": 99,
     "open": true,
-    "note": "Up to a year; no path to residence",
+    "note": "Income of at least €4,500 a month; up to a year, no path to residence",
     "stay": "Live there",
     "stayDays": 183
    }
@@ -1361,7 +1381,7 @@ export const countries: Country[] = [
   "need": [
    "Approval by the startup committee",
    "An innovative, scalable business",
-   "Means of living"
+   "Savings of about €6,000 per adult and €1,800 per child"
   ],
   "pros": [
    "No company tax on profit kept in the company",
@@ -1389,8 +1409,8 @@ export const countries: Country[] = [
     "name": "Residence through property",
     "inv": 250000,
     "prYears": 5,
-    "open": true,
-    "note": "From €250,000 in property",
+    "open": false,
+    "note": "Closed to new applicants under the 2026 Immigration Law",
     "stay": "No minimum stay",
     "stayDays": 0
    }
