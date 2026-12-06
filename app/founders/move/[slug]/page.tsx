@@ -4,7 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { countries as BASE } from "@/content/founders";
 import { getCountries, reviewed } from "@/lib/founder-data";
-import { slugify } from "@/lib/founder-score";
+import { mainType, slugify } from "@/lib/founder-score";
 import { eur, eurK } from "@/lib/money";
 import { JsonLd, abs, breadcrumbLd, orgId, seoTitle, seoDesc } from "@/lib/seo";
 import "../../founders.css";
@@ -33,7 +33,7 @@ export default async function CountryPage({ params }: { params: Promise<{ slug: 
   if (i < 0) notFound();
   const c = all[i], prev = all[(i - 1 + all.length) % all.length], next = all[(i + 1) % all.length];
   const routes = [
-    { id: "main", type: c.inv >= 100000 ? "Investment" : "Startup", name: c.route, open: true, note: c.who, facts: [["Investment", c.invNote], ["Government fee", `${eur(c.fee)} per person`], ["Processing", c.time], ["Valid for", c.valid], ["Renewal needs", c.renew], ["Permanent residence", c.pr], ["Minimum stay", c.stay]] as [string, string][] },
+    { id: "main", type: mainType(c), name: c.route, open: true, note: c.who, facts: [["Investment", c.invNote], ["Government fee", `${eur(c.fee)} per person`], ["Processing", c.time], ["Valid for", c.valid], ["Renewal needs", c.renew], ["Permanent residence", c.pr], ["Minimum stay", c.stay]] as [string, string][] },
     ...c.alts.map((a) => ({ id: slugify(a.name), type: a.type, name: a.name, open: a.open, note: a.note, facts: [["Investment", a.inv ? `From ${eurK(a.inv)}` : "None"], ["Permanent residence", yrs(a.prYears)], ["Minimum stay", a.stay || "—"]] as [string, string][] })),
   ];
   const url = abs(`/founders/move/${slug}`);

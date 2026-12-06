@@ -25,6 +25,7 @@ const COUNTRY_SECTIONS: { title: string; help?: string; fields: Field[] }[] = [
   ] },
   { title: "Main founder route", fields: [
     { key: "route", label: "Route name", type: "text", placeholder: "Startup Visa" },
+    { key: "routeType", label: "Type of route", type: "select", options: [{ value: "", label: "Automatic: Startup, or Investment from €100,000" }, ...ALT_TYPES.filter((t) => t !== "Real estate").map((t) => ({ value: t, label: t }))], help: "Where this route is listed in “Your ranking → By visa type”." },
     { key: "who", label: "Who it is for", type: "textarea" },
     { key: "inv", label: "Investment expected (€)", type: "number", help: "0 if none. €100,000 or more makes it an investment route in the ranking." },
     { key: "invNote", label: "Investment, in words", type: "text" },
@@ -86,7 +87,7 @@ const COUNTRY_SECTIONS: { title: string; help?: string; fields: Field[] }[] = [
 
 export function countryToValues(x: Country): Values {
   return {
-    show: "yes", name: x.name, region: regionOf(x), route: x.route, who: x.who, inv: x.inv, invNote: x.invNote, fee: x.fee, time: x.time, valid: x.valid, need: x.need.join("\n"),
+    show: "yes", name: x.name, region: regionOf(x), route: x.route, routeType: x.routeType ?? "", who: x.who, inv: x.inv, invNote: x.invNote, fee: x.fee, time: x.time, valid: x.valid, need: x.need.join("\n"),
     pr: x.pr, prYears: x.prYears, renew: x.renew, stay: x.stay, stayDays: x.stayDays, citizen: x.citizen, citYears: x.citYears, dual: x.dual, lang: x.lang,
     cit: x.cit, retained: x.retained ? "yes" : "no", pit: x.pit, div: x.div, english: x.english ? "yes" : "no", eu: x.eu ? "yes" : "no",
     setup: x.setup, acct: x.acct, costInc: x.cost.inc, costLegal: x.cost.legal, costOffice: x.cost.office, costAcct: x.cost.acct, costPay: x.cost.pay, costPermit: x.cost.permit, costFamily: x.cost.family, costMarket: x.cost.market,
@@ -100,7 +101,7 @@ export function valuesToCountry(v: Values, base: Country): Country & { hidden: b
   const alts: AltRoute[] = Array.isArray(v.alts) ? (v.alts as Values[]).filter((a) => a && a.name).map((a) => ({ name: String(a.name), type: String(a.type || "Investment"), open: a.open !== "no", inv: num(a.inv), prYears: num(a.prYears, 5), stay: String(a.stay ?? ""), stayDays: num(a.stayDays), note: String(a.note ?? "") })) : base.alts;
   return {
     hidden: v.show === "no",
-    name: s("name", base.name), route: s("route", base.route), who: s("who", base.who), inv: num(v.inv, base.inv), invNote: s("invNote", base.invNote), fee: num(v.fee, base.fee),
+    name: s("name", base.name), route: s("route", base.route), routeType: typeof v.routeType === "string" ? v.routeType : base.routeType, who: s("who", base.who), inv: num(v.inv, base.inv), invNote: s("invNote", base.invNote), fee: num(v.fee, base.fee),
     setup: num(v.setup, base.setup), acct: num(v.acct, base.acct), time: s("time", base.time), valid: s("valid", base.valid), pr: s("pr", base.pr),
     cit: num(v.cit, base.cit), retained: v.retained ? v.retained === "yes" : base.retained, pit: s("pit", base.pit), div: num(v.div, base.div),
     need: v.need != null ? lines(v.need) : base.need, pros: v.pros != null ? lines(v.pros) : base.pros, cons: v.cons != null ? lines(v.cons) : base.cons,

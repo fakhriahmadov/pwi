@@ -71,7 +71,7 @@ export function buildRoutes(C: Country[], nat: Profile["nat"]): Route[] {
   for (const x of C) {
     const slug = slugify(x.name), cost = x.setup + x.acct;
     if (nat === "eu" && x.eu) { out.push({ country: x.name, slug, route: "Free movement — register as a resident", type: "Free movement", inv: 0, pr: 5, open: true, x, cost: x.acct, stayDays: 0, stayText: "Register after 3 months", cit: x.citYears, main: true }); continue; }
-    out.push({ country: x.name, slug, route: x.route, type: x.inv >= 100000 ? "Investment" : "Startup", inv: x.inv, pr: x.prYears, open: true, x, cost, stayDays: x.stayDays, stayText: x.stay, cit: x.citYears, main: true });
+    out.push({ country: x.name, slug, route: x.route, type: mainType(x), inv: x.inv, pr: x.prYears, open: true, x, cost, stayDays: x.stayDays, stayText: x.stay, cit: x.citYears, main: true });
     for (const a of x.alts) out.push({ country: x.name, slug, route: a.name, type: a.type, inv: a.inv, pr: a.prYears, open: a.open, x, cost, stayDays: a.stayDays, stayText: a.stay, cit: a.prYears >= 99 ? 99 : x.citYears, main: false });
   }
   return out;
@@ -158,3 +158,6 @@ export function compareSnapshot(C: Country[], snap: Snapshot | null, weights?: R
     return { b, now, was, same: JSON.stringify(now) === JSON.stringify(was) };
   });
 }
+
+/** The visa type of a country's main route: set in Admin, or Startup / Investment (from €100,000) when left automatic. */
+export const mainType = (x: { inv: number; routeType?: string }) => x.routeType || (x.inv >= 100000 ? "Investment" : "Startup");

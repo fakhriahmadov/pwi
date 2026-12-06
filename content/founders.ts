@@ -10,7 +10,7 @@ export type Country = {
   name: string; route: string; who: string; inv: number; invNote: string; fee: number; setup: number; acct: number; time: string; valid: string; pr: string;
   cit: number; retained?: boolean; pit: string; div: number; need: string[]; pros: string[]; cons: string[];
   renew: string; stay: string; stayDays: number; citizen: string; citYears: number; dual: string; lang: string;
-  prYears: number; english: boolean; eu: boolean; alts: AltRoute[]; region?: string;
+  prYears: number; english: boolean; eu: boolean; alts: AltRoute[]; region?: string; routeType?: string;
   cost: { inc: number; legal: number; office: number; acct: number; pay: number; permit: string; family: string; market: string };
 };
 export const reviewed = "December 2026";
@@ -56,6 +56,16 @@ export const countries: Country[] = [
   "english": false,
   "eu": true,
   "alts": [
+   {
+    "type": "Self-employed",
+    "name": "D2 visa for entrepreneurs and independent professionals",
+    "inv": 0,
+    "prYears": 5,
+    "open": true,
+    "note": "For freelancers and owners of a small business; show income or a business plan and savings",
+    "stay": "Live there",
+    "stayDays": 183
+   },
    {
     "type": "Investment",
     "name": "Golden Visa (investment funds)",
@@ -139,6 +149,16 @@ export const countries: Country[] = [
   "english": false,
   "eu": true,
   "alts": [
+   {
+    "type": "Self-employed",
+    "name": "Residence for self-employed work",
+    "inv": 0,
+    "prYears": 5,
+    "open": true,
+    "note": "Business plan approved by a professional body, and enough money to start",
+    "stay": "Live there",
+    "stayDays": 183
+   },
    {
     "type": "Remote work",
     "name": "Digital nomad visa",
@@ -430,6 +450,7 @@ export const countries: Country[] = [
   "prYears": 5,
   "english": true,
   "eu": true,
+  "routeType": "Self-employed",
   "alts": [],
   "cost": {
    "inc": 1000,
@@ -482,6 +503,7 @@ export const countries: Country[] = [
   "prYears": 5,
   "english": true,
   "eu": true,
+  "routeType": "Self-employed",
   "alts": [],
   "cost": {
    "inc": 1500,
@@ -534,7 +556,18 @@ export const countries: Country[] = [
   "prYears": 3,
   "english": false,
   "eu": true,
+  "routeType": "Self-employed",
   "alts": [
+   {
+    "type": "Self-employed",
+    "name": "Residence for freelancers (Freiberufler)",
+    "inv": 0,
+    "prYears": 3,
+    "open": true,
+    "note": "For liberal professions such as IT, consulting, design and writing",
+    "stay": "Live there",
+    "stayDays": 183
+   },
    {
     "type": "Talent",
     "name": "EU Blue Card",
@@ -609,6 +642,16 @@ export const countries: Country[] = [
   "eu": true,
   "alts": [
    {
+    "type": "Self-employed",
+    "name": "Residence permit for entrepreneurs and liberal professions",
+    "inv": 0,
+    "prYears": 5,
+    "open": true,
+    "note": "The activity must be viable and pay you at least the minimum wage",
+    "stay": "Live there",
+    "stayDays": 183
+   },
+   {
     "type": "Investment",
     "name": "Talent passport — investor",
     "inv": 300000,
@@ -671,6 +714,16 @@ export const countries: Country[] = [
   "english": false,
   "eu": true,
   "alts": [
+   {
+    "type": "Self-employed",
+    "name": "Self-employment visa (lavoro autonomo)",
+    "inv": 0,
+    "prYears": 5,
+    "open": true,
+    "note": "Limited places each year; for freelancers and business owners",
+    "stay": "Live there",
+    "stayDays": 183
+   },
    {
     "type": "Investment",
     "name": "Investor visa",
@@ -754,6 +807,16 @@ export const countries: Country[] = [
   "english": false,
   "eu": true,
   "alts": [
+   {
+    "type": "Self-employed",
+    "name": "Red-White-Red Card for self-employed key workers",
+    "inv": 0,
+    "prYears": 5,
+    "open": true,
+    "note": "The activity must bring investment or jobs to Austria",
+    "stay": "Live there",
+    "stayDays": 183
+   },
    {
     "type": "Passive income",
     "name": "Residence for the financially independent",
@@ -931,6 +994,7 @@ export const countries: Country[] = [
   "prYears": 4,
   "english": true,
   "eu": true,
+  "routeType": "Self-employed",
   "alts": [],
   "cost": {
    "inc": 200,
@@ -983,6 +1047,7 @@ export const countries: Country[] = [
   "prYears": 3,
   "english": true,
   "eu": true,
+  "routeType": "Self-employed",
   "alts": [],
   "cost": {
    "inc": 500,
@@ -1035,7 +1100,18 @@ export const countries: Country[] = [
   "prYears": 4,
   "english": true,
   "eu": true,
-  "alts": [],
+  "alts": [
+   {
+    "type": "Self-employed",
+    "name": "Residence permit for a self-employed person",
+    "inv": 0,
+    "prYears": 4,
+    "open": true,
+    "note": "Register your business in Finland; it must give you a secure income",
+    "stay": "Live there",
+    "stayDays": 183
+   }
+  ],
   "cost": {
    "inc": 400,
    "legal": 1600,
@@ -1089,6 +1165,16 @@ export const countries: Country[] = [
   "english": true,
   "eu": true,
   "alts": [
+   {
+    "type": "Self-employed",
+    "name": "Temporary residence for entrepreneurship",
+    "inv": 16000,
+    "prYears": 5,
+    "open": true,
+    "note": "€16,000 in the business as a sole trader, or €65,000 as a company shareholder",
+    "stay": "Live there",
+    "stayDays": 183
+   },
    {
     "type": "Remote work",
     "name": "Digital nomad visa",
@@ -1330,6 +1416,7 @@ export const countries: Country[] = [
   "prYears": 5,
   "english": false,
   "eu": true,
+  "routeType": "Self-employed",
   "alts": [
    {
     "type": "Remote work",
@@ -1456,6 +1543,7 @@ export const countries: Country[] = [
   "prYears": 5,
   "english": true,
   "eu": true,
+  "routeType": "Self-employed",
   "alts": [
    {
     "type": "Remote work",
