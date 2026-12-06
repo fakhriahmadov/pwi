@@ -3,17 +3,19 @@ import { useState } from "react";
 import type { Country } from "@/content/founders";
 import { eur, eurK } from "@/lib/money";
 import { CountryPicker } from "./CountryPicker";
+import { CalcSlider } from "./CalcSlider";
+import type { CalcSettings } from "@/lib/founder-calc";
 
 /** "Set up your company": one-off and yearly costs of a company in each country, and the residence rights it brings. */
-export function CompanyCost({ countries }: { countries: Country[] }) {
+export function CompanyCost({ countries, cfg }: { countries: Country[]; cfg: CalcSettings }) {
   const [ci, setCi] = useState(0);
-  const [people, setPeople] = useState(2);
-  const [team, setTeam] = useState(3);
-  const [profit, setProfit] = useState(250000);
+  const [people, setPeople] = useState(cfg.ccPeople.def);
+  const [team, setTeam] = useState(cfg.ccTeam.def);
+  const [profit, setProfit] = useState(cfg.ccProfit.def);
   const c = countries[ci], k = c.cost;
   const once: [string, number][] = [["Incorporation and registration", k.inc], ["Lawyers and residence application", k.legal], ["Residence permit fees", c.fee * people]];
-  const tax = c.retained ? 0 : (c.cit / 100) * profit;
-  const year: [string, number, string][] = [["Registered office", k.office, "address and mail"], ["Accounting and filings", k.acct, "bookkeeping, annual accounts, tax returns"], ["Payroll administration", k.pay * team, `${team} people`], ["Company tax", tax, c.retained ? `€0 while profit stays in the company; ${c.cit}% when paid out` : `${c.cit}% of ${eurK(profit)} profit`]];
+  const tax = c.retained || profit <= 0 ? 0 : (c.cit / 100) * profit;
+  const year: [string, number, string][] = [["Registered office", k.office, "address and mail"], ["Accounting and filings", k.acct, "bookkeeping, annual accounts, tax returns"], ["Payroll administration", k.pay * team, team === 1 ? "1 person" : `${team} people`], ["Company tax", tax, profit < 0 ? "no tax on a loss" : profit === 0 ? "nothing to pay without a profit" : c.retained ? `€0 while profit stays in the company; ${c.cit}% when paid out` : `${c.cit}% of ${eurK(profit)} profit`]];
   const mx = Math.max(1, ...once.map((l) => l[1]), ...year.map((l) => l[1]));
   const bar = (v: number, col: string) => ({ display: "block", height: 10, width: `${v ? Math.max(1, (v / mx) * 100) : 0}%`, background: col });
   const yearly = year.reduce((a, l) => a + l[1], 0);
@@ -27,9 +29,9 @@ export function CompanyCost({ countries }: { countries: Country[] }) {
         </div>
         <CountryPicker id="cc" countries={countries} index={ci} onPick={setCi} />
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(240px, 100%), 1fr))", gap: "20px 40px" }}>
-          <div className="fh-sl"><div className="fh-sl-top"><label className="fh-lbl" htmlFor="cc-ppl">Residence permits needed</label><span className="fh-sl-v">{people}</span></div><input id="cc-ppl" type="range" min={1} max={6} value={people} onChange={(e) => setPeople(+e.target.value)} /></div>
-          <div className="fh-sl"><div className="fh-sl-top"><label className="fh-lbl" htmlFor="cc-team">People on payroll</label><span className="fh-sl-v">{team}</span></div><input id="cc-team" type="range" min={0} max={30} value={team} onChange={(e) => setTeam(+e.target.value)} /></div>
-          <div className="fh-sl"><div className="fh-sl-top"><label className="fh-lbl" htmlFor="cc-profit">Expected profit per year</label><span className="fh-sl-v">{eurK(profit)}</span></div><input id="cc-profit" type="range" min={0} max={2000000} step={25000} value={profit} onChange={(e) => setProfit(+e.target.value)} /></div>
+          <CalcSlider id="cc-ppl" cfg={cfg.ccPeople} value={people} show={String(people)} set={setPeople} />
+          <CalcSlider id="cc-team" cfg={cfg.ccTeam} value={team} show={String(team)} set={setTeam} />
+          <CalcSlider id="cc-profit" cfg={cfg.ccProfit} value={profit} show={profit === 0 ? "€0" : eurK(profit)} set={setProfit} />
         </div>
         <div className="row" style={{ ["--g" as string]: "24px clamp(32px, 5vw, 64px)", alignItems: "flex-start" }}>
           <div className="fh-panel min0" style={{ flex: "999 1 520px" }}>

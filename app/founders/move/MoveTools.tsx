@@ -5,6 +5,8 @@ import type { Country } from "@/content/founders";
 import { eur, eurK } from "@/lib/money";
 import { CRITERIA, rank, bestPerCountry, pitN, regionOf, slugify } from "@/lib/founder-score";
 import { CountryPicker } from "../CountryPicker";
+import { CalcSlider } from "../CalcSlider";
+import type { CalcSettings } from "@/lib/founder-calc";
 
 const TYPE_DESC: Record<string, string> = { Startup: "Visas for founders building a company", "Real estate": "Residence through buying property", Investment: "Residence through investing in companies or funds", "Remote work": "Live there while earning from abroad", "Passive income": "Live there on pensions, rents or dividends", Talent: "For people with a job offer or recognised talent", "Self-employed": "Permits for the self-employed", "Free movement": "EU citizens: just register as a resident" };
 const PRI: [string, string][] = CRITERIA.map((c) => [c.key, c.label]);
@@ -13,20 +15,17 @@ const ROWS: [string, (x: Country) => string][] = [["Investment", (x) => x.invNot
 const GROUPS: [string, string[]][] = [["The route", ["Investment", "Gov. fee per person", "Processing", "Valid for", "Real estate or investment route"]], ["Staying", ["Permanent residence", "Renewal needs", "Minimum stay"]], ["Citizenship", ["Citizenship", "Dual citizenship", "Language test"]], ["Tax", ["Company tax", "Top personal tax", "Dividend tax"]]];
 const BEST: Record<string, (x: Country) => number> = { "Gov. fee per person": (x) => x.fee, "Company tax": (x) => x.cit, "Top personal tax": pitN, "Dividend tax": (x) => x.div };
 
-function Slider({ id, label, value, min, max, step, show, set, hint }: { id: string; label: string; value: number; min: number; max: number; step: number; show: string; set: (n: number) => void; hint?: string }) {
-  return <div className="fh-sl"><div className="fh-sl-top"><label className="fh-lbl" htmlFor={id}>{label}</label><span className="fh-sl-v">{show}</span></div>{hint && <span className="fh-hint">{hint}</span>}<input id={id} type="range" min={min} max={max} step={step} value={value} onChange={(e) => set(+e.target.value)} /></div>;
-}
 
 function Opt({ v, cur, set, label }: { v: string; cur: string; set: (s: string) => void; label: string }) {
   return <button type="button" className="fh-chip" aria-pressed={cur === v} onClick={() => set(v)}>{label}</button>;
 }
 
-export function MoveTools({ countries: C, reviewed, weights }: { countries: Country[]; reviewed: string; weights?: Record<string, number> }) {
+export function MoveTools({ countries: C, reviewed, weights, cfg }: { countries: Country[]; reviewed: string; weights?: Record<string, number>; cfg: CalcSettings }) {
   const [i, setI] = useState(0);
-  const [nat, setNat] = useState("non"), [plan, setPlan] = useState("start"), [budget, setBudget] = useState(100000), [fam, setFam] = useState("yes"), [pri, setPri] = useState<string[]>(["tax", "pr"]), [mode, setMode] = useState("country");
+  const [nat, setNat] = useState("non"), [plan, setPlan] = useState("start"), [budget, setBudget] = useState(cfg.fBudget.def), [fam, setFam] = useState("yes"), [pri, setPri] = useState<string[]>(["tax", "pr"]), [mode, setMode] = useState("country");
   const [cmp, setCmp] = useState(["Portugal", "Spain", "Greece"]);
-  const [people, setPeople] = useState(2), [live, setLive] = useState(4000), [runway, setRunway] = useState(9);
-  const [profit, setProfit] = useState(300000), [payout, setPayout] = useState(50);
+  const [people, setPeople] = useState(cfg.mvPeople.def), [live, setLive] = useState(cfg.mvLive.def), [runway, setRunway] = useState(cfg.mvRunway.def);
+  const [profit, setProfit] = useState(cfg.txProfit.def), [payout, setPayout] = useState(cfg.txPayout.def);
   const c = C[i];
 
   // ---- Find your route ----
@@ -63,7 +62,7 @@ export function MoveTools({ countries: C, reviewed, weights }: { countries: Coun
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(280px, 100%), 1fr))", gap: "24px 48px" }}>
             <div className="fh-sl"><span className="fh-lbl" id="f-nat">Your passport</span><div role="group" aria-labelledby="f-nat" className="row" style={{ ["--g" as string]: "8px" }}><Opt v="non" cur={nat} set={setNat} label="Outside the EU" /><Opt v="eu" cur={nat} set={setNat} label="EU / EEA" /></div></div>
             <div className="fh-sl"><span className="fh-lbl" id="f-plan">What you want to do there</span><div role="group" aria-labelledby="f-plan" className="row" style={{ ["--g" as string]: "8px" }}><Opt v="start" cur={plan} set={setPlan} label="Start a company" /><Opt v="remote" cur={plan} set={setPlan} label="Keep working remotely" /><Opt v="invest" cur={plan} set={setPlan} label="Invest and live there" /></div></div>
-            <Slider id="f-bud" label="Money you can invest" value={budget} min={0} max={2000000} step={25000} show={budget ? eurK(budget) : "€0"} set={setBudget} />
+            <CalcSlider id="f-bud" cfg={cfg.fBudget} value={budget} show={budget ? eurK(budget) : "€0"} set={setBudget} />
             <div className="fh-sl"><span className="fh-lbl" id="f-fam">Moving with family</span><div role="group" aria-labelledby="f-fam" className="row" style={{ ["--g" as string]: "8px" }}><Opt v="no" cur={fam} set={setFam} label="Just me" /><Opt v="yes" cur={fam} set={setFam} label="With family" /></div></div>
             <div className="fh-sl" style={{ gridColumn: "1 / -1" }}><span className="fh-lbl" id="f-pri">What matters most — pick any</span><div role="group" aria-labelledby="f-pri" className="row" style={{ ["--g" as string]: "8px" }}>{PRI.map(([k, l]) => <button key={k} type="button" className="fh-chip" aria-pressed={pri.includes(k)} onClick={() => setPri(pri.includes(k) ? pri.filter((x) => x !== k) : [...pri, k])}>{l}</button>)}</div></div>
           </div>
@@ -145,9 +144,9 @@ export function MoveTools({ countries: C, reviewed, weights }: { countries: Coun
           <div className="stack min0" style={{ flex: "1 1 360px", ["--g" as string]: "22px" }}>
             <div className="stack" style={{ ["--g" as string]: "10px" }}><span className="fh-k">Calculator</span><h2 className="fh-h2">What the move costs<span className="dot">.</span></h2><p style={{ margin: 0, color: "var(--ink-body)" }}>How much money you need for your first year in {c.name}: permits, setting up the company, accounting, and your living costs until the company can pay you a salary. Pick a country, then answer three questions.</p></div>
             <CountryPicker key={regionOf(c)} id="mv" light countries={C} index={i} onPick={setI} />
-            <Slider id="mv-people" label="How many people are moving?" hint="You, plus a partner or children. Each person needs a residence permit." value={people} min={1} max={6} step={1} show={`${people} ${people === 1 ? "person" : "people"}`} set={setPeople} />
-            <Slider id="mv-live" label="Your household’s living costs" hint="Rent, food, schools and transport for everyone moving." value={live} min={1500} max={15000} step={500} show={`${eur(live)} a month`} set={setLive} />
-            <Slider id="mv-run" label="Months before you take a salary" hint="How long you will live on savings while the company gets going. We add your living costs for these months." value={runway} min={3} max={24} step={1} show={`${runway} months`} set={setRunway} />
+            <CalcSlider id="mv-people" cfg={cfg.mvPeople} value={people} show={`${people} ${people === 1 ? "person" : "people"}`} set={setPeople} />
+            <CalcSlider id="mv-live" cfg={cfg.mvLive} value={live} show={`${eur(live)} a month`} set={setLive} />
+            <CalcSlider id="mv-run" cfg={cfg.mvRunway} value={runway} show={`${runway} months`} set={setRunway} />
           </div>
           <div className="fh-panel min0" style={{ flex: "999 1 520px" }}>
             <div className="stack" style={{ ["--g" as string]: "4px" }}><span className="fh-lbl">Money you need for year one · {c.name}</span><span className="fh-big">{eur(tot)}</span><span style={{ fontSize: 14, color: "var(--ink-muted)" }}>Money to have ready before the company pays you{c.inv ? ` — plus ${eur(c.inv)} that you invest in your company` : ""}</span></div>
@@ -161,8 +160,8 @@ export function MoveTools({ countries: C, reviewed, weights }: { countries: Coun
         <div className="fh-wrap stack" style={{ paddingTop: "clamp(48px, 6vw, 88px)", paddingBottom: "clamp(48px, 6vw, 88px)", ["--g" as string]: "28px" }}>
           <div className="stack" style={{ ["--g" as string]: "10px", maxWidth: 640 }}><span className="fh-k">Calculator</span><h2 className="fh-h2">What you keep<span className="dot">.</span></h2><p style={{ margin: 0, color: "var(--ink-body)" }}>Your company makes a profit and pays part of it out to you as a dividend. Here is what is left for you after company tax and dividend tax in each country.</p></div>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(300px, 100%), 1fr))", gap: "24px 48px" }}>
-            <Slider id="tx-p" label="Company profit per year" value={profit} min={50000} max={2000000} step={50000} show={eurK(profit)} set={setProfit} />
-            <Slider id="tx-s" label="Share paid out to you" value={payout} min={0} max={100} step={10} show={payout + "%"} set={setPayout} />
+            <CalcSlider id="tx-p" cfg={cfg.txProfit} value={profit} show={eurK(profit)} set={setProfit} />
+            <CalcSlider id="tx-s" cfg={cfg.txPayout} value={payout} show={payout + "%"} set={setPayout} />
           </div>
           <div>
             <div className="mv-bar-row" aria-hidden="true" style={{ fontSize: 11, fontWeight: 500, letterSpacing: ".12em", textTransform: "uppercase", color: "var(--ink-muted)", borderBottom: "1px solid var(--ink)" }}><span>Country</span><span>Kept by you · tax · left in company</span><span style={{ textAlign: "right" }}>You keep</span></div>

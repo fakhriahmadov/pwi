@@ -8,6 +8,7 @@ import { unicorns as BASE_UNI, richLatam as BASE_LATAM, regions, type Unicorn, t
 import { CRITERIA, DEFAULT_WEIGHTS, REGIONS, regionOf, slugify } from "./founder-score";
 import type { Field, Values } from "./fields";
 import type { PageDef } from "./content-schema";
+import { CALC_GROUPS, SLIDER_DEFAULTS } from "./founder-calc";
 
 const yesNo = [{ value: "yes", label: "Yes" }, { value: "no", label: "No" }];
 const lines = (v: unknown) => String(v ?? "").split("\n").map((t) => t.trim()).filter(Boolean);
@@ -131,6 +132,25 @@ export const FOUNDER_PAGES: PageDef[] = [
     key: "founder-ranking", label: "Ranking weights", group: "Founders", path: "/founders/move#finder", description: "How much each criterion counts in the route finder. 1 = normal, 2 = twice as much, 0 = ignored.",
     sections: [{ title: "Weights", help: "Visitors pick the criteria that matter to them; these weights decide how much each picked criterion counts. Check Admin → Founder hub → Back-tests after changing them.", fields: CRITERIA.map((c) => ({ key: `w_${c.key}`, label: c.label, type: "number" as const, help: c.scale })) }],
     defaults: Object.fromEntries(CRITERIA.map((c) => [`w_${c.key}`, DEFAULT_WEIGHTS[c.key]])),
+  },
+  {
+    key: "founder-calculators", label: "Calculator settings", group: "Founders", path: "/founders#cost", description: "Every slider in the Founder hub calculators: question, help text, starting value and range.",
+    sections: CALC_GROUPS.map((g) => ({
+      title: g.title,
+      help: `Shown at ${g.page}. “Starting value” is what visitors see first; it must sit between the lowest and highest value. Minus values are allowed where it makes sense (for example a loss).`,
+      fields: g.ids.flatMap((id): Field[] => {
+        const d = SLIDER_DEFAULTS[id];
+        return [
+          { key: `${id}_label`, label: `“${d.label}” — question`, type: "text" },
+          { key: `${id}_hint`, label: "Help text under the question", type: "textarea" },
+          { key: `${id}_def`, label: "Starting value", type: "number" },
+          { key: `${id}_min`, label: "Lowest value", type: "number" },
+          { key: `${id}_max`, label: "Highest value", type: "number" },
+          { key: `${id}_step`, label: "Step", type: "number" },
+        ];
+      }),
+    })),
+    defaults: Object.fromEntries(Object.entries(SLIDER_DEFAULTS).flatMap(([id, d]) => (["label", "hint", "def", "min", "max", "step"] as const).map((k) => [`${id}_${k}`, d[k]]))),
   },
   {
     key: "list-unicorns", label: "Unicorns list", group: "Founders", path: "/insights/unicorns", description: "Companies, valuations and the ‘updated’ date on the Unicorns page.",

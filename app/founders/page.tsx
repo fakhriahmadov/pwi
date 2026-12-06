@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { getCountries } from "@/lib/founder-data";
+import { getCountries, getCalcSettings } from "@/lib/founder-data";
 import { ProfileForm } from "./ProfileForm";
 import { CompanyCost } from "./CompanyCost";
 import { RaisePlanner } from "./RaisePlanner";
@@ -17,7 +17,7 @@ const ROUTES = ["Portugal", "Spain", "UAE", "United Kingdom"];
 export const revalidate = 300;
 
 export default async function FounderHub() {
-  const countries = await getCountries();
+  const [countries, cfg] = await Promise.all([getCountries(), getCalcSettings()]);
   const routes = ROUTES.map((n) => countries.find((c) => c.name === n)).filter(Boolean);
   return (
     <>
@@ -36,8 +36,8 @@ export default async function FounderHub() {
         </div>
       </section>
 
-      <CompanyCost countries={countries} />
-      <RaisePlanner />
+      <CompanyCost countries={countries} cfg={cfg} />
+      <RaisePlanner cfg={cfg} />
 
       <section className="fh-ink fh-sec">
         <div className="fh-wrap stack" style={{ ["--g" as string]: "28px" }}>

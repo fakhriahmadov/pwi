@@ -1,22 +1,19 @@
 "use client";
 import { useState } from "react";
 import { eurK } from "@/lib/money";
+import { CalcSlider } from "./CalcSlider";
+import type { CalcSettings } from "@/lib/founder-calc";
 
 const pct = (v: number) => (v * 100).toFixed(1).replace(/\.0$/, "") + "%";
 
-function S({ id, label, value, min, max, step, show, set, hint }: { id: string; label: string; value: number; min: number; max: number; step: number; show: string; set: (n: number) => void; hint?: string }) {
-  return (
-    <div className="fh-sl"><div className="fh-sl-top"><label className="fh-lbl" htmlFor={id}>{label}</label><span className="fh-sl-v">{show}</span></div>{hint && <span className="fh-hint">{hint}</span>}<input id={id} type="range" min={min} max={max} step={step} value={value} onChange={(e) => set(+e.target.value)} /></div>
-  );
-}
 
 /** "Plan your raise": raise = monthly spend × months; dilution, option pool and what the founders keep. */
-export function RaisePlanner() {
-  const [burn, setBurn] = useState(80000);
-  const [months, setMonths] = useState(18);
-  const [pre, setPre] = useState(8000000);
-  const [own, setOwn] = useState(100);
-  const [pool, setPool] = useState(10);
+export function RaisePlanner({ cfg }: { cfg: CalcSettings }) {
+  const [burn, setBurn] = useState(cfg.rzBurn.def);
+  const [months, setMonths] = useState(cfg.rzMonths.def);
+  const [pre, setPre] = useState(cfg.rzPre.def);
+  const [own, setOwn] = useState(cfg.rzOwn.def);
+  const [pool, setPool] = useState(cfg.rzPool.def);
   const raise = burn * months, post = pre + raise, inv = raise / post, p = pool / 100;
   const before = Math.max(0, 1 - inv - p), f = (own / 100) * before, others = (1 - own / 100) * before;
   const parts = ([["Founders", f, "var(--red)"], ["Earlier investors", others, "#B5B0A8"], ["New investors", inv, "var(--ink)"], ["Staff shares", p, "#8A847B"]] as [string, number, string][]).filter((x) => x[1] > 0.0005);
@@ -25,11 +22,11 @@ export function RaisePlanner() {
       <div className="fh-wrap row" style={{ ["--g" as string]: "32px clamp(32px, 5vw, 72px)", alignItems: "flex-start" }}>
         <div className="stack min0" style={{ flex: "1 1 360px", ["--g" as string]: "22px" }}>
           <div className="stack" style={{ ["--g" as string]: "10px" }}><span className="fh-k">Calculator</span><h2 className="fh-h2">Plan your raise<span className="dot">.</span></h2><p style={{ margin: 0, color: "var(--ink-body)" }}>Work out how much money to raise from investors, and how much of the company you still own afterwards. Answer five questions.</p></div>
-          <S id="rz-burn" label="How much does the company spend each month?" hint="Salaries, rent, marketing — everything the company pays out in a month." value={burn} min={10000} max={400000} step={10000} show={`${eurK(burn)} a month`} set={setBurn} />
-          <S id="rz-run" label="How many months should the money last?" hint="Most founders raise enough for 18 to 24 months, so there is time to grow before raising again." value={months} min={6} max={36} step={1} show={`${months} months`} set={setMonths} />
-          <S id="rz-pre" label="What is the company worth today?" hint="The value you agree with investors before their money comes in (the “pre-money valuation”)." value={pre} min={1000000} max={60000000} step={500000} show={eurK(pre)} set={setPre} />
-          <S id="rz-own" label="How much do the founders own today?" hint="100% if no one else has invested yet. Less if earlier investors or partners hold shares." value={own} min={20} max={100} step={5} show={own + "%"} set={setOwn} />
-          <S id="rz-pool" label="Shares set aside for future staff" hint="Investors usually ask for 10 to 15% of the company to be kept for employee share options." value={pool} min={0} max={20} step={1} show={pool + "%"} set={setPool} />
+          <CalcSlider id="rz-burn" cfg={cfg.rzBurn} value={burn} show={`${eurK(burn)} a month`} set={setBurn} />
+          <CalcSlider id="rz-run" cfg={cfg.rzMonths} value={months} show={`${months} months`} set={setMonths} />
+          <CalcSlider id="rz-pre" cfg={cfg.rzPre} value={pre} show={eurK(pre)} set={setPre} />
+          <CalcSlider id="rz-own" cfg={cfg.rzOwn} value={own} show={own + "%"} set={setOwn} />
+          <CalcSlider id="rz-pool" cfg={cfg.rzPool} value={pool} show={pool + "%"} set={setPool} />
         </div>
         <div className="fh-card min0" style={{ flex: "999 1 520px", padding: "clamp(20px, 3vw, 36px)", gap: 22 }}>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(150px, 1fr))", gap: "16px 28px" }}>

@@ -125,7 +125,7 @@ export default async function AdminFounders() {
           <div className="table-box" style={{ background: "var(--paper)" }}>
             <table className="table" style={{ fontSize: 14, minWidth: 640 }}>
               <tbody>
-                {[["founder-ranking", "Ranking weights", "How much each criterion counts", "/founders/move#finder"], ["list-unicorns", "Unicorns list", "Companies and valuations", "/insights/unicorns"], ["list-latam", "Rich list — Latin America", "People and net worth by country", "/insights/rich-lists/latin-america"]].map(([k, l, d, p]) => {
+                {[["founder-calculators", "Calculator settings", "Every slider: question, help text, starting value and range", "/founders#cost"], ["founder-ranking", "Ranking weights", "How much each criterion counts", "/founders/move#finder"], ["list-unicorns", "Unicorns list", "Companies and valuations", "/insights/unicorns"], ["list-latam", "Rich list — Latin America", "People and net worth by country", "/insights/rich-lists/latin-america"]].map(([k, l, d, p]) => {
                   const st = blockStatus(byKey.get(k));
                   return <tr key={k}><td style={{ paddingLeft: 16 }}><Link href={`/admin/pages/${k}`} style={{ fontWeight: 500 }}>{l}</Link><br /><span className="muted" style={{ fontSize: 13 }}>{d}</span></td><td><span className={STATUS[st][1]}>{STATUS[st][0]}</span></td><td style={{ whiteSpace: "nowrap" }}><Link href={`/admin/pages/${k}`}>Edit</Link> · <a href={p} target="_blank">View ↗</a></td></tr>;
                 })}
