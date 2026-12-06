@@ -4,7 +4,7 @@ import type { Metadata } from "next";
 import { getPublishedIndexes, fmtLevel, fmtPct, fmtBn } from "@/lib/research";
 import { tagLabel, type Breakdown } from "@/lib/indexes";
 import { IndexChart } from "@/components/IndexChart";
-import { JsonLd, abs, breadcrumbLd, orgId } from "@/lib/seo";
+import { JsonLd, abs, breadcrumbLd, orgId, seoDesc } from "@/lib/seo";
 
 type P = { params: Promise<{ slug: string }> };
 
@@ -18,7 +18,9 @@ const v = (k: string, val: string) => ({ [k]: val }) as React.CSSProperties;
 export async function generateMetadata({ params }: P): Promise<Metadata> {
   const slug = (await params).slug;
   const i = (await getPublishedIndexes()).find((x) => x.slug === slug);
-  return i ? { title: i.name, description: i.description || `${i.name} — Private Wealth Institute`, alternates: { canonical: `/indexes/${i.slug}` } } : {};
+  if (!i) return {};
+  const r = i.result, l = r.latest;
+  return { title: `${i.name} — wealth index`, description: seoDesc(`${i.description ? i.description.replace(/\.?$/, ".") + " " : ""}${l ? `Level ${fmtLevel(l.level)} in ${l.year} (${r.baseYear} = 100), ${fmtPct(r.changePct)} on the year; ${l.count.toLocaleString("en")} fortunes worth ${fmtBn(l.wealthBn)}.` : ""} By the Private Wealth Institute.`), alternates: { canonical: `/indexes/${i.slug}` } };
 }
 
 function Bars({ title, rows, color }: { title: string; rows: Breakdown; color: string }) {
@@ -63,6 +65,7 @@ export default async function IndexPage({ params }: P) {
             <Link href="/insights#indexes" className="kicker" style={{ textDecoration: "none" }}>← Insights · all indexes</Link>
             <h1 className="display-l">{i.name}<span style={{ color: i.color === "#0A0A0A" ? "var(--red-dark)" : i.color }}>.</span></h1>
             {i.description && <p className="lead">{i.description}</p>}
+            {last && <p style={{ margin: 0, maxWidth: "70ch", color: "var(--stone)" }}>In {last.year} the {i.name} stood at {fmtLevel(last.level)} ({r.baseYear ?? first?.year} = 100){r.previous ? `, ${fmtPct(r.changePct)} on ${r.previous.year}` : ""}. It follows the combined wealth of {rule} — {last.count.toLocaleString("en")} fortunes worth {fmtBn(last.wealthBn)} in {last.year}{first && first.year !== last.year ? `, with yearly data since ${first.year}` : ""}. Each year’s level is that year’s combined wealth divided by the base year’s, times 100.</p>}
           </div>
           <div className="facts">
             <div className="fact"><span className="label">Index level</span><span className="fact-big">{fmtLevel(r.latest?.level)}</span><span className="fact-sub">{r.baseYear ? `${r.baseYear} = 100` : "No data yet"}</span></div>

@@ -3,10 +3,11 @@ import Link from "next/link";
 import { getCountries, getWeights, getCalcSettings, reviewed } from "@/lib/founder-data";
 import { MoveTools } from "./MoveTools";
 import "../founders.css";
+import { JsonLd, abs, breadcrumbLd, orgId } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  title: "Move & build — founder visas and residence routes",
-  description: "Find your residence route in 34 countries: startup visas, real estate and investment routes, digital nomad and talent visas — with costs, taxes, minimum stay and citizenship compared.",
+  title: { absolute: "Founder visas & residence routes in 34 countries" },
+  description: "Compare startup, investment, digital nomad and talent visas in 34 countries: cost, company tax, minimum stay, permanent residence and citizenship.",
   alternates: { canonical: "/founders/move" },
 };
 
@@ -16,6 +17,7 @@ export default async function Move() {
   const [countries, weights, cfg] = await Promise.all([getCountries(), getWeights(), getCalcSettings()]);
   return (
     <>
+      <JsonLd data={[breadcrumbLd([["Founder hub", "/founders"], ["Move & build", "/founders/move"]]), { "@context": "https://schema.org", "@type": "CollectionPage", "@id": abs("/founders/move"), url: abs("/founders/move"), name: "Founder visas and residence routes", description: `Startup, investment, digital nomad and talent residence routes in ${countries.length} countries, compared and ranked.`, isPartOf: { "@id": abs("/#website") }, publisher: { "@id": orgId }, lastReviewed: reviewed, mainEntity: { "@type": "ItemList", itemListElement: countries.map((c, i) => ({ "@type": "ListItem", position: i + 1, url: abs(`/founders/move/${c.slug}`), name: `${c.name}: ${c.route}` })) } }]} />
       <section className="fh-ink">
         <div className="fh-wrap stack" style={{ paddingTop: "clamp(56px, 7vw, 104px)", paddingBottom: "clamp(40px, 6vw, 64px)", ["--g" as string]: "24px" }}>
           <Link href="/founders" className="fh-k" style={{ textDecoration: "none" }}>← Founder hub</Link>

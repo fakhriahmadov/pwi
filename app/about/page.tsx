@@ -1,6 +1,5 @@
 import Link from "next/link";
 import type { Metadata } from "next";
-import { site } from "@/content/site";
 import { getAbout } from "@/lib/about";
 import { getArticles } from "@/lib/articles";
 import { allEvents } from "@/lib/events";
@@ -14,7 +13,7 @@ const ICONS: Record<string, React.ReactNode> = {
   generation: <><circle cx="8" cy="8" r="3" /><circle cx="17" cy="10" r="2.4" /><path d="M2.5 20c.6-3.6 2.8-5.5 5.5-5.5s4.9 1.9 5.5 5.5M13.5 20c.4-2.6 1.8-4 3.5-4s3.1 1.4 3.5 4" /></>,
 };
 
-export const metadata: Metadata = { title: "About", description: site.tagline };
+export const metadata: Metadata = { title: "About the institute", description: "The Private Wealth Institute researches how private wealth is created, kept and passed on: wealth indexes, research on families and founders, Future. Summit.", alternates: { canonical: "/about" } };
 const v = (k: string, val: string) => ({ [k]: val }) as React.CSSProperties;
 
 function Person({ p }: { p: Awaited<ReturnType<typeof getAbout>>["team"][number] }) {

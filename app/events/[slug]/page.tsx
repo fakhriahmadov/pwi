@@ -184,7 +184,7 @@ export default async function EventPage({ params }: P) {
             <div className={s.headRow}><div className={s.stack8}><span className={s.kicker}>Organising partners</span><h2 className={s.h2x}>In partnership with</h2></div><a className={s.partnerLink} href={`mailto:${e.email || "info@privatewealth.institute"}?subject=${encodeURIComponent(`${e.series} ${e.city} — Partnership`)}`}>Partnership opportunities →</a></div>
             <div className={s.partnerGrid} style={{ ["--n" as string]: Math.min(partners.length, 3) }}>
               {partners.map((p) => (
-                p.link ? <a key={p.name} className={s.partner} href={p.link} target="_blank" rel="noopener">{p.logo ? <span className={s.partnerLogo} style={bgStyle(p.logo, "contain", 640)} role="img" aria-label={p.name} /> : <span>{p.name}</span>}</a>
+                p.link ? <a key={p.name} className={s.partner} href={p.link} target="_blank" rel="noopener" aria-label={`${p.name} (opens in a new tab)`}>{p.logo ? <span className={s.partnerLogo} style={bgStyle(p.logo, "contain", 640)} role="img" aria-label={p.name} /> : <span>{p.name}</span>}</a>
                   : <div key={p.name} className={s.partner}>{p.logo ? <span className={s.partnerLogo} style={bgStyle(p.logo, "contain", 640)} role="img" aria-label={p.name} /> : <span>{p.name}</span>}</div>
               ))}
             </div>

@@ -3,7 +3,7 @@ import { getContent } from "@/lib/content";
 import { ContactForm } from "./ContactForm";
 import { FORM_TOPICS } from "@/lib/enquiry-topics";
 
-export const metadata: Metadata = { title: "Contact", description: "Partnerships, press, speaking and research requests." };
+export const metadata: Metadata = { title: "Contact", description: "Contact the Private Wealth Institute: introductions for founders moving abroad, investor introductions, partnerships, press, speaking and data requests.", alternates: { canonical: "/contact" } };
 const TOPICS: string[] = FORM_TOPICS.map((t) => t.id);
 const str = (v: unknown, max: number) => (typeof v === "string" ? v.slice(0, max) : "");
 

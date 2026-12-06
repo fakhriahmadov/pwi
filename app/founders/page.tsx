@@ -5,10 +5,11 @@ import { ProfileForm } from "./ProfileForm";
 import { CompanyCost } from "./CompanyCost";
 import { RaisePlanner } from "./RaisePlanner";
 import "./founders.css";
+import { JsonLd, abs, breadcrumbLd, orgId } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  title: "Founder hub",
-  description: "Cost a company set-up in 34 countries — incorporation, accounting, tax and the residence permit that comes with it — find where to build, and join a network of partners, suppliers and customers at Future. Summit and our events.",
+  title: "Founder hub — set up a company abroad",
+  description: "What it costs to set up and run a company in 34 countries, with the residence permit it brings. Plan your raise and meet partners at Future. Summit.",
   alternates: { canonical: "/founders" },
 };
 
@@ -21,6 +22,7 @@ export default async function FounderHub() {
   const routes = ROUTES.map((n) => countries.find((c) => c.name === n)).filter(Boolean);
   return (
     <>
+      <JsonLd data={[breadcrumbLd([["Founder hub", "/founders"]]), { "@context": "https://schema.org", "@type": "WebPage", "@id": abs("/founders"), url: abs("/founders"), name: "Founder hub", description: `What it costs to set up and run a company in ${countries.length} countries, with the residence permit it brings; a funding-round planner; and the institute’s founder network.`, isPartOf: { "@id": abs("/#website") }, publisher: { "@id": orgId }, hasPart: [{ "@type": "WebApplication", name: "Company set-up cost calculator", applicationCategory: "BusinessApplication", operatingSystem: "Any", url: abs("/founders#cost"), offers: { "@type": "Offer", price: 0, priceCurrency: "EUR" } }, { "@type": "WebApplication", name: "Funding round planner", applicationCategory: "FinanceApplication", operatingSystem: "Any", url: abs("/founders#raise"), offers: { "@type": "Offer", price: 0, priceCurrency: "EUR" } }] }]} />
       <section className="fh-ink">
         <div className="fh-wrap stack" style={{ paddingTop: "clamp(56px, 7vw, 104px)", paddingBottom: "clamp(40px, 6vw, 72px)", ["--g" as string]: "clamp(30px, 6vw, 64px)" }}>
           <div className="stack" style={{ ["--g" as string]: "24px" }}>
