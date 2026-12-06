@@ -7,7 +7,7 @@ export function CalcSlider({ id, cfg, value, show, set }: { id: string; cfg: Sli
     <div className="fh-sl">
       <div className="fh-sl-top"><label className="fh-lbl" htmlFor={id}>{cfg.label}</label><span className="fh-sl-v">{show}</span></div>
       <span className="fh-hint">{cfg.hint}</span>
-      <input id={id} type="range" min={cfg.min} max={cfg.max} step={cfg.step} value={value} onChange={(e) => set(+e.target.value)} />
+      <input id={id} className="rng" style={{ ["--p" as string]: cfg.max > cfg.min ? (value - cfg.min) / (cfg.max - cfg.min) : 0 }} type="range" min={cfg.min} max={cfg.max} step={cfg.step} value={value} onChange={(e) => set(+e.target.value)} />
     </div>
   );
 }
