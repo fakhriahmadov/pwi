@@ -82,7 +82,7 @@ export function MoveTools({ countries: C, reviewed, weights, cfg }: { countries:
                     <span style={{ fontFamily: "var(--font-display)", fontSize: 15, color: "var(--ink-muted)" }}>{n + 1}</span>
                     <span className="stack min0" style={{ ["--g" as string]: "2px" }}><Link href={`/founders/move/${r.slug}`} className="mv-link" style={{ fontFamily: "var(--font-display)", fontSize: 20, fontWeight: 500, lineHeight: 1.2 }}>{r.country} <span aria-hidden="true">→</span></Link><span style={{ fontSize: 13, color: "var(--ink-body)" }}>{r.route} <span className="mv-badge">{r.type}</span></span></span>
                     <span className="mv-why" style={{ fontSize: 13, color: "var(--ink-muted)", lineHeight: 1.45 }}>{why(r)}</span>
-                    <span className="stack" style={{ ["--g" as string]: "6px" }}><span style={{ textAlign: "right", fontFamily: "var(--font-display)", fontSize: 18, fontWeight: 500 }}>{Math.round(r.sc * 100)}%</span><span style={{ height: 6, background: "var(--sand)" }}><span style={{ display: "block", height: 6, width: `${Math.round(r.sc * 100)}%`, background: r.ok ? "var(--red)" : "#B5B0A8" }} /></span></span>
+                    <span className="stack" style={{ ["--g" as string]: "6px" }}><span style={{ textAlign: "right", fontFamily: "var(--font-display)", fontSize: 18, fontWeight: 500 }}>{Math.round(r.sc * 100)}<span style={{ fontSize: 12, fontWeight: 400, color: "var(--ink-muted)", marginLeft: 4 }}>points</span></span><span style={{ height: 6, background: "var(--sand)" }}><span style={{ display: "block", height: 6, width: `${Math.round(r.sc * 100)}%`, background: r.ok ? "var(--red)" : "#B5B0A8" }} /></span></span>
                   </li>
                 ))}
               </ol>
@@ -93,7 +93,7 @@ export function MoveTools({ countries: C, reviewed, weights, cfg }: { countries:
                     <span style={{ fontFamily: "var(--font-display)", fontSize: 20, fontWeight: 500 }}>{t}</span>
                     <span style={{ fontSize: 13, color: "var(--ink-muted)" }}>{TYPE_DESC[t] || ""}</span>
                     <ol style={{ listStyle: "none", margin: 0, padding: 0 }}>
-                      {types[t].slice(0, 4).map((r, n) => <li key={r.country + r.route} style={{ display: "grid", gridTemplateColumns: "24px minmax(0,1fr) auto", gap: 10, padding: "8px 0", borderBottom: "1px solid var(--line)", opacity: r.ok ? 1 : 0.45 }}><span style={{ color: "var(--ink-muted)", fontSize: 13 }}>{n + 1}</span><span className="stack" style={{ ["--g" as string]: "0" }}><Link href={`/founders/move/${r.slug}`} className="mv-link" style={{ fontWeight: 500 }}>{r.country}</Link><span style={{ fontSize: 12, color: "var(--ink-muted)" }}>{r.route}</span></span><span style={{ fontFamily: "var(--font-display)", fontWeight: 500 }}>{Math.round(r.sc * 100)}%</span></li>)}
+                      {types[t].slice(0, 5).map((r, n) => <li key={r.country + r.route} style={{ display: "grid", gridTemplateColumns: "24px minmax(0,1fr) auto", gap: 10, padding: "8px 0", borderBottom: "1px solid var(--line)", opacity: r.ok ? 1 : 0.45 }}><span style={{ color: "var(--ink-muted)", fontSize: 13 }}>{n + 1}</span><span className="stack" style={{ ["--g" as string]: "0" }}><Link href={`/founders/move/${r.slug}`} className="mv-link" style={{ fontWeight: 500 }}>{r.country}</Link><span style={{ fontSize: 12, color: "var(--ink-muted)" }}>{r.route}</span></span><span style={{ fontFamily: "var(--font-display)", fontWeight: 500 }}>{Math.round(r.sc * 100)}<span style={{ fontSize: 12, fontWeight: 400, color: "var(--ink-muted)", marginLeft: 4 }}>points</span></span></li>)}
                     </ol>
                   </div>
                 ))}
@@ -105,7 +105,7 @@ export function MoveTools({ countries: C, reviewed, weights, cfg }: { countries:
               primary={<IntroLink country={best[0].country} route={best[0].route} details={details} label={`Get introductions in ${best[0].country} →`} />}
               secondary={{ href: `/founders/move/${best[0].slug}`, label: `All options in ${best[0].country}` }}
             />}
-            <p className="fh-note">Match score from your answers: routes you can afford and that fit your plan come first; routes needing more than your budget are shown faded at the end. Indicative — a starting point for a conversation with our legal partners.</p>
+            <p className="fh-note">Points out of 100, worked out from your answers and priorities: routes you can afford and that fit your plan come first; routes needing more than your budget are shown faded at the end. Indicative — a starting point for a conversation with our legal partners.</p>
           </div>
         </div>
       </section>
