@@ -3,16 +3,16 @@
  * `form: true` topics are the choices on the Contact page; the others are sent by other forms on the site.
  */
 export const TOPICS = [
-  { id: "general", label: "General", form: true },
-  { id: "move", label: "Moving & introductions", form: true },
-  { id: "invest", label: "Investors & fundraising", form: true },
-  { id: "partner", label: "Partnership & sponsorship", form: true },
-  { id: "press", label: "Press", form: true },
-  { id: "speak", label: "Speaking at a summit", form: true },
-  { id: "data", label: "Research & data", form: true },
-  { id: "report", label: "Report download", form: false },
-  { id: "founder", label: "Founder hub profile", form: false },
-  { id: "investor", label: "Fund presentation request", form: false },
+  { id: "general", label: "General", form: true, hint: "Questions about the institute or anything else" },
+  { id: "move", label: "Moving & company set-up", form: true, hint: "Lawyers, company-formation partners and founders in 34 countries" },
+  { id: "invest", label: "Investors & fundraising", form: true, hint: "Introductions to investors for your round" },
+  { id: "partner", label: "Partnership & sponsorship", form: true, hint: "Brand presence and hosted tables at Future. Summit" },
+  { id: "press", label: "Press", form: true, hint: "Interviews, quotes and figures for articles" },
+  { id: "speak", label: "Speaking at a summit", form: true, hint: "Propose a conversation or a speaker" },
+  { id: "data", label: "Research & data", form: true, hint: "Index data, analysis and research collaborations" },
+  { id: "report", label: "Report download", form: false, hint: "" },
+  { id: "founder", label: "Founder hub profile", form: false, hint: "" },
+  { id: "investor", label: "Fund presentation request", form: false, hint: "" },
 ] as const;
 
 export type TopicId = (typeof TOPICS)[number]["id"];

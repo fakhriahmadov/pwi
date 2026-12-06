@@ -147,3 +147,14 @@ textarea.fh-inp{min-height:88px;resize:vertical}
 .fh-pick.light .fh-rtabs{border-bottom-color:var(--line)}
 .fh-pick.light .fh-rtab{color:var(--ink-muted)}
 .fh-pick.light .fh-rtab:hover,.fh-pick.light .fh-rtab[aria-selected="true"]{color:var(--ink)}
+
+/* "Next step" bar under each calculator */
+.fh-next{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px 32px;padding:clamp(20px,3vw,32px);background:var(--paper);color:var(--ink);border:1px solid var(--line);box-shadow:inset 4px 0 0 var(--red)}
+.fh-next .t{font-family:var(--font-display);font-size:clamp(20px,2.2vw,26px);font-weight:500;line-height:1.2}
+.fh-next p{margin:0;font-size:14px;line-height:1.55;color:var(--ink-body);max-width:58ch}
+.fh-ink .fh-next,.fh-raised .fh-next{background:var(--ink-raised);color:var(--paper);border-color:var(--ink-line)}
+.fh-raised .fh-next{background:var(--ink)}
+.fh-ink .fh-next p,.fh-raised .fh-next p{color:var(--stone)}
+.fh-ink .fh-next .fh-btn.ghost,.fh-raised .fh-next .fh-btn.ghost{color:var(--paper);border-color:var(--ctl-ink)}
+.fh-ink .fh-next .fh-btn.ghost:hover,.fh-raised .fh-next .fh-btn.ghost:hover{background:transparent;border-color:var(--paper)}
+@media (max-width:560px){.fh-next .row{width:100%}.fh-next .fh-btn{flex:1 1 100%}}

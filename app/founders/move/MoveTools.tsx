@@ -5,6 +5,8 @@ import type { Country } from "@/content/founders";
 import { eur, eurK } from "@/lib/money";
 import { CRITERIA, PLAN_LABEL, rank, bestPerCountry, pitN, regionOf, slugify } from "@/lib/founder-score";
 import { IntroLink, type MoveDetails } from "../IntroLink";
+import { NextStep } from "../NextStep";
+import { contactHref } from "@/lib/enquiry-topics";
 import { CountryPicker } from "../CountryPicker";
 import { CalcSlider } from "../CalcSlider";
 import type { CalcSettings } from "@/lib/founder-calc";
@@ -97,6 +99,12 @@ export function MoveTools({ countries: C, reviewed, weights, cfg }: { countries:
                 ))}
               </div>
             )}
+            {best[0] && <NextStep
+              title={`Top match: ${best[0].country}`}
+              text={`Ask us for introductions to immigration lawyers, company-formation partners and local founders in ${best[0].country}. Your answers go with the request.`}
+              primary={<IntroLink country={best[0].country} route={best[0].route} details={details} label={`Get introductions in ${best[0].country} →`} />}
+              secondary={{ href: `/founders/move/${best[0].slug}`, label: `All options in ${best[0].country}` }}
+            />}
             <p className="fh-note">Match score from your answers: routes you can afford and that fit your plan come first; routes needing more than your budget are shown faded at the end. Indicative — a starting point for a conversation with our legal partners.</p>
           </div>
         </div>
@@ -153,6 +161,11 @@ export function MoveTools({ countries: C, reviewed, weights, cfg }: { countries:
           <div className="fh-panel min0" style={{ flex: "999 1 520px" }}>
             <div className="stack" style={{ ["--g" as string]: "4px" }}><span className="fh-lbl">Money you need for year one · {c.name}</span><span className="fh-big">{eur(tot)}</span><span style={{ fontSize: 14, color: "var(--ink-muted)" }}>Money to have ready before the company pays you{c.inv ? ` — plus ${eur(c.inv)} that you invest in your company` : ""}</span></div>
             <div>{lines.map(([l, v]) => <div key={l} className="mv-bar-row"><span style={{ fontSize: 14 }}>{l}</span><span style={{ height: 12, background: "var(--sand)" }}><span style={{ display: "block", height: 12, width: `${Math.max(1, (v / mx) * 100)}%`, background: l.startsWith("Living") ? "#B5B0A8" : "var(--ink)" }} /></span><span style={{ textAlign: "right", fontVariantNumeric: "tabular-nums", fontWeight: 500 }}>{eur(v)}</span></div>)}</div>
+            <NextStep
+              title={`Planning your move to ${c.name}?`}
+              text="We introduce you to immigration lawyers, banks and accountants there. This estimate goes with your request."
+              primary={<IntroLink country={c.name} route={c.route} details={details} label="Ask for an introduction →" />}
+            />
             <p className="fh-note">An estimate, not a quote. If the country asks you to invest in your company, that money is still yours — it is shown separately, not as a cost.</p>
           </div>
         </div>
@@ -176,6 +189,11 @@ export function MoveTools({ countries: C, reviewed, weights, cfg }: { countries:
             ))}
           </div>
           <div className="row" style={{ ["--g" as string]: "8px 20px", fontSize: 13, color: "var(--ink-muted)" }}>{([["var(--ink)", "Kept by you"], ["var(--red)", "Company and dividend tax"], ["#B5B0A8", "Left in the company"]] as [string, string][]).map(([col, l]) => <span key={l} style={{ display: "inline-flex", alignItems: "center", gap: 6 }}><span style={{ width: 12, height: 12, background: col }} />{l}</span>)}</div>
+          <NextStep
+            title="Check these numbers with an adviser"
+            text="We introduce you to tax advisers and accountants in the country you choose, with these figures in your message."
+            primary={<Link className="fh-btn" href={contactHref({ topic: "move", subject: "Introduction to a tax adviser", message: ["Hello,", "I’d like an introduction to a tax adviser to check how much of my company’s profit I would keep.", [`Company profit per year: ${eur(profit)}`, `Share paid out to me: ${payout}%`, `Countries I’m comparing: ${tax.slice(0, 5).map((t) => t.name).join(", ")}`].join("\n"), "Where I live now: \nAnything else: "].join("\n\n") })}>Talk to a tax adviser →</Link>}
+          />
           <p className="fh-note">Simplified: headline rates only, no social security, salaries, regimes for new residents, regional rates or tax treaties. In Estonia and Latvia company tax is due only on profit paid out. Use it to compare, then speak to an adviser.</p>
         </div>
       </section>

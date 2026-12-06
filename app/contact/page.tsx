@@ -14,26 +14,23 @@ export default async function Contact({ searchParams }: { searchParams: Promise<
   return (
     <>
       <section className="dark">
-        <div className="wrap stack" style={{ ["--g" as string]: "20px" }}>
-          <h1 className="display-xl">Contact<span className="dot">.</span></h1>
-          <p className="lead">{String(c.lead)}</p>
+        <div className="wrap ct-hero">
+          <div className="stack" style={{ ["--g" as string]: "16px" }}>
+            <h1 className="display-l">Contact<span className="dot">.</span></h1>
+            <p className="lead">{String(c.lead)}</p>
+          </div>
         </div>
       </section>
       <section>
-        <div className="wrap row" style={{ ["--g" as string]: "48px 80px", alignItems: "flex-start" }}>
-          <ContactForm initialTopic={t && TOPICS.includes(t) ? t : "general"} subject={str(sp.subject, 200)} message={str(sp.message, 5000)} about={str(sp.about, 80)} />
-          <aside className="stack min0" style={{ flex: "1 1 min(300px, 100%)", ["--g" as string]: "32px" }}>
-            <div className="stack" style={{ ["--g" as string]: "8px", borderTop: "1px solid var(--ink)", paddingTop: 20 }}>
-              <span className="label" style={{ color: "var(--ink-muted)" }}>General</span>
-              <a href={`mailto:${site.email}`} className="h3" style={{ fontSize: 22, overflowWrap: "anywhere" }}>{site.email}</a>
-            </div>
-            {c.showPress === "yes" && site.pressEmail && <div className="stack" style={{ ["--g" as string]: "8px", borderTop: "1px solid var(--line)", paddingTop: 20 }}><span className="label" style={{ color: "var(--ink-muted)" }}>Press</span><a href={`mailto:${site.pressEmail}`}>{site.pressEmail}</a></div>}
-            {c.showOffice === "yes" && site.address && <div className="stack" style={{ ["--g" as string]: "8px", borderTop: "1px solid var(--line)", paddingTop: 20 }}><span className="label" style={{ color: "var(--ink-muted)" }}>Office</span><span style={{ whiteSpace: "pre-line" }}>{site.address}</span></div>}
-            <div className="paper stack" style={{ padding: 24, ["--g" as string]: "10px" }}>
-              <span className="h3" style={{ fontSize: 22 }}>{String(c.partnerTitle)}</span>
+        <div className="wrap">
+          <ContactForm initialTopic={t && TOPICS.includes(t) ? t : "general"} subject={str(sp.subject, 200)} message={str(sp.message, 5000)} about={str(sp.about, 80)} email={site.email} aside={<>
+            {c.showPress === "yes" && site.pressEmail && <div className="stack" style={{ ["--g" as string]: "6px", borderTop: "1px solid var(--line)", paddingTop: 20 }}><span className="kicker" style={{ color: "var(--ink-muted)" }}>Press</span><a href={`mailto:${site.pressEmail}`}>{site.pressEmail}</a></div>}
+            {c.showOffice === "yes" && site.address && <div className="stack" style={{ ["--g" as string]: "6px", borderTop: "1px solid var(--line)", paddingTop: 20 }}><span className="kicker" style={{ color: "var(--ink-muted)" }}>Office</span><span style={{ whiteSpace: "pre-line" }}>{site.address}</span></div>}
+            <div className="paper stack" style={{ padding: 24, ["--g" as string]: "8px" }}>
+              <span className="h3" style={{ fontSize: 20 }}>{String(c.partnerTitle)}</span>
               <span style={{ fontSize: 14, color: "var(--ink-body)" }}>{String(c.partnerText)}</span>
             </div>
-          </aside>
+          </>} />
         </div>
       </section>
     </>

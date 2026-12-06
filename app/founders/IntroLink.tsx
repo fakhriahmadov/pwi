@@ -20,12 +20,12 @@ export function introMessage(country: string, route: string | undefined, d: Move
 }
 
 /** "Ask for an introduction": opens Contact → Moving & introductions with the subject and message filled in. */
-export function IntroLink({ country, route, details, className = "fh-btn" }: { country: string; route?: string; details?: MoveDetails; className?: string }) {
+export function IntroLink({ country, route, details, className = "fh-btn", label = "Ask for an introduction →" }: { country: string; route?: string; details?: MoveDetails; className?: string; label?: string }) {
   const [saved, setSaved] = useState<MoveDetails | null>(null);
   useEffect(() => {
     if (details) { try { localStorage.setItem(KEY, JSON.stringify(details)); } catch {} return; }
     try { const v = localStorage.getItem(KEY); if (v) setSaved(JSON.parse(v)); } catch {}
   }, [details]);
   const href = contactHref({ topic: "move", subject: `Introduction for a move to ${country}`, message: introMessage(country, route, details ?? saved), about: country });
-  return <Link href={href} className={className}>Ask for an introduction →</Link>;
+  return <Link href={href} className={className}>{label}</Link>;
 }
