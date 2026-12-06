@@ -5,7 +5,7 @@
  */
 import { countries as BASE, type Country, type AltRoute } from "@/content/founders";
 import { unicorns as BASE_UNI, richLatam as BASE_LATAM, regions, type Unicorn, type Fortune } from "@/content/lists";
-import { CRITERIA, DEFAULT_WEIGHTS, slugify } from "./founder-score";
+import { CRITERIA, DEFAULT_WEIGHTS, REGIONS, regionOf, slugify } from "./founder-score";
 import type { Field, Values } from "./fields";
 import type { PageDef } from "./content-schema";
 
@@ -20,6 +20,7 @@ const COUNTRY_SECTIONS: { title: string; help?: string; fields: Field[] }[] = [
   { title: "On the site", fields: [
     { key: "show", label: "Show this country", type: "select", options: [{ value: "yes", label: "Shown" }, { value: "no", label: "Hidden everywhere" }] },
     { key: "name", label: "Country name", type: "text", help: "The page address stays the same if you rename it." },
+    { key: "region", label: "Region", type: "select", options: REGIONS.map((r) => ({ value: r, label: r })), help: "Groups the country in the country pickers and guides." },
   ] },
   { title: "Main founder route", fields: [
     { key: "route", label: "Route name", type: "text", placeholder: "Startup Visa" },
@@ -84,7 +85,7 @@ const COUNTRY_SECTIONS: { title: string; help?: string; fields: Field[] }[] = [
 
 export function countryToValues(x: Country): Values {
   return {
-    show: "yes", name: x.name, route: x.route, who: x.who, inv: x.inv, invNote: x.invNote, fee: x.fee, time: x.time, valid: x.valid, need: x.need.join("\n"),
+    show: "yes", name: x.name, region: regionOf(x), route: x.route, who: x.who, inv: x.inv, invNote: x.invNote, fee: x.fee, time: x.time, valid: x.valid, need: x.need.join("\n"),
     pr: x.pr, prYears: x.prYears, renew: x.renew, stay: x.stay, stayDays: x.stayDays, citizen: x.citizen, citYears: x.citYears, dual: x.dual, lang: x.lang,
     cit: x.cit, retained: x.retained ? "yes" : "no", pit: x.pit, div: x.div, english: x.english ? "yes" : "no", eu: x.eu ? "yes" : "no",
     setup: x.setup, acct: x.acct, costInc: x.cost.inc, costLegal: x.cost.legal, costOffice: x.cost.office, costAcct: x.cost.acct, costPay: x.cost.pay, costPermit: x.cost.permit, costFamily: x.cost.family, costMarket: x.cost.market,
@@ -103,7 +104,7 @@ export function valuesToCountry(v: Values, base: Country): Country & { hidden: b
     cit: num(v.cit, base.cit), retained: v.retained ? v.retained === "yes" : base.retained, pit: s("pit", base.pit), div: num(v.div, base.div),
     need: v.need != null ? lines(v.need) : base.need, pros: v.pros != null ? lines(v.pros) : base.pros, cons: v.cons != null ? lines(v.cons) : base.cons,
     renew: s("renew", base.renew), stay: s("stay", base.stay), stayDays: num(v.stayDays, base.stayDays), citizen: s("citizen", base.citizen), citYears: num(v.citYears, base.citYears),
-    dual: s("dual", base.dual), lang: s("lang", base.lang), prYears: num(v.prYears, base.prYears), english: v.english ? v.english === "yes" : base.english, eu: v.eu ? v.eu === "yes" : base.eu, alts,
+    region: s("region", regionOf(base)), dual: s("dual", base.dual), lang: s("lang", base.lang), prYears: num(v.prYears, base.prYears), english: v.english ? v.english === "yes" : base.english, eu: v.eu ? v.eu === "yes" : base.eu, alts,
     cost: { inc: num(v.costInc, base.cost.inc), legal: num(v.costLegal, base.cost.legal), office: num(v.costOffice, base.cost.office), acct: num(v.costAcct, base.cost.acct), pay: num(v.costPay, base.cost.pay), permit: s("costPermit", base.cost.permit), family: s("costFamily", base.cost.family), market: s("costMarket", base.cost.market) },
   };
 }

@@ -24,6 +24,16 @@ export type Route = { country: string; slug: string; route: string; type: string
 export type Criterion = { key: string; label: string; short: string; source: string; scale: string; why: string; score: (r: Route) => number };
 export type Scored = Route & { ok: boolean; parts: Record<string, number>; base: number; adj: string[]; sc: number };
 
+/** Regions for the country pickers. A country's own `region` (set in admin) wins; otherwise this map. */
+export const REGIONS = ["Southern Europe", "Western Europe", "Northern Europe & Baltics", "Central & Eastern Europe", "Beyond Europe"];
+const REGION_OF: Record<string, string> = {
+  Portugal: "Southern Europe", Spain: "Southern Europe", Italy: "Southern Europe", Greece: "Southern Europe", Malta: "Southern Europe", Cyprus: "Southern Europe",
+  "United Kingdom": "Western Europe", Ireland: "Western Europe", Netherlands: "Western Europe", Belgium: "Western Europe", Luxembourg: "Western Europe", Germany: "Western Europe", France: "Western Europe", Austria: "Western Europe", Switzerland: "Western Europe",
+  Denmark: "Northern Europe & Baltics", Sweden: "Northern Europe & Baltics", Norway: "Northern Europe & Baltics", Finland: "Northern Europe & Baltics", Estonia: "Northern Europe & Baltics", Latvia: "Northern Europe & Baltics", Lithuania: "Northern Europe & Baltics",
+  Poland: "Central & Eastern Europe", "Czech Republic": "Central & Eastern Europe", Hungary: "Central & Eastern Europe", Slovenia: "Central & Eastern Europe", Croatia: "Central & Eastern Europe", Romania: "Central & Eastern Europe", Bulgaria: "Central & Eastern Europe", Montenegro: "Central & Eastern Europe",
+};
+export const regionOf = (x: { name: string; region?: string }) => (x.region && REGIONS.includes(x.region) ? x.region : REGION_OF[x.name] ?? "Beyond Europe");
+
 export const slugify = (s: string) => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
 /** Routes allowed for each plan. */

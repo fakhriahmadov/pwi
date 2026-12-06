@@ -2,6 +2,7 @@
 import { useState } from "react";
 import type { Country } from "@/content/founders";
 import { eur, eurK } from "@/lib/money";
+import { CountryPicker } from "./CountryPicker";
 
 /** "Set up your company": one-off and yearly costs of a company in each country, and the residence rights it brings. */
 export function CompanyCost({ countries }: { countries: Country[] }) {
@@ -24,7 +25,7 @@ export function CompanyCost({ countries }: { countries: Country[] }) {
           <div className="stack" style={{ ["--g" as string]: "10px", maxWidth: 680 }}><span className="fh-k">Calculator</span><h2 className="fh-h2">Set up your company<span className="dot">.</span></h2><p style={{ margin: 0, color: "var(--sand-2)" }}>What it costs to incorporate and run a company in each country for a year — and the residence rights it gives you.</p></div>
           <span className="fh-badge">Indicative figures</span>
         </div>
-        <div role="group" aria-label="Country" className="row" style={{ ["--g" as string]: "6px" }}>{countries.map((x, i) => <button key={x.name} type="button" className="fh-cbtn" aria-pressed={i === ci} onClick={() => setCi(i)}>{x.name}</button>)}</div>
+        <CountryPicker id="cc" countries={countries} index={ci} onPick={setCi} />
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(240px, 100%), 1fr))", gap: "20px 40px" }}>
           <div className="fh-sl"><div className="fh-sl-top"><label className="fh-lbl" htmlFor="cc-ppl">Residence permits needed</label><span className="fh-sl-v">{people}</span></div><input id="cc-ppl" type="range" min={1} max={6} value={people} onChange={(e) => setPeople(+e.target.value)} /></div>
           <div className="fh-sl"><div className="fh-sl-top"><label className="fh-lbl" htmlFor="cc-team">People on payroll</label><span className="fh-sl-v">{team}</span></div><input id="cc-team" type="range" min={0} max={30} value={team} onChange={(e) => setTeam(+e.target.value)} /></div>

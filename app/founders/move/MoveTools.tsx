@@ -3,7 +3,8 @@ import Link from "next/link";
 import { useState } from "react";
 import type { Country } from "@/content/founders";
 import { eur, eurK } from "@/lib/money";
-import { CRITERIA, rank, bestPerCountry, pitN, slugify } from "@/lib/founder-score";
+import { CRITERIA, rank, bestPerCountry, pitN, regionOf, slugify } from "@/lib/founder-score";
+import { CountryPicker } from "../CountryPicker";
 
 const TYPE_DESC: Record<string, string> = { Startup: "Visas for founders building a company", "Real estate": "Residence through buying property", Investment: "Residence through investing in companies or funds", "Remote work": "Live there while earning from abroad", "Passive income": "Live there on pensions, rents or dividends", Talent: "For people with a job offer or recognised talent", "Self-employed": "Permits for the self-employed", "Free movement": "EU citizens: just register as a resident" };
 const PRI: [string, string][] = CRITERIA.map((c) => [c.key, c.label]);
@@ -143,7 +144,7 @@ export function MoveTools({ countries: C, reviewed, weights }: { countries: Coun
         <div className="fh-wrap row" style={{ paddingTop: "clamp(48px, 6vw, 88px)", paddingBottom: "clamp(48px, 6vw, 88px)", ["--g" as string]: "32px clamp(32px, 5vw, 72px)", alignItems: "flex-start" }}>
           <div className="stack min0" style={{ flex: "1 1 360px", ["--g" as string]: "22px" }}>
             <div className="stack" style={{ ["--g" as string]: "10px" }}><span className="fh-k">Calculator</span><h2 className="fh-h2">What the move costs<span className="dot">.</span></h2><p style={{ margin: 0, color: "var(--ink-body)" }}>How much money you need for your first year in {c.name}: permits, setting up the company, accounting, and your living costs until the company can pay you a salary. Pick a country, then answer three questions.</p></div>
-            <div role="group" aria-label="Country" className="row" style={{ ["--g" as string]: "6px" }}>{C.map((x, k) => <button key={x.name} type="button" className="fh-cbtn light" aria-pressed={k === i} onClick={() => setI(k)}>{x.name}</button>)}</div>
+            <CountryPicker key={regionOf(c)} id="mv" light countries={C} index={i} onPick={setI} />
             <Slider id="mv-people" label="How many people are moving?" hint="You, plus a partner or children. Each person needs a residence permit." value={people} min={1} max={6} step={1} show={`${people} ${people === 1 ? "person" : "people"}`} set={setPeople} />
             <Slider id="mv-live" label="Your household’s living costs" hint="Rent, food, schools and transport for everyone moving." value={live} min={1500} max={15000} step={500} show={`${eur(live)} a month`} set={setLive} />
             <Slider id="mv-run" label="Months before you take a salary" hint="How long you will live on savings while the company gets going. We add your living costs for these months." value={runway} min={3} max={24} step={1} show={`${runway} months`} set={setRunway} />
@@ -179,12 +180,12 @@ export function MoveTools({ countries: C, reviewed, weights }: { countries: Coun
       </section>
 
       <section id="guide" style={{ borderTop: "1px solid var(--line)" }}>
-        <div className="fh-wrap row" style={{ paddingTop: "clamp(48px, 6vw, 88px)", paddingBottom: "clamp(48px, 6vw, 88px)", ["--g" as string]: "32px clamp(32px, 5vw, 72px)", alignItems: "flex-start" }}>
-          <div className="mv-side stack min0" role="group" aria-label="Country" style={{ flex: "1 1 240px", ["--g" as string]: "2px" }}>
-            <span className="fh-k" style={{ paddingBottom: 10 }}>Country guides</span>
-            {C.map((x, k) => <button key={x.name} type="button" className="mv-ctry" aria-pressed={k === i} onClick={() => setI(k)}><span style={{ fontFamily: "var(--font-display)", fontSize: 18, fontWeight: 500 }}>{x.name}</span><small style={{ fontSize: 13, color: "var(--ink-muted)" }}>{x.route}</small></button>)}
+        <div className="fh-wrap stack" style={{ paddingTop: "clamp(48px, 6vw, 88px)", paddingBottom: "clamp(48px, 6vw, 88px)", ["--g" as string]: "28px" }}>
+          <div className="stack" style={{ ["--g" as string]: "14px" }}>
+            <span className="fh-k">Country guides</span>
+            <CountryPicker key={"g" + regionOf(c)} id="gd" light countries={C} index={i} onPick={setI} />
           </div>
-          <article className="stack min0" style={{ flex: "999 1 560px", ["--g" as string]: "28px" }}>
+          <article className="stack min0" style={{ ["--g" as string]: "28px", maxWidth: 1040 }}>
             <div className="stack" style={{ ["--g" as string]: "10px" }}><span className="fh-k">{c.name}</span><h2 className="fh-h2">{c.route}<span className="dot">.</span></h2><Link href={`/founders/move/${slugify(c.name)}`} className="fh-more">Every visa option in {c.name} →</Link><p style={{ margin: 0, fontSize: 18, fontWeight: 300, color: "var(--ink-body)", maxWidth: "60ch" }}>{c.who}</p></div>
             <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(150px, 1fr))", gap: "16px 28px" }}>
               {([["Investment", c.invNote], ["Processing", c.time], ["Valid for", c.valid], ["Permanent residence", c.pr], ["Renewal needs", c.renew], ["Minimum stay", c.stay], ["Citizenship", c.citizen], ["Dual citizenship", c.dual], ["Language test", c.lang]] as [string, string][]).map(([l, v]) => <div key={l} className="stack" style={{ borderTop: "1px solid var(--ink)", paddingTop: 12, ["--g" as string]: "4px" }}><span className="fh-lbl" style={{ fontSize: 11 }}>{l}</span><span style={{ fontFamily: "var(--font-display)", fontSize: 18, fontWeight: 500, lineHeight: 1.3 }}>{v}</span></div>)}

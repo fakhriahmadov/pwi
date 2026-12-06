@@ -10,7 +10,7 @@ export type Country = {
   name: string; route: string; who: string; inv: number; invNote: string; fee: number; setup: number; acct: number; time: string; valid: string; pr: string;
   cit: number; retained?: boolean; pit: string; div: number; need: string[]; pros: string[]; cons: string[];
   renew: string; stay: string; stayDays: number; citizen: string; citYears: number; dual: string; lang: string;
-  prYears: number; english: boolean; eu: boolean; alts: AltRoute[];
+  prYears: number; english: boolean; eu: boolean; alts: AltRoute[]; region?: string;
   cost: { inc: number; legal: number; office: number; acct: number; pay: number; permit: string; family: string; market: string };
 };
 export const reviewed = "December 2026";
