@@ -4,7 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { countries as BASE } from "@/content/founders";
 import { getCountries, reviewed } from "@/lib/founder-data";
-import { mainType, slugify } from "@/lib/founder-score";
+import { mainType, slugify, theName } from "@/lib/founder-score";
 import { eur, eurK } from "@/lib/money";
 import { JsonLd, abs, breadcrumbLd, orgId, seoTitle, seoDesc } from "@/lib/seo";
 import "../../founders.css";
@@ -19,7 +19,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const n = 1 + c.alts.filter((a) => a.open).length;
   return {
     title: seoTitle(`${c.name} founder visa & residence options`),
-    description: seoDesc(`${c.route} and ${n - 1 ? `${n - 1} other route${n > 2 ? "s" : ""}` : "no other routes"} to live and build a company in ${c.name}: investment, permanent residence (${yrs(c.prYears).toLowerCase()}), company tax ${c.cit}%, stay and citizenship.`),
+    description: seoDesc(`${c.route} and ${n - 1 ? `${n - 1} other route${n > 2 ? "s" : ""}` : "no other routes"} to live and build a company in ${theName(c.name)}: investment, permanent residence (${yrs(c.prYears).toLowerCase()}), company tax ${c.cit}%, stay and citizenship.`),
     alternates: { canonical: `/founders/move/${slug}` },
   };
 }
@@ -38,15 +38,15 @@ export default async function CountryPage({ params }: { params: Promise<{ slug: 
   ];
   const url = abs(`/founders/move/${slug}`);
   const faq: [string, string][] = [
-    [`What is the founder visa in ${c.name}?`, `${c.route}. ${c.who} Investment: ${c.invNote}. Government fee: ${eur(c.fee)} per person. Processing: ${c.time}. Valid for: ${c.valid}.`],
-    [`How long until permanent residence in ${c.name}?`, `${c.pr}. Minimum stay: ${c.stay}.`],
-    [`When can you get citizenship in ${c.name}?`, `${c.citizen}. Dual citizenship: ${c.dual}. Language test: ${c.lang}.`],
-    [`What is company tax in ${c.name}?`, `${c.cit}%${c.retained ? ", charged only when profit is paid out" : ""}. Top personal income tax: ${c.pit}. Dividend tax: ${c.div}%.`],
+    [`What is the founder visa in ${theName(c.name)}?`, `${c.route}. ${c.who} Investment: ${c.invNote}. Government fee: ${eur(c.fee)} per person. Processing: ${c.time}. Valid for: ${c.valid}.`],
+    [`How long until permanent residence in ${theName(c.name)}?`, `${c.pr}. Minimum stay: ${c.stay}.`],
+    [`When can you get citizenship in ${theName(c.name)}?`, `${c.citizen}. Dual citizenship: ${c.dual}. Language test: ${c.lang}.`],
+    [`What is company tax in ${theName(c.name)}?`, `${c.cit}%${c.retained ? ", charged only when profit is paid out" : ""}. Top personal income tax: ${c.pit}. Dividend tax: ${c.div}%.`],
     ...(c.alts.some((a) => a.open) ? [[`What other residence routes does ${c.name} offer?`, c.alts.filter((a) => a.open).map((a) => `${a.name} (${a.type.toLowerCase()}${a.inv ? `, from ${eurK(a.inv)}` : ""})`).join("; ") + "."] as [string, string]] : []),
   ];
   const ld = [
     breadcrumbLd([["Founder hub", "/founders"], ["Move & build", "/founders/move"], [c.name, `/founders/move/${slug}`]]),
-    { "@context": "https://schema.org", "@type": "WebPage", "@id": url, url, name: `${c.name}: founder visa and residence options`, description: `Ways to live and build a company in ${c.name}, compared.`, inLanguage: "en-GB", isPartOf: { "@id": abs("/#website") }, publisher: { "@id": orgId }, about: { "@type": "Country", name: c.name }, lastReviewed: reviewed },
+    { "@context": "https://schema.org", "@type": "WebPage", "@id": url, url, name: `${c.name}: founder visa and residence options`, description: `Ways to live and build a company in ${theName(c.name)}, compared.`, inLanguage: "en-GB", isPartOf: { "@id": abs("/#website") }, publisher: { "@id": orgId }, about: { "@type": "Country", name: c.name }, lastReviewed: reviewed },
     { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faq.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) },
   ];
   const tags = [c.eu ? "EU member" : "Outside the EU", c.english ? "English widely used" : null, `Company tax ${c.cit}%${c.retained ? " (on paid-out profit)" : ""}`].filter(Boolean) as string[];
@@ -57,7 +57,7 @@ export default async function CountryPage({ params }: { params: Promise<{ slug: 
         <div className="fh-wrap stack" style={{ paddingTop: "clamp(48px, 6vw, 96px)", paddingBottom: "clamp(40px, 5vw, 64px)", ["--g" as string]: "22px" }}>
           <nav aria-label="Breadcrumb" className="row" style={{ ["--g" as string]: "6px", fontSize: 13 }}><Link href="/founders" className="fh-k" style={{ textDecoration: "none" }}>Founder hub</Link><span className="fh-k" aria-hidden="true">/</span><Link href="/founders/move" className="fh-k" style={{ textDecoration: "none" }}>Move &amp; build</Link></nav>
           <h1 className="fh-h1" style={{ fontSize: "clamp(48px, 10vw, 136px)", lineHeight: .92 }}>{c.name}<span className="dot">.</span></h1>
-          <p className="fh-lead">{routes.filter((r) => r.open).length === 1 ? "One way" : `${routes.filter((r) => r.open).length} ways`} to live and build a company in {c.name} — what each asks for, how long until you can stay for good, and what you pay in tax.</p>
+          <p className="fh-lead">{routes.filter((r) => r.open).length === 1 ? "One way" : `${routes.filter((r) => r.open).length} ways`} to live and build a company in {theName(c.name)} — what each asks for, how long until you can stay for good, and what you pay in tax.</p>
           <div className="row" style={{ ["--g" as string]: "8px" }}>{tags.map((t) => <span key={t} className="cp-tag">{t}</span>)}</div>
         </div>
       </section>
@@ -104,7 +104,7 @@ export default async function CountryPage({ params }: { params: Promise<{ slug: 
             ))}
           </div>
           <div className="fh-card row between" style={{ ["--g" as string]: "16px", alignItems: "center", padding: "clamp(20px, 3vw, 32px)" }}>
-            <div className="stack" style={{ ["--g" as string]: "4px", maxWidth: "52ch" }}><span style={{ fontFamily: "var(--font-display)", fontSize: 22, fontWeight: 500 }}>Planning a move to {c.name}?</span><span style={{ fontSize: 14, color: "var(--ink-body)" }}>We introduce you to lawyers, banks and accountants we work with there.</span></div>
+            <div className="stack" style={{ ["--g" as string]: "4px", maxWidth: "52ch" }}><span style={{ fontFamily: "var(--font-display)", fontSize: 22, fontWeight: 500 }}>Planning a move to {theName(c.name)}?</span><span style={{ fontSize: 14, color: "var(--ink-body)" }}>We introduce you to lawyers, banks and accountants we work with there.</span></div>
             <div className="row" style={{ ["--g" as string]: "10px" }}><IntroLink country={c.name} route={c.route} /><Link href="/founders/move#compare" className="fh-btn ghost">Compare countries</Link></div>
           </div>
           <nav aria-label="More countries" className="row between" style={{ ["--g" as string]: "12px", borderTop: "1px solid var(--line)", paddingTop: 16, fontSize: 15 }}>

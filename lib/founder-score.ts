@@ -161,3 +161,7 @@ export function compareSnapshot(C: Country[], snap: Snapshot | null, weights?: R
 
 /** The visa type of a country's main route: set in Admin, or Startup / Investment (from €100,000) when left automatic. */
 export const mainType = (x: { inv: number; routeType?: string }) => x.routeType || (x.inv >= 100000 ? "Investment" : "Startup");
+
+/** Country names that take "the" inside a sentence ("a move to the United Kingdom"). */
+const WITH_THE = new Set(["United Kingdom", "Netherlands", "Czech Republic", "UAE", "United Arab Emirates", "United States", "Philippines"]);
+export const theName = (n: string) => (WITH_THE.has(n) ? `the ${n}` : n);

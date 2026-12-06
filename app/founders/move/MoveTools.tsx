@@ -3,7 +3,7 @@ import Link from "next/link";
 import { useState } from "react";
 import type { Country } from "@/content/founders";
 import { eur, eurK } from "@/lib/money";
-import { CRITERIA, PLAN_LABEL, rank, bestPerCountry, pitN, regionOf, slugify } from "@/lib/founder-score";
+import { CRITERIA, PLAN_LABEL, rank, bestPerCountry, pitN, regionOf, slugify, theName } from "@/lib/founder-score";
 import { IntroLink, type MoveDetails } from "../IntroLink";
 import { NextStep } from "../NextStep";
 import { contactHref } from "@/lib/enquiry-topics";
@@ -101,9 +101,9 @@ export function MoveTools({ countries: C, reviewed, weights, cfg }: { countries:
             )}
             {best[0] && <NextStep
               title={`Top match: ${best[0].country}`}
-              text={`Ask us for introductions to immigration lawyers, company-formation partners and local founders in ${best[0].country}. Your answers go with the request.`}
-              primary={<IntroLink country={best[0].country} route={best[0].route} details={details} label={`Get introductions in ${best[0].country} →`} />}
-              secondary={{ href: `/founders/move/${best[0].slug}`, label: `All options in ${best[0].country}` }}
+              text={`Ask us for introductions to immigration lawyers, company-formation partners and local founders in ${theName(best[0].country)}. Your answers go with the request.`}
+              primary={<IntroLink country={best[0].country} route={best[0].route} details={details} label={`Get introductions in ${theName(best[0].country)} →`} />}
+              secondary={{ href: `/founders/move/${best[0].slug}`, label: `All options in ${theName(best[0].country)}` }}
             />}
             <p className="fh-note">Points out of 100, worked out from your answers and priorities: routes you can afford and that fit your plan come first; routes needing more than your budget are shown faded at the end. Indicative — a starting point for a conversation with our legal partners.</p>
           </div>
@@ -152,7 +152,7 @@ export function MoveTools({ countries: C, reviewed, weights, cfg }: { countries:
       <section id="cost" className="fh-sand">
         <div className="fh-wrap row" style={{ paddingTop: "clamp(48px, 6vw, 88px)", paddingBottom: "clamp(48px, 6vw, 88px)", ["--g" as string]: "32px clamp(32px, 5vw, 72px)", alignItems: "flex-start" }}>
           <div className="stack min0" style={{ flex: "1 1 360px", ["--g" as string]: "22px" }}>
-            <div className="stack" style={{ ["--g" as string]: "10px" }}><span className="fh-k">Calculator</span><h2 className="fh-h2">What the move costs<span className="dot">.</span></h2><p style={{ margin: 0, color: "var(--ink-body)" }}>How much money you need for your first year in {c.name}: permits, setting up the company, accounting, and your living costs until the company can pay you a salary. Pick a country, then answer three questions.</p></div>
+            <div className="stack" style={{ ["--g" as string]: "10px" }}><span className="fh-k">Calculator</span><h2 className="fh-h2">What the move costs<span className="dot">.</span></h2><p style={{ margin: 0, color: "var(--ink-body)" }}>How much money you need for your first year in {theName(c.name)}: permits, setting up the company, accounting, and your living costs until the company can pay you a salary. Pick a country, then answer three questions.</p></div>
             <CountryPicker key={regionOf(c)} id="mv" light countries={C} index={i} onPick={setI} />
             <CalcSlider id="mv-people" cfg={cfg.mvPeople} value={people} show={`${people} ${people === 1 ? "person" : "people"}`} set={setPeople} />
             <CalcSlider id="mv-live" cfg={cfg.mvLive} value={live} show={`${eur(live)} a month`} set={setLive} />
@@ -162,7 +162,7 @@ export function MoveTools({ countries: C, reviewed, weights, cfg }: { countries:
             <div className="stack" style={{ ["--g" as string]: "4px" }}><span className="fh-lbl">Money you need for year one · {c.name}</span><span className="fh-big">{eur(tot)}</span><span style={{ fontSize: 14, color: "var(--ink-muted)" }}>Money to have ready before the company pays you{c.inv ? ` — plus ${eur(c.inv)} that you invest in your company` : ""}</span></div>
             <div>{lines.map(([l, v]) => <div key={l} className="mv-bar-row"><span style={{ fontSize: 14 }}>{l}</span><span style={{ height: 12, background: "var(--sand)" }}><span style={{ display: "block", height: 12, width: `${Math.max(1, (v / mx) * 100)}%`, background: l.startsWith("Living") ? "#B5B0A8" : "var(--ink)" }} /></span><span style={{ textAlign: "right", fontVariantNumeric: "tabular-nums", fontWeight: 500 }}>{eur(v)}</span></div>)}</div>
             <NextStep
-              title={`Planning your move to ${c.name}?`}
+              title={`Planning your move to ${theName(c.name)}?`}
               text="We introduce you to immigration lawyers, banks and accountants there. This estimate goes with your request."
               primary={<IntroLink country={c.name} route={c.route} details={details} label="Ask for an introduction →" />}
             />
@@ -205,7 +205,7 @@ export function MoveTools({ countries: C, reviewed, weights, cfg }: { countries:
             <CountryPicker key={"g" + regionOf(c)} id="gd" light countries={C} index={i} onPick={setI} />
           </div>
           <article className="stack min0" style={{ ["--g" as string]: "28px", maxWidth: 1040 }}>
-            <div className="stack" style={{ ["--g" as string]: "10px" }}><span className="fh-k">{c.name}</span><h2 className="fh-h2">{c.route}<span className="dot">.</span></h2><Link href={`/founders/move/${slugify(c.name)}`} className="fh-more">Every visa option in {c.name} →</Link><p style={{ margin: 0, fontSize: 18, fontWeight: 300, color: "var(--ink-body)", maxWidth: "60ch" }}>{c.who}</p></div>
+            <div className="stack" style={{ ["--g" as string]: "10px" }}><span className="fh-k">{c.name}</span><h2 className="fh-h2">{c.route}<span className="dot">.</span></h2><Link href={`/founders/move/${slugify(c.name)}`} className="fh-more">Every visa option in {theName(c.name)} →</Link><p style={{ margin: 0, fontSize: 18, fontWeight: 300, color: "var(--ink-body)", maxWidth: "60ch" }}>{c.who}</p></div>
             <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(150px, 1fr))", gap: "16px 28px" }}>
               {([["Investment", c.invNote], ["Processing", c.time], ["Valid for", c.valid], ["Permanent residence", c.pr], ["Renewal needs", c.renew], ["Minimum stay", c.stay], ["Citizenship", c.citizen], ["Dual citizenship", c.dual], ["Language test", c.lang]] as [string, string][]).map(([l, v]) => <div key={l} className="stack" style={{ borderTop: "1px solid var(--ink)", paddingTop: 12, ["--g" as string]: "4px" }}><span className="fh-lbl" style={{ fontSize: 11 }}>{l}</span><span style={{ fontFamily: "var(--font-display)", fontSize: 18, fontWeight: 500, lineHeight: 1.3 }}>{v}</span></div>)}
             </div>
@@ -218,7 +218,7 @@ export function MoveTools({ countries: C, reviewed, weights, cfg }: { countries:
               {c.alts.length === 0 && <p style={{ margin: "10px 0 0", fontSize: 14, color: "var(--ink-muted)" }}>No property or investment route at the moment — the founder route above is the main option.</p>}
             </div>
             <div className="fh-card row between" style={{ ["--g" as string]: "16px", alignItems: "center", padding: "clamp(20px, 3vw, 32px)" }}>
-              <div className="stack" style={{ ["--g" as string]: "4px", maxWidth: "52ch" }}><span style={{ fontFamily: "var(--font-display)", fontSize: 22, fontWeight: 500 }}>Planning a move to {c.name}?</span><span style={{ fontSize: 14, color: "var(--ink-body)" }}>We introduce members to immigration lawyers, company-formation partners and local founders.</span></div>
+              <div className="stack" style={{ ["--g" as string]: "4px", maxWidth: "52ch" }}><span style={{ fontFamily: "var(--font-display)", fontSize: 22, fontWeight: 500 }}>Planning a move to {theName(c.name)}?</span><span style={{ fontSize: 14, color: "var(--ink-body)" }}>We introduce members to immigration lawyers, company-formation partners and local founders.</span></div>
               <IntroLink country={c.name} route={c.route} details={details} />
             </div>
             <p className="fh-note">An overview, not legal or tax advice. Rules, fees and processing times change — always confirm with the official source before you apply. Last reviewed: {reviewed}.</p>

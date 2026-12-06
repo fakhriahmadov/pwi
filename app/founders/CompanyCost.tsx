@@ -7,7 +7,7 @@ import { CalcSlider } from "./CalcSlider";
 import Link from "next/link";
 import { NextStep } from "./NextStep";
 import { contactHref } from "@/lib/enquiry-topics";
-import { slugify } from "@/lib/founder-score";
+import { slugify, theName } from "@/lib/founder-score";
 import type { CalcSettings } from "@/lib/founder-calc";
 
 /** "Set up your company": one-off and yearly costs of a company in each country, and the residence rights it brings. */
@@ -39,7 +39,7 @@ export function CompanyCost({ countries, cfg }: { countries: Country[]; cfg: Cal
         </div>
         <div className="row" style={{ ["--g" as string]: "24px clamp(32px, 5vw, 64px)", alignItems: "flex-start" }}>
           <div className="fh-panel min0" style={{ flex: "999 1 520px" }}>
-            <div className="stack" style={{ ["--g" as string]: "4px" }}><span className="fh-lbl">First year in {c.name}</span><span className="fh-big">{eur(once.reduce((a, l) => a + l[1], 0) + yearly)}</span><span style={{ fontSize: 14, color: "var(--ink-muted)" }}>then about {eur(yearly)} a year to keep it running</span></div>
+            <div className="stack" style={{ ["--g" as string]: "4px" }}><span className="fh-lbl">First year in {theName(c.name)}</span><span className="fh-big">{eur(once.reduce((a, l) => a + l[1], 0) + yearly)}</span><span style={{ fontSize: 14, color: "var(--ink-muted)" }}>then about {eur(yearly)} a year to keep it running</span></div>
             <div className="stack" style={{ ["--g" as string]: "0" }}>
               <span className="fh-lbl" style={{ padding: "6px 0", borderBottom: "1px solid var(--ink)" }}>Setting up · once</span>
               {once.map(([l, v]) => <div key={l} className="fh-line"><span style={{ fontSize: 14 }}>{l}</span><span className="fh-track"><span style={bar(v, "var(--ink)")} /></span><span className="v">{eur(v)}</span></div>)}
@@ -54,10 +54,10 @@ export function CompanyCost({ countries, cfg }: { countries: Country[]; cfg: Cal
           </div>
         </div>
         <NextStep
-          title={`Ready to set up in ${c.name}?`}
+          title={`Ready to set up in ${theName(c.name)}?`}
           text="We introduce you to company-formation partners, accountants and immigration lawyers we work with there. Your numbers go with the request, and you can edit everything before sending."
-          primary={<Link className="fh-btn" href={contactHref({ topic: "move", subject: `Company set-up in ${c.name}`, about: c.name, message: ["Hello,", `I’d like to set up a company in ${c.name} and would like introductions to company-formation partners, accountants and immigration lawyers.`, [`Residence permits needed: ${people}`, `People on payroll: ${team}`, `Expected profit per year: ${eur(profit)}`, `Estimated first year (from your calculator): ${eur(once.reduce((a, l) => a + l[1], 0) + yearly)}, then about ${eur(yearly)} a year`].join("\n"), "When I’d like to start: \nAnything else: "].join("\n\n") })}>Get introductions in {c.name} →</Link>}
-          secondary={{ href: `/founders/move/${slugify(c.name)}`, label: `Visa options in ${c.name}` }}
+          primary={<Link className="fh-btn" href={contactHref({ topic: "move", subject: `Company set-up in ${theName(c.name)}`, about: c.name, message: ["Hello,", `I’d like to set up a company in ${theName(c.name)} and would like introductions to company-formation partners, accountants and immigration lawyers.`, [`Residence permits needed: ${people}`, `People on payroll: ${team}`, `Expected profit per year: ${eur(profit)}`, `Estimated first year (from your calculator): ${eur(once.reduce((a, l) => a + l[1], 0) + yearly)}, then about ${eur(yearly)} a year`].join("\n"), "When I’d like to start: \nAnything else: "].join("\n\n") })}>Get introductions in {theName(c.name)} →</Link>}
+          secondary={{ href: `/founders/move/${slugify(c.name)}`, label: `Visa options in ${theName(c.name)}` }}
         />
         <p className="fh-note">Indicative, not legal or tax advice. Lawyers and residence application cover a standard set-up with one founder visa; permit fees are government fees per person. Company tax uses the headline rate on your profit — in Estonia and Latvia it is due only when profit is paid out. Salaries and social security are not included.</p>
       </div>

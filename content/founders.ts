@@ -24,32 +24,32 @@ export const countries: Country[] = [
   "fee": 300,
   "setup": 3500,
   "acct": 2400,
-  "time": "2–4 months",
+  "time": "Visa 2–4 months; the residence card can take 6–12 months",
   "valid": "2 years, renewable",
   "pr": "After 5 years",
-  "cit": 20,
+  "cit": 19,
   "pit": "48%",
   "div": 28,
   "need": [
    "An innovative business plan",
-   "Acceptance by a certified incubator",
+   "Acceptance by a certified incubator and a declaration from IAPMEI",
    "Means to support yourself while you build"
   ],
   "pros": [
    "EU market access",
-   "Lower living costs than most of Western Europe",
+   "Company tax cut to 19% in 2026 (15% on the first €50,000 for small companies)",
    "Growing founder scene in Lisbon and Porto"
   ],
   "cons": [
-   "Slow administration",
-   "High top rate of personal tax",
-   "Depends on an incubator accepting you"
+   "Long waits for residence cards at the immigration agency (AIMA)",
+   "Top personal tax of 48%, plus a surcharge of up to 5% on high incomes",
+   "Citizenship now takes 10 years for most nationalities (since May 2026)"
   ],
   "renew": "Business still active; taxes and social security paid",
   "stay": "Absences of up to 6 months in a row",
   "stayDays": 183,
-  "citizen": "After 5 years",
-  "citYears": 5,
+  "citizen": "After 10 years (7 for EU and Portuguese-speaking countries)",
+  "citYears": 10,
   "dual": "Yes",
   "lang": "Portuguese A2 for citizenship",
   "prYears": 5,
@@ -72,7 +72,7 @@ export const countries: Country[] = [
     "inv": 500000,
     "prYears": 5,
     "open": true,
-    "note": "Funds or company investment; real estate no longer qualifies",
+    "note": "€500,000 in a Portuguese investment fund (real estate no longer qualifies); 7 days in the first year, then 14 days every 2 years",
     "stay": "About 7 days a year",
     "stayDays": 7
    },
@@ -82,7 +82,7 @@ export const countries: Country[] = [
     "inv": 0,
     "prYears": 5,
     "open": true,
-    "note": "For people earning from clients abroad",
+    "note": "Income from clients abroad of about 4× the Portuguese minimum wage (around €3,700 a month)",
     "stay": "Live there",
     "stayDays": 183
    },
@@ -92,7 +92,7 @@ export const countries: Country[] = [
     "inv": 0,
     "prYears": 5,
     "open": true,
-    "note": "Stable income from pensions, rents or dividends",
+    "note": "Stable passive income (pensions, rents, dividends) of at least the Portuguese minimum wage",
     "stay": "Live there",
     "stayDays": 183
    }
@@ -113,30 +113,30 @@ export const countries: Country[] = [
   "route": "Startup visa (Startup Law)",
   "who": "For founders of innovative, scalable companies approved under Spain’s Startup Law.",
   "inv": 0,
-  "invNote": "No fixed minimum",
+  "invNote": "No fixed minimum; ENISA must approve the business plan",
   "fee": 300,
   "setup": 4000,
   "acct": 3000,
   "time": "1–3 months",
-  "valid": "3 years, renewable",
+  "valid": "3 years when applying in Spain (1-year visa from a consulate), renewable for 2",
   "pr": "After 5 years",
   "cit": 15,
   "pit": "47%",
-  "div": 26,
+  "div": 30,
   "need": [
-   "A company assessed as innovative and scalable",
-   "A business plan for the Spanish entity",
-   "Health insurance and a clean record"
+   "A favourable report from ENISA on your innovative, scalable business",
+   "A business plan for the Spanish company",
+   "Health insurance, enough money to live on and a clean record"
   ],
   "pros": [
-   "Reduced company tax for startups in early years",
+   "15% company tax for new startups in their first 4 profitable years",
    "Family can join you",
    "High quality of life"
   ],
   "cons": [
    "High employment costs",
    "Regional differences in rules and tax",
-   "High top rate of personal tax"
+   "Top personal tax around 47%, and up to 30% on dividends"
   ],
   "renew": "Company still meets startup criteria; taxes paid",
   "stay": "Live mainly in Spain",
@@ -165,7 +165,7 @@ export const countries: Country[] = [
     "inv": 0,
     "prYears": 5,
     "open": true,
-    "note": "For people earning from clients abroad",
+    "note": "Income from clients abroad of about twice the Spanish minimum wage (around €2,850 a month)",
     "stay": "Live there",
     "stayDays": 183
    },
@@ -175,17 +175,17 @@ export const countries: Country[] = [
     "inv": 0,
     "prYears": 5,
     "open": true,
-    "note": "Enough income to live without working",
+    "note": "Passive income of about 4× Spain’s IPREM index (around €2,400 a month); you may not work",
     "stay": "Live there",
     "stayDays": 183
    },
    {
-    "type": "Real estate",
-    "name": "Golden Visa (real estate)",
+    "type": "Investment",
+    "name": "Golden Visa (property and investment)",
     "inv": 500000,
     "prYears": 5,
     "open": false,
-    "note": "Closed to new applicants in 2025",
+    "note": "Closed to new applicants on 3 April 2025",
     "stay": "No minimum stay",
     "stayDays": 0
    }
@@ -206,35 +206,35 @@ export const countries: Country[] = [
   "route": "Innovator Founder visa",
   "who": "For founders with an innovative, viable and scalable business idea endorsed by an approved body.",
   "inv": 0,
-  "invNote": "No fixed minimum",
-  "fee": 1500,
-  "setup": 1500,
+  "invNote": "No fixed minimum; endorsement fee £1,000 plus £500 for each progress check",
+  "fee": 5200,
+  "setup": 3200,
   "acct": 3500,
   "time": "3–8 weeks",
   "valid": "3 years",
-  "pr": "After 3 years",
+  "pr": "After 3 years (kept for founders under the 2026 settlement rules)",
   "cit": 25,
   "pit": "45%",
   "div": 39,
   "need": [
    "Endorsement from an approved endorsing body",
    "An original business you will run",
-   "English language requirement"
+   "English at B2 level"
   ],
   "pros": [
-   "Fastest route to settlement here",
+   "Settlement after 3 years, still the fastest route under the new settlement rules",
    "Deep pool of investors and talent",
    "English law and courts"
   ],
   "cons": [
    "Endorsement can be hard to get",
-   "High company and dividend tax",
-   "Annual health surcharge per person"
+   "Visa fee about £1,360 plus a health surcharge of about £1,035 a year per person",
+   "High company and dividend tax (dividends up to 39.35%)"
   ],
   "renew": "Endorsing body checks your progress",
   "stay": "For settlement: under 180 days away in any 12 months",
   "stayDays": 183,
-  "citizen": "About 6 years",
+  "citizen": "About 5–6 years",
   "citYears": 6,
   "dual": "Yes",
   "lang": "English B1 and Life in the UK test",
@@ -253,23 +253,33 @@ export const countries: Country[] = [
     "stayDays": 183
    },
    {
+    "type": "Talent",
+    "name": "High Potential Individual visa",
+    "inv": 0,
+    "prYears": 99,
+    "open": true,
+    "note": "For graduates of top-ranked universities in the last 5 years; 2 years (3 for a PhD), no path to settlement on its own",
+    "stay": "Live there",
+    "stayDays": 183
+   },
+   {
     "type": "Investment",
     "name": "Investor visa",
     "inv": 2000000,
     "prYears": 5,
     "open": false,
-    "note": "Closed in 2022",
-    "stay": "Live mainly in Italy",
+    "note": "Closed in February 2022",
+    "stay": "Live mainly in the UK",
     "stayDays": 183
    }
   ],
   "cost": {
    "inc": 60,
-   "legal": 1440,
+   "legal": 3140,
    "office": 600,
    "acct": 3500,
    "pay": 400,
-   "permit": "Innovator Founder · 3 years",
+   "permit": "Innovator Founder · 3 years; health surcharge included in the fee",
    "family": "Can join you",
    "market": "United Kingdom"
   }
