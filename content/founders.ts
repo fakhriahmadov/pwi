@@ -767,7 +767,7 @@ export const countries: Country[] = [
   "time": "1–2 months",
   "valid": "1 year, renewable",
   "pr": "After 5 years",
-  "cit": 24,
+  "cit": 27.9,
   "pit": "43%",
   "div": 26,
   "need": [
@@ -778,7 +778,7 @@ export const countries: Country[] = [
   "pros": [
    "Fast online application",
    "Quality of life and a large home market",
-   "Tax regime for new residents"
+   "Flat tax for wealthy new residents (€300,000 a year on foreign income)"
   ],
   "cons": [
    "Heavy bureaucracy",
@@ -802,7 +802,7 @@ export const countries: Country[] = [
     "inv": 0,
     "prYears": 5,
     "open": true,
-    "note": "Limited places each year; for freelancers and business owners",
+    "note": "Yearly quota (about 650 places in 2026); for freelancers and business owners",
     "stay": "Live there",
     "stayDays": 183
    },
@@ -812,7 +812,7 @@ export const countries: Country[] = [
     "inv": 250000,
     "prYears": 5,
     "open": true,
-    "note": "€250,000 in an innovative startup or €500,000 in a company",
+    "note": "€250,000 in an innovative startup, €500,000 in a company or €2m in Italian government bonds",
     "stay": "Live mainly in Italy",
     "stayDays": 183
    },
@@ -822,7 +822,7 @@ export const countries: Country[] = [
     "inv": 0,
     "prYears": 5,
     "open": true,
-    "note": "Highly skilled remote workers",
+    "note": "Highly skilled remote workers earning at least about €28,000 a year",
     "stay": "Live there",
     "stayDays": 183
    },
@@ -852,20 +852,20 @@ export const countries: Country[] = [
   "name": "Austria",
   "route": "Red-White-Red Card for start-up founders",
   "who": "For founders of innovative start-ups who meet a points test and bring capital.",
-  "inv": 50000,
-  "invNote": "€50,000 capital, half as equity",
+  "inv": 30000,
+  "invNote": "€30,000 capital, at least half as equity",
   "fee": 160,
   "setup": 3000,
   "acct": 3500,
   "time": "2–3 months",
-  "valid": "2 years",
+  "valid": "2 years, then Red-White-Red Card plus",
   "pr": "After 5 years",
   "cit": 23,
   "pit": "55%",
   "div": 27.5,
   "need": [
-   "€50,000 capital, at least half equity",
-   "Enough points (education, experience, language)",
+   "€30,000 capital, at least half equity",
+   "At least 50 points (education, experience, age, incubator support)",
    "An innovative business plan"
   ],
   "pros": [
@@ -881,7 +881,7 @@ export const countries: Country[] = [
   "renew": "Business plan carried out; capital in place",
   "stay": "Main residence in Austria",
   "stayDays": 183,
-  "citizen": "After 10 years",
+  "citizen": "After 10 years (6 with B2 German and integration)",
   "citYears": 10,
   "dual": "Limited",
   "lang": "German B1",
@@ -896,6 +896,16 @@ export const countries: Country[] = [
     "prYears": 5,
     "open": true,
     "note": "The activity must bring investment or jobs to Austria",
+    "stay": "Live there",
+    "stayDays": 183
+   },
+   {
+    "type": "Talent",
+    "name": "EU Blue Card",
+    "inv": 0,
+    "prYears": 5,
+    "open": true,
+    "note": "Job offer for a skilled role above a salary threshold",
     "stay": "Live there",
     "stayDays": 183
    },
@@ -932,7 +942,7 @@ export const countries: Country[] = [
   "acct": 5000,
   "time": "2–4 months",
   "valid": "1 year, renewable",
-  "pr": "After 10 years",
+  "pr": "After 10 years (5 for some nationalities)",
   "cit": 14,
   "pit": "40%",
   "div": 20,
@@ -948,7 +958,7 @@ export const countries: Country[] = [
   ],
   "cons": [
    "Very high costs",
-   "Permits for non-EU founders are hard to get",
+   "Permits for non-EU founders are hard to get and quota-limited",
    "Long path to permanent residence"
   ],
   "renew": "Company keeps its economic benefit and jobs",
@@ -957,11 +967,21 @@ export const countries: Country[] = [
   "citizen": "After 10 years",
   "citYears": 10,
   "dual": "Yes",
-  "lang": "Local language, B1 spoken",
+  "lang": "Local language: B1 spoken, A2 written",
   "prYears": 10,
   "english": false,
   "eu": false,
   "alts": [
+   {
+    "type": "Talent",
+    "name": "Work permit for skilled specialists",
+    "inv": 0,
+    "prYears": 10,
+    "open": true,
+    "note": "Quota-limited (4,500 B permits for non-EU nationals a year); employer must show no local or EU hire was found",
+    "stay": "Live there",
+    "stayDays": 183
+   },
    {
     "type": "Passive income",
     "name": "Lump-sum taxation residence",
