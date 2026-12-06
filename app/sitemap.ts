@@ -13,7 +13,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const topics = await getTopics();
   const u = (p: string) => `${site.url}${p}`;
   return [
-    ...["/", "/about", "/insights", "/insights/articles", "/news", "/events", "/contact", "/legal/imprint", "/legal/privacy"].map((p) => ({ url: u(p), changeFrequency: (p === "/" || p === "/news" ? "daily" : "weekly") as "daily" | "weekly" })),
+    ...["/", "/about", "/insights", "/insights/articles", "/insights/unicorns", "/insights/rich-lists/latin-america", "/founders", "/founders/move", "/news", "/events", "/contact", "/legal/imprint", "/legal/privacy"].map((p) => ({ url: u(p), changeFrequency: (p === "/" || p === "/news" ? "daily" : "weekly") as "daily" | "weekly" })),
     ...(await allNews()).map((n) => ({ url: u(`/news/${n.slug}`), lastModified: n.eventDate, changeFrequency: "monthly" as const })),
     ...articles.map((a) => ({ url: u(`/insights/${a.slug}`), lastModified: a.date, ...(a.image ? { images: [u(a.image)] } : {}) })),
     ...topics.map((t) => ({ url: u(`/insights/topic/${topicSlug(t)}`) })),

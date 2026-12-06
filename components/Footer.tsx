@@ -36,6 +36,7 @@ export async function Footer() {
             <Link href="/about">About</Link>
             <Link href="/insights">Insights</Link>
             <Link href="/insights#newsletter">Newsletter</Link>
+            <Link href="/founders">Founder hub</Link>
             <Link href="/contact">Partnerships</Link>
           </nav>
           <nav aria-label="Events" className="stack" style={{ ["--g" as string]: "6px" }}>
@@ -49,6 +50,7 @@ export async function Footer() {
           </nav>
           <div className="stack" style={{ ["--g" as string]: "6px" }}>
             <span className="label">Contact</span>
+            <Link href="/contact" className="foot-mail" style={{ fontWeight: 500 }}>Contact us →</Link>
             <a href={`mailto:${site.email}`} className="foot-mail">{site.email}</a>
             {site.address && <span style={{ color: "var(--stone-2)", whiteSpace: "pre-line" }}>{site.address}</span>}
             {socials.length > 0 && (

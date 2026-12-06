@@ -1,0 +1,2235 @@
+/**
+ * Founder hub data: residence routes, costs and taxes for each country.
+ * INDICATIVE figures (euros, headline rates). The pages say so; check each country with legal partners and update here.
+ * inv: investment usually expected · fee: government fee per person · setup: company set-up + legal · acct: accounting per year
+ * cit: company tax % (retained: only on profit paid out) · div: dividend tax % · prYears / citYears: 0 = from the start, 99 = no path
+ * stayDays: days a year you must live there (0 = no minimum) · cost: Founder hub cost calculator inputs
+ */
+export type AltRoute = { type: string; name: string; inv: number; prYears: number; open: boolean; note: string; stay: string; stayDays: number };
+export type Country = {
+  name: string; route: string; who: string; inv: number; invNote: string; fee: number; setup: number; acct: number; time: string; valid: string; pr: string;
+  cit: number; retained?: boolean; pit: string; div: number; need: string[]; pros: string[]; cons: string[];
+  renew: string; stay: string; stayDays: number; citizen: string; citYears: number; dual: string; lang: string;
+  prYears: number; english: boolean; eu: boolean; alts: AltRoute[];
+  cost: { inc: number; legal: number; office: number; acct: number; pay: number; permit: string; family: string; market: string };
+};
+export const reviewed = "December 2026";
+export const countries: Country[] = [
+ {
+  "name": "Portugal",
+  "route": "Startup Visa",
+  "who": "For non-EU founders whose innovative company is accepted by a certified Portuguese incubator.",
+  "inv": 0,
+  "invNote": "No fixed minimum",
+  "fee": 300,
+  "setup": 3500,
+  "acct": 2400,
+  "time": "2–4 months",
+  "valid": "2 years, renewable",
+  "pr": "After 5 years",
+  "cit": 20,
+  "pit": "48%",
+  "div": 28,
+  "need": [
+   "An innovative business plan",
+   "Acceptance by a certified incubator",
+   "Means to support yourself while you build"
+  ],
+  "pros": [
+   "EU market access",
+   "Lower living costs than most of Western Europe",
+   "Growing founder scene in Lisbon and Porto"
+  ],
+  "cons": [
+   "Slow administration",
+   "High top rate of personal tax",
+   "Depends on an incubator accepting you"
+  ],
+  "renew": "Business still active; taxes and social security paid",
+  "stay": "Absences of up to 6 months in a row",
+  "stayDays": 183,
+  "citizen": "After 5 years",
+  "citYears": 5,
+  "dual": "Yes",
+  "lang": "Portuguese A2 for citizenship",
+  "prYears": 5,
+  "english": false,
+  "eu": true,
+  "alts": [
+   {
+    "type": "Investment",
+    "name": "Golden Visa (investment funds)",
+    "inv": 500000,
+    "prYears": 5,
+    "open": true,
+    "note": "Funds or company investment; real estate no longer qualifies",
+    "stay": "About 7 days a year",
+    "stayDays": 7
+   },
+   {
+    "type": "Remote work",
+    "name": "Digital nomad visa",
+    "inv": 0,
+    "prYears": 5,
+    "open": true,
+    "note": "For people earning from clients abroad",
+    "stay": "Live there",
+    "stayDays": 183
+   },
+   {
+    "type": "Passive income",
+    "name": "D7 visa",
+    "inv": 0,
+    "prYears": 5,
+    "open": true,
+    "note": "Stable income from pensions, rents or dividends",
+    "stay": "Live there",
+    "stayDays": 183
+   }
+  ],
+  "cost": {
+   "inc": 400,
+   "legal": 3100,
+   "office": 1200,
+   "acct": 2400,
+   "pay": 300,
+   "permit": "Startup Visa · 2 years, renewable",
+   "family": "Can join you",
+   "market": "EU single market"
+  }
+ },
+ {
+  "name": "Spain",
+  "route": "Startup visa (Startup Law)",
+  "who": "For founders of innovative, scalable companies approved under Spain’s Startup Law.",
+  "inv": 0,
+  "invNote": "No fixed minimum",
+  "fee": 300,
+  "setup": 4000,
+  "acct": 3000,
+  "time": "1–3 months",
+  "valid": "3 years, renewable",
+  "pr": "After 5 years",
+  "cit": 15,
+  "pit": "47%",
+  "div": 26,
+  "need": [
+   "A company assessed as innovative and scalable",
+   "A business plan for the Spanish entity",
+   "Health insurance and a clean record"
+  ],
+  "pros": [
+   "Reduced company tax for startups in early years",
+   "Family can join you",
+   "High quality of life"
+  ],
+  "cons": [
+   "High employment costs",
+   "Regional differences in rules and tax",
+   "High top rate of personal tax"
+  ],
+  "renew": "Company still meets startup criteria; taxes paid",
+  "stay": "Live mainly in Spain",
+  "stayDays": 183,
+  "citizen": "After 10 years (2 for Latin Americans)",
+  "citYears": 10,
+  "dual": "Limited",
+  "lang": "Spanish A2 and culture test",
+  "prYears": 5,
+  "english": false,
+  "eu": true,
+  "alts": [
+   {
+    "type": "Remote work",
+    "name": "Digital nomad visa",
+    "inv": 0,
+    "prYears": 5,
+    "open": true,
+    "note": "For people earning from clients abroad",
+    "stay": "Live there",
+    "stayDays": 183
+   },
+   {
+    "type": "Passive income",
+    "name": "Non-lucrative visa",
+    "inv": 0,
+    "prYears": 5,
+    "open": true,
+    "note": "Enough income to live without working",
+    "stay": "Live there",
+    "stayDays": 183
+   },
+   {
+    "type": "Real estate",
+    "name": "Golden Visa (real estate)",
+    "inv": 500000,
+    "prYears": 5,
+    "open": false,
+    "note": "Closed to new applicants in 2025",
+    "stay": "No minimum stay",
+    "stayDays": 0
+   }
+  ],
+  "cost": {
+   "inc": 600,
+   "legal": 3400,
+   "office": 1500,
+   "acct": 3000,
+   "pay": 400,
+   "permit": "Startup visa · 3 years, renewable",
+   "family": "Can join you",
+   "market": "EU single market"
+  }
+ },
+ {
+  "name": "United Kingdom",
+  "route": "Innovator Founder visa",
+  "who": "For founders with an innovative, viable and scalable business idea endorsed by an approved body.",
+  "inv": 0,
+  "invNote": "No fixed minimum",
+  "fee": 1500,
+  "setup": 1500,
+  "acct": 3500,
+  "time": "3–8 weeks",
+  "valid": "3 years",
+  "pr": "After 3 years",
+  "cit": 25,
+  "pit": "45%",
+  "div": 39,
+  "need": [
+   "Endorsement from an approved endorsing body",
+   "An original business you will run",
+   "English language requirement"
+  ],
+  "pros": [
+   "Fastest route to settlement here",
+   "Deep pool of investors and talent",
+   "English law and courts"
+  ],
+  "cons": [
+   "Endorsement can be hard to get",
+   "High company and dividend tax",
+   "Annual health surcharge per person"
+  ],
+  "renew": "Endorsing body checks your progress",
+  "stay": "For settlement: under 180 days away in any 12 months",
+  "stayDays": 183,
+  "citizen": "About 6 years",
+  "citYears": 6,
+  "dual": "Yes",
+  "lang": "English B1 and Life in the UK test",
+  "prYears": 3,
+  "english": true,
+  "eu": false,
+  "alts": [
+   {
+    "type": "Talent",
+    "name": "Global Talent visa",
+    "inv": 0,
+    "prYears": 3,
+    "open": true,
+    "note": "Endorsed leaders in tech, research and the arts",
+    "stay": "Live there",
+    "stayDays": 183
+   },
+   {
+    "type": "Investment",
+    "name": "Investor visa",
+    "inv": 2000000,
+    "prYears": 5,
+    "open": false,
+    "note": "Closed in 2022",
+    "stay": "Live mainly in Italy",
+    "stayDays": 183
+   }
+  ],
+  "cost": {
+   "inc": 60,
+   "legal": 1440,
+   "office": 600,
+   "acct": 3500,
+   "pay": 400,
+   "permit": "Innovator Founder · 3 years",
+   "family": "Can join you",
+   "market": "United Kingdom"
+  }
+ },
+ {
+  "name": "Ireland",
+  "route": "Start-up Entrepreneur Programme",
+  "who": "For founders of innovative, high-potential companies with funding behind them.",
+  "inv": 50000,
+  "invNote": "€50,000 in funding",
+  "fee": 300,
+  "setup": 2500,
+  "acct": 3000,
+  "time": "3–4 months",
+  "valid": "2 years, then 3",
+  "pr": "After 5 years",
+  "cit": 12.5,
+  "pit": "40%",
+  "div": 40,
+  "need": [
+   "€50,000 in funding (from any source)",
+   "An innovative, scalable business",
+   "Plan to create jobs in Ireland"
+  ],
+  "pros": [
+   "12.5% company tax",
+   "English-speaking, common-law country",
+   "European base of many tech firms"
+  ],
+  "cons": [
+   "Dividends taxed at high personal rates",
+   "Very expensive housing",
+   "Funding requirement up front"
+  ],
+  "renew": "Business plan targets met; jobs created",
+  "stay": "Live in Ireland",
+  "stayDays": 183,
+  "citizen": "After 5 years",
+  "citYears": 5,
+  "dual": "Yes",
+  "lang": "No language test",
+  "prYears": 5,
+  "english": true,
+  "eu": true,
+  "alts": [
+   {
+    "type": "Talent",
+    "name": "Critical Skills permit",
+    "inv": 0,
+    "prYears": 2,
+    "open": true,
+    "note": "Job offer in a listed role",
+    "stay": "Live there",
+    "stayDays": 183
+   },
+   {
+    "type": "Investment",
+    "name": "Immigrant Investor Programme",
+    "inv": 1000000,
+    "prYears": 5,
+    "open": false,
+    "note": "Closed in 2023",
+    "stay": "Check the route",
+    "stayDays": 183
+   }
+  ],
+  "cost": {
+   "inc": 100,
+   "legal": 2400,
+   "office": 1200,
+   "acct": 3000,
+   "pay": 400,
+   "permit": "Start-up Entrepreneur Programme · 2 years, then 3",
+   "family": "Can join you",
+   "market": "EU single market"
+  }
+ },
+ {
+  "name": "Netherlands",
+  "route": "Startup visa",
+  "who": "For founders of innovative companies working with an approved Dutch facilitator.",
+  "inv": 0,
+  "invNote": "No fixed minimum; approved facilitator",
+  "fee": 380,
+  "setup": 3000,
+  "acct": 3000,
+  "time": "2–3 months",
+  "valid": "1 year, then self-employed permit",
+  "pr": "After 5 years",
+  "cit": 25.8,
+  "pit": "49.5%",
+  "div": 26,
+  "need": [
+   "A mentor agreement with an approved facilitator",
+   "An innovative product or service",
+   "Enough money to live on"
+  ],
+  "pros": [
+   "English is the business language",
+   "Gateway to European logistics and markets",
+   "Active investor scene in Amsterdam"
+  ],
+  "cons": [
+   "Housing shortage and high rents",
+   "First permit lasts only one year",
+   "High personal tax"
+  ],
+  "renew": "Facilitator agreement, then points test as self-employed",
+  "stay": "Main residence in the Netherlands",
+  "stayDays": 183,
+  "citizen": "After 5 years",
+  "citYears": 5,
+  "dual": "Limited",
+  "lang": "Dutch A2 civic integration",
+  "prYears": 5,
+  "english": true,
+  "eu": true,
+  "alts": [
+   {
+    "type": "Self-employed",
+    "name": "Self-employed permit",
+    "inv": 0,
+    "prYears": 5,
+    "open": true,
+    "note": "Points-based; separate DAFT route for US citizens",
+    "stay": "Live there",
+    "stayDays": 183
+   }
+  ],
+  "cost": {
+   "inc": 400,
+   "legal": 2600,
+   "office": 1500,
+   "acct": 3000,
+   "pay": 400,
+   "permit": "Startup visa · 1 year, then self-employed",
+   "family": "Can join you",
+   "market": "EU single market"
+  }
+ },
+ {
+  "name": "Belgium",
+  "route": "Professional card for the self-employed",
+  "who": "For non-EU founders whose business adds economic value in Belgium.",
+  "inv": 0,
+  "invNote": "No fixed minimum; business must add value",
+  "fee": 200,
+  "setup": 3000,
+  "acct": 3500,
+  "time": "3–6 months",
+  "valid": "1–5 years",
+  "pr": "After 5 years",
+  "cit": 25,
+  "pit": "50%",
+  "div": 30,
+  "need": [
+   "A professional card from the region",
+   "A business plan showing economic value",
+   "Clean record and health insurance"
+  ],
+  "pros": [
+   "EU capital with institutions and HQs",
+   "Central location",
+   "Multilingual talent"
+  ],
+  "cons": [
+   "Very high personal tax",
+   "Slow professional-card process",
+   "Rules differ by region"
+  ],
+  "renew": "Business still meets the professional-card conditions",
+  "stay": "Main residence in Belgium",
+  "stayDays": 183,
+  "citizen": "After 5 years",
+  "citYears": 5,
+  "dual": "Yes",
+  "lang": "Dutch, French or German A2",
+  "prYears": 5,
+  "english": true,
+  "eu": true,
+  "alts": [],
+  "cost": {
+   "inc": 1000,
+   "legal": 2000,
+   "office": 1500,
+   "acct": 3500,
+   "pay": 500,
+   "permit": "Professional card · 1–5 years",
+   "family": "Can join you",
+   "market": "EU single market"
+  }
+ },
+ {
+  "name": "Luxembourg",
+  "route": "Residence for the self-employed",
+  "who": "For founders who run their own business with a Luxembourg business licence.",
+  "inv": 12000,
+  "invNote": "SARL needs €12,000 share capital",
+  "fee": 80,
+  "setup": 4000,
+  "acct": 4000,
+  "time": "2–4 months",
+  "valid": "3 years",
+  "pr": "After 5 years",
+  "cit": 24.9,
+  "pit": "42%",
+  "div": 21,
+  "need": [
+   "A business licence",
+   "Share capital and a business plan",
+   "Enough income to live on"
+  ],
+  "pros": [
+   "Europe’s finance and fund hub",
+   "Multilingual, international workforce",
+   "High incomes"
+  ],
+  "cons": [
+   "Very high cost of living",
+   "Small home market",
+   "Expensive housing"
+  ],
+  "renew": "Business licence active; income sufficient",
+  "stay": "Main residence in Luxembourg",
+  "stayDays": 183,
+  "citizen": "After 5 years",
+  "citYears": 5,
+  "dual": "Yes",
+  "lang": "Luxembourgish test",
+  "prYears": 5,
+  "english": true,
+  "eu": true,
+  "alts": [],
+  "cost": {
+   "inc": 1500,
+   "legal": 2500,
+   "office": 2500,
+   "acct": 4000,
+   "pay": 600,
+   "permit": "Self-employed residence · 3 years",
+   "family": "Can join you",
+   "market": "EU single market"
+  }
+ },
+ {
+  "name": "Germany",
+  "route": "Residence for self-employment",
+  "who": "For founders whose business serves an economic interest or regional need in Germany.",
+  "inv": 12500,
+  "invNote": "GmbH needs €25,000 share capital (half paid in)",
+  "fee": 100,
+  "setup": 3500,
+  "acct": 4000,
+  "time": "1–3 months",
+  "valid": "Up to 3 years",
+  "pr": "After 3 years",
+  "cit": 30,
+  "pit": "45%",
+  "div": 26,
+  "need": [
+   "A viable business plan and financing",
+   "Positive opinion from local business bodies",
+   "Health insurance"
+  ],
+  "pros": [
+   "Largest economy in the EU",
+   "Berlin and Munich ecosystems",
+   "Settlement possible after 3 years"
+  ],
+  "cons": [
+   "Administration largely in German",
+   "High company tax",
+   "Slow appointments at immigration offices"
+  ],
+  "renew": "Business successful; income covers your living",
+  "stay": "Absences over 6 months can end the permit",
+  "stayDays": 183,
+  "citizen": "After 5 years",
+  "citYears": 5,
+  "dual": "Yes",
+  "lang": "German B1",
+  "prYears": 3,
+  "english": false,
+  "eu": true,
+  "alts": [
+   {
+    "type": "Talent",
+    "name": "EU Blue Card",
+    "inv": 0,
+    "prYears": 2,
+    "open": true,
+    "note": "Job offer above a salary threshold",
+    "stay": "Live there",
+    "stayDays": 183
+   },
+   {
+    "type": "Talent",
+    "name": "Opportunity Card",
+    "inv": 0,
+    "prYears": 5,
+    "open": true,
+    "note": "Points-based visa to look for work",
+    "stay": "Live there",
+    "stayDays": 183
+   }
+  ],
+  "cost": {
+   "inc": 1000,
+   "legal": 2500,
+   "office": 1500,
+   "acct": 4000,
+   "pay": 500,
+   "permit": "Self-employment permit · up to 3 years",
+   "family": "Can join you",
+   "market": "EU single market"
+  }
+ },
+ {
+  "name": "France",
+  "route": "French Tech Visa (Talent passport)",
+  "who": "For founders backed by a recognised French incubator or with a qualifying investment in France.",
+  "inv": 0,
+  "invNote": "No fixed minimum with a recognised incubator",
+  "fee": 225,
+  "setup": 3000,
+  "acct": 3500,
+  "time": "1–2 months",
+  "valid": "Up to 4 years",
+  "pr": "After 5 years",
+  "cit": 25,
+  "pit": "45%",
+  "div": 30,
+  "need": [
+   "Support from a recognised incubator or €30,000 investment",
+   "A real and serious business project",
+   "Means of living"
+  ],
+  "pros": [
+   "Family included in the permit",
+   "Station F and the Paris ecosystem",
+   "Strong public startup funding"
+  ],
+  "cons": [
+   "High employer social charges",
+   "Administration largely in French",
+   "High personal tax"
+  ],
+  "renew": "Company active and project progressing",
+  "stay": "Main residence in France (6+ months a year)",
+  "stayDays": 183,
+  "citizen": "After 5 years",
+  "citYears": 5,
+  "dual": "Yes",
+  "lang": "French test for citizenship",
+  "prYears": 5,
+  "english": false,
+  "eu": true,
+  "alts": [
+   {
+    "type": "Investment",
+    "name": "Talent passport — investor",
+    "inv": 300000,
+    "prYears": 5,
+    "open": true,
+    "note": "€300,000 into a French company",
+    "stay": "Main residence in France",
+    "stayDays": 183
+   }
+  ],
+  "cost": {
+   "inc": 500,
+   "legal": 2500,
+   "office": 1500,
+   "acct": 3500,
+   "pay": 600,
+   "permit": "French Tech Visa · up to 4 years",
+   "family": "Included",
+   "market": "EU single market"
+  }
+ },
+ {
+  "name": "Italy",
+  "route": "Italia Startup Visa",
+  "who": "A fast-track visa for founders of innovative startups set up in Italy.",
+  "inv": 50000,
+  "invNote": "€50,000 available for the startup",
+  "fee": 120,
+  "setup": 3500,
+  "acct": 3000,
+  "time": "1–2 months",
+  "valid": "1 year, renewable",
+  "pr": "After 5 years",
+  "cit": 24,
+  "pit": "43%",
+  "div": 26,
+  "need": [
+   "€50,000 available for the company",
+   "An innovative startup project",
+   "Approval by the national committee"
+  ],
+  "pros": [
+   "Fast online application",
+   "Quality of life and a large home market",
+   "Tax regime for new residents"
+  ],
+  "cons": [
+   "Heavy bureaucracy",
+   "High taxes",
+   "Smaller venture capital market"
+  ],
+  "renew": "Startup still active and registered",
+  "stay": "Absences over 6 months in a row can affect renewal",
+  "stayDays": 183,
+  "citizen": "After 10 years",
+  "citYears": 10,
+  "dual": "Yes",
+  "lang": "Italian B1 for citizenship",
+  "prYears": 5,
+  "english": false,
+  "eu": true,
+  "alts": [
+   {
+    "type": "Investment",
+    "name": "Investor visa",
+    "inv": 250000,
+    "prYears": 5,
+    "open": true,
+    "note": "€250,000 in an innovative startup or €500,000 in a company",
+    "stay": "Live mainly in Italy",
+    "stayDays": 183
+   },
+   {
+    "type": "Remote work",
+    "name": "Digital nomad visa",
+    "inv": 0,
+    "prYears": 5,
+    "open": true,
+    "note": "Highly skilled remote workers",
+    "stay": "Live there",
+    "stayDays": 183
+   },
+   {
+    "type": "Passive income",
+    "name": "Elective residence visa",
+    "inv": 0,
+    "prYears": 5,
+    "open": true,
+    "note": "Passive income, no work in Italy",
+    "stay": "Live there",
+    "stayDays": 183
+   }
+  ],
+  "cost": {
+   "inc": 1000,
+   "legal": 2500,
+   "office": 1200,
+   "acct": 3000,
+   "pay": 500,
+   "permit": "Italia Startup Visa · 1 year, renewable",
+   "family": "Can join you",
+   "market": "EU single market"
+  }
+ },
+ {
+  "name": "Austria",
+  "route": "Red-White-Red Card for start-up founders",
+  "who": "For founders of innovative start-ups who meet a points test and bring capital.",
+  "inv": 50000,
+  "invNote": "€50,000 capital, half as equity",
+  "fee": 160,
+  "setup": 3000,
+  "acct": 3500,
+  "time": "2–3 months",
+  "valid": "2 years",
+  "pr": "After 5 years",
+  "cit": 23,
+  "pit": "55%",
+  "div": 27.5,
+  "need": [
+   "€50,000 capital, at least half equity",
+   "Enough points (education, experience, language)",
+   "An innovative business plan"
+  ],
+  "pros": [
+   "Central location in Europe",
+   "Vienna’s quality of life",
+   "Stable economy"
+  ],
+  "cons": [
+   "Points test can be strict",
+   "Very high top personal tax",
+   "Administration in German"
+  ],
+  "renew": "Business plan carried out; capital in place",
+  "stay": "Main residence in Austria",
+  "stayDays": 183,
+  "citizen": "After 10 years",
+  "citYears": 10,
+  "dual": "Limited",
+  "lang": "German B1",
+  "prYears": 5,
+  "english": false,
+  "eu": true,
+  "alts": [
+   {
+    "type": "Passive income",
+    "name": "Residence for the financially independent",
+    "inv": 0,
+    "prYears": 5,
+    "open": true,
+    "note": "Quota-based; no work in Austria",
+    "stay": "Live there",
+    "stayDays": 183
+   }
+  ],
+  "cost": {
+   "inc": 1000,
+   "legal": 2000,
+   "office": 1200,
+   "acct": 3500,
+   "pay": 500,
+   "permit": "Red-White-Red Card · 2 years",
+   "family": "Can join you",
+   "market": "EU single market"
+  }
+ },
+ {
+  "name": "Switzerland",
+  "route": "Permit through your company",
+  "who": "No startup visa: non-EU founders get a permit when their company brings clear economic benefit.",
+  "inv": 100000,
+  "invNote": "Case by case; often CHF 100,000+ and local jobs",
+  "fee": 150,
+  "setup": 5000,
+  "acct": 5000,
+  "time": "2–4 months",
+  "valid": "1 year, renewable",
+  "pr": "After 10 years",
+  "cit": 14,
+  "pit": "40%",
+  "div": 20,
+  "need": [
+   "A company with clear economic benefit",
+   "Investment and new local jobs",
+   "Approval by the canton and federal office"
+  ],
+  "pros": [
+   "Low company tax in many cantons",
+   "Stable, international economy",
+   "Strong talent and universities"
+  ],
+  "cons": [
+   "Very high costs",
+   "Permits for non-EU founders are hard to get",
+   "Long path to permanent residence"
+  ],
+  "renew": "Company keeps its economic benefit and jobs",
+  "stay": "Main residence in Switzerland",
+  "stayDays": 183,
+  "citizen": "After 10 years",
+  "citYears": 10,
+  "dual": "Yes",
+  "lang": "Local language, B1 spoken",
+  "prYears": 10,
+  "english": false,
+  "eu": false,
+  "alts": [
+   {
+    "type": "Passive income",
+    "name": "Lump-sum taxation residence",
+    "inv": 0,
+    "prYears": 10,
+    "open": true,
+    "note": "Wealthy residents who do not work in Switzerland; canton by canton",
+    "stay": "Live there; no work in Switzerland",
+    "stayDays": 183
+   }
+  ],
+  "cost": {
+   "inc": 1000,
+   "legal": 4000,
+   "office": 3000,
+   "acct": 5000,
+   "pay": 600,
+   "permit": "Permit through your company · 1 year, renewable",
+   "family": "Can join you",
+   "market": "Swiss market; EU access by agreements"
+  }
+ },
+ {
+  "name": "Denmark",
+  "route": "Start-up Denmark",
+  "who": "For founders whose business plan is approved by an expert panel.",
+  "inv": 0,
+  "invNote": "No fixed minimum; expert panel approval",
+  "fee": 300,
+  "setup": 2000,
+  "acct": 3000,
+  "time": "2–4 months",
+  "valid": "2 years, then 3",
+  "pr": "After 8 years",
+  "cit": 22,
+  "pit": "56%",
+  "div": 42,
+  "need": [
+   "Business plan approved by the expert panel",
+   "An innovative, scalable idea",
+   "Means to support yourself"
+  ],
+  "pros": [
+   "One of the easiest places to do business",
+   "English widely spoken",
+   "Digital government"
+  ],
+  "cons": [
+   "Very high personal tax",
+   "High living costs",
+   "Long path to permanent residence"
+  ],
+  "renew": "Business still active and approved",
+  "stay": "Long absences can cancel the permit",
+  "stayDays": 183,
+  "citizen": "After 9 years",
+  "citYears": 9,
+  "dual": "Yes",
+  "lang": "Danish test",
+  "prYears": 8,
+  "english": true,
+  "eu": true,
+  "alts": [],
+  "cost": {
+   "inc": 100,
+   "legal": 1900,
+   "office": 1500,
+   "acct": 3000,
+   "pay": 400,
+   "permit": "Start-up Denmark · 2 years, then 3",
+   "family": "Can join you",
+   "market": "EU single market"
+  }
+ },
+ {
+  "name": "Sweden",
+  "route": "Residence permit for self-employment",
+  "who": "For founders who own at least half of a Swedish business and can support themselves.",
+  "inv": 20000,
+  "invNote": "About €20,000 own capital plus living funds",
+  "fee": 200,
+  "setup": 2500,
+  "acct": 3000,
+  "time": "6–12 months",
+  "valid": "2 years",
+  "pr": "After 4 years",
+  "cit": 20.6,
+  "pit": "52%",
+  "div": 20,
+  "need": [
+   "At least 50% ownership of the business",
+   "Capital to support you and your family",
+   "Relevant experience"
+  ],
+  "pros": [
+   "Innovation culture and unicorn track record",
+   "English widely spoken",
+   "Strong family benefits"
+  ],
+  "cons": [
+   "Long processing times",
+   "High personal tax",
+   "High living costs"
+  ],
+  "renew": "Business profitable; you support yourself",
+  "stay": "Live in Sweden",
+  "stayDays": 183,
+  "citizen": "After 5 years",
+  "citYears": 5,
+  "dual": "Yes",
+  "lang": "None today (planned)",
+  "prYears": 4,
+  "english": true,
+  "eu": true,
+  "alts": [],
+  "cost": {
+   "inc": 200,
+   "legal": 2300,
+   "office": 1500,
+   "acct": 3000,
+   "pay": 500,
+   "permit": "Self-employment permit · 2 years",
+   "family": "Can join you",
+   "market": "EU single market"
+  }
+ },
+ {
+  "name": "Norway",
+  "route": "Residence for the self-employed",
+  "who": "For founders whose business can pay them a set minimum income in Norway.",
+  "inv": 0,
+  "invNote": "Income at a set minimum",
+  "fee": 600,
+  "setup": 2500,
+  "acct": 3500,
+  "time": "2–6 months",
+  "valid": "1 year, renewable",
+  "pr": "After 3 years",
+  "cit": 22,
+  "pit": "47%",
+  "div": 37.8,
+  "need": [
+   "A business that pays a set minimum income",
+   "Relevant education or experience",
+   "Business plan and budget"
+  ],
+  "pros": [
+   "High incomes and stability",
+   "Settlement after 3 years",
+   "Single-market access through the EEA"
+  ],
+  "cons": [
+   "Very high costs",
+   "Strict income test",
+   "Outside the EU (EEA member)"
+  ],
+  "renew": "Business earns the required income",
+  "stay": "Live in Norway",
+  "stayDays": 183,
+  "citizen": "After 8 years",
+  "citYears": 8,
+  "dual": "Yes",
+  "lang": "Norwegian B1 oral",
+  "prYears": 3,
+  "english": true,
+  "eu": true,
+  "alts": [],
+  "cost": {
+   "inc": 500,
+   "legal": 2000,
+   "office": 2000,
+   "acct": 3500,
+   "pay": 600,
+   "permit": "Self-employed residence · 1 year, renewable",
+   "family": "Can join you",
+   "market": "EEA single market"
+  }
+ },
+ {
+  "name": "Finland",
+  "route": "Startup permit",
+  "who": "For founders whose startup is assessed as eligible by Business Finland.",
+  "inv": 0,
+  "invNote": "No fixed minimum; Business Finland approval",
+  "fee": 400,
+  "setup": 2000,
+  "acct": 3000,
+  "time": "2–4 weeks",
+  "valid": "2 years",
+  "pr": "After 4 years",
+  "cit": 20,
+  "pit": "55%",
+  "div": 34,
+  "need": [
+   "Eligibility decision from Business Finland",
+   "A team and a scalable plan",
+   "Means to support yourself"
+  ],
+  "pros": [
+   "One of the fastest permits in Europe",
+   "Business Finland support",
+   "Helsinki tech scene"
+  ],
+  "cons": [
+   "High personal tax",
+   "Cold, dark winters",
+   "Small home market"
+  ],
+  "renew": "Business Finland reassesses the startup",
+  "stay": "Live in Finland",
+  "stayDays": 183,
+  "citizen": "After 8 years",
+  "citYears": 8,
+  "dual": "Yes",
+  "lang": "Finnish or Swedish B1",
+  "prYears": 4,
+  "english": true,
+  "eu": true,
+  "alts": [],
+  "cost": {
+   "inc": 400,
+   "legal": 1600,
+   "office": 1200,
+   "acct": 3000,
+   "pay": 400,
+   "permit": "Startup permit · 2 years",
+   "family": "Can join you",
+   "market": "EU single market"
+  }
+ },
+ {
+  "name": "Estonia",
+  "route": "Startup visa",
+  "who": "For non-EU founders whose company is approved by Estonia’s startup committee.",
+  "inv": 0,
+  "invNote": "No fixed minimum",
+  "fee": 100,
+  "setup": 1500,
+  "acct": 1800,
+  "time": "2–6 weeks",
+  "valid": "Up to 5 years",
+  "pr": "After 5 years",
+  "cit": 22,
+  "retained": true,
+  "pit": "22%",
+  "div": 0,
+  "need": [
+   "Approval by the startup committee",
+   "A scalable, innovative business model",
+   "Proof of means of living"
+  ],
+  "pros": [
+   "No company tax on profit kept in the company",
+   "Fully digital administration",
+   "Low set-up and running costs"
+  ],
+  "cons": [
+   "Small home market",
+   "Cold, dark winters",
+   "Fewer late-stage investors"
+  ],
+  "renew": "Startup committee confirms progress",
+  "stay": "At least 183 days a year in Estonia",
+  "stayDays": 183,
+  "citizen": "After 8 years",
+  "citYears": 8,
+  "dual": "No",
+  "lang": "Estonian B1 and constitution test",
+  "prYears": 5,
+  "english": true,
+  "eu": true,
+  "alts": [
+   {
+    "type": "Remote work",
+    "name": "Digital nomad visa",
+    "inv": 0,
+    "prYears": 99,
+    "open": true,
+    "note": "Up to a year; no path to residence",
+    "stay": "Live there",
+    "stayDays": 183
+   }
+  ],
+  "cost": {
+   "inc": 300,
+   "legal": 1200,
+   "office": 300,
+   "acct": 1800,
+   "pay": 300,
+   "permit": "Startup visa · up to 5 years",
+   "family": "Can join you",
+   "market": "EU single market"
+  }
+ },
+ {
+  "name": "Latvia",
+  "route": "Startup visa",
+  "who": "For founders whose innovative company is approved by the national startup committee.",
+  "inv": 0,
+  "invNote": "No fixed minimum; committee approval",
+  "fee": 100,
+  "setup": 1200,
+  "acct": 1500,
+  "time": "1–2 months",
+  "valid": "Up to 3 years",
+  "pr": "After 5 years",
+  "cit": 20,
+  "retained": true,
+  "pit": "31%",
+  "div": 0,
+  "need": [
+   "Approval by the startup committee",
+   "An innovative, scalable business",
+   "Means of living"
+  ],
+  "pros": [
+   "No company tax on profit kept in the company",
+   "Low set-up and running costs",
+   "Riga’s tech scene"
+  ],
+  "cons": [
+   "Small home market",
+   "Limited venture capital",
+   "Administration in Latvian"
+  ],
+  "renew": "Business progressing as planned",
+  "stay": "Live in Latvia",
+  "stayDays": 183,
+  "citizen": "After 10 years",
+  "citYears": 10,
+  "dual": "Limited",
+  "lang": "Latvian test",
+  "prYears": 5,
+  "english": true,
+  "eu": true,
+  "alts": [
+   {
+    "type": "Real estate",
+    "name": "Residence through property",
+    "inv": 250000,
+    "prYears": 5,
+    "open": true,
+    "note": "From €250,000 in property",
+    "stay": "No minimum stay",
+    "stayDays": 0
+   }
+  ],
+  "cost": {
+   "inc": 200,
+   "legal": 1000,
+   "office": 400,
+   "acct": 1500,
+   "pay": 300,
+   "permit": "Startup visa · up to 3 years",
+   "family": "Can join you",
+   "market": "EU single market"
+  }
+ },
+ {
+  "name": "Lithuania",
+  "route": "Startup Visa Lithuania",
+  "who": "For founders whose innovative business is approved by an expert committee.",
+  "inv": 0,
+  "invNote": "No fixed minimum; committee approval",
+  "fee": 120,
+  "setup": 1200,
+  "acct": 1500,
+  "time": "1–2 months",
+  "valid": "1 year, then up to 3",
+  "pr": "After 5 years",
+  "cit": 15,
+  "pit": "32%",
+  "div": 15,
+  "need": [
+   "Approval by the expert committee",
+   "An innovative business plan",
+   "Means of living"
+  ],
+  "pros": [
+   "Low set-up and running costs",
+   "Fintech-friendly regulator",
+   "Fast company registration"
+  ],
+  "cons": [
+   "Small home market",
+   "Smaller investor pool",
+   "Long winters"
+  ],
+  "renew": "Business still active",
+  "stay": "Live mainly in Lithuania",
+  "stayDays": 183,
+  "citizen": "After 10 years",
+  "citYears": 10,
+  "dual": "Limited",
+  "lang": "Lithuanian A2",
+  "prYears": 5,
+  "english": true,
+  "eu": true,
+  "alts": [
+   {
+    "type": "Investment",
+    "name": "Residence through company investment",
+    "inv": 300000,
+    "prYears": 5,
+    "open": true,
+    "note": "Investment and local jobs",
+    "stay": "Live mainly there",
+    "stayDays": 183
+   }
+  ],
+  "cost": {
+   "inc": 200,
+   "legal": 1000,
+   "office": 400,
+   "acct": 1500,
+   "pay": 300,
+   "permit": "Startup Visa · 1 year, then up to 3",
+   "family": "Can join you",
+   "market": "EU single market"
+  }
+ },
+ {
+  "name": "Poland",
+  "route": "Temporary residence for business (Poland Business Harbour)",
+  "who": "Residence for founders running a company in Poland, with a fast track for tech founders.",
+  "inv": 0,
+  "invNote": "No fixed minimum; fast track for tech",
+  "fee": 100,
+  "setup": 2000,
+  "acct": 2000,
+  "time": "1–3 months",
+  "valid": "Up to 3 years",
+  "pr": "After 5 years",
+  "cit": 19,
+  "pit": "32%",
+  "div": 19,
+  "need": [
+   "A company registered in Poland",
+   "Proof the business can support you",
+   "Health insurance and address"
+  ],
+  "pros": [
+   "Large home market",
+   "Strong tech talent at lower cost",
+   "9% company tax for small companies"
+  ],
+  "cons": [
+   "Administration largely in Polish",
+   "Slow residence-card offices",
+   "Frequent tax rule changes"
+  ],
+  "renew": "Company active and supports you",
+  "stay": "Under 6 months away in a row",
+  "stayDays": 183,
+  "citizen": "After 8 years",
+  "citYears": 8,
+  "dual": "Yes",
+  "lang": "Polish B1",
+  "prYears": 5,
+  "english": false,
+  "eu": true,
+  "alts": [],
+  "cost": {
+   "inc": 500,
+   "legal": 1500,
+   "office": 600,
+   "acct": 2000,
+   "pay": 300,
+   "permit": "Temporary residence for business · up to 3 years",
+   "family": "Can join you",
+   "market": "EU single market"
+  }
+ },
+ {
+  "name": "Czech Republic",
+  "route": "Residence for business (trade licence)",
+  "who": "For founders running a business under a Czech trade licence or company.",
+  "inv": 0,
+  "invNote": "No fixed minimum",
+  "fee": 100,
+  "setup": 1500,
+  "acct": 1500,
+  "time": "2–3 months",
+  "valid": "1–2 years",
+  "pr": "After 5 years",
+  "cit": 21,
+  "pit": "23%",
+  "div": 15,
+  "need": [
+   "A trade licence or Czech company",
+   "Proof of accommodation and funds",
+   "Health insurance"
+  ],
+  "pros": [
+   "Low costs and personal tax",
+   "Prague’s central location",
+   "Strong engineering talent"
+  ],
+  "cons": [
+   "Administration in Czech",
+   "Smaller venture capital market",
+   "Slow renewals"
+  ],
+  "renew": "Trade licence active; taxes paid",
+  "stay": "Under 6 months away in a row",
+  "stayDays": 183,
+  "citizen": "After 10 years",
+  "citYears": 10,
+  "dual": "Yes",
+  "lang": "Czech B1",
+  "prYears": 5,
+  "english": false,
+  "eu": true,
+  "alts": [
+   {
+    "type": "Remote work",
+    "name": "Digital nomad visa",
+    "inv": 0,
+    "prYears": 99,
+    "open": true,
+    "note": "IT professionals from selected countries",
+    "stay": "Live there",
+    "stayDays": 183
+   }
+  ],
+  "cost": {
+   "inc": 300,
+   "legal": 1200,
+   "office": 600,
+   "acct": 1500,
+   "pay": 300,
+   "permit": "Business residence · 1–2 years",
+   "family": "Can join you",
+   "market": "EU single market"
+  }
+ },
+ {
+  "name": "Hungary",
+  "route": "Guest Investor residence",
+  "who": "Long-term residence for people who invest in a Hungarian real estate fund.",
+  "inv": 250000,
+  "invNote": "From €250,000 in a real estate fund",
+  "fee": 1000,
+  "setup": 2500,
+  "acct": 1500,
+  "time": "1–2 months",
+  "valid": "10 years",
+  "pr": "After 3+ years",
+  "cit": 9,
+  "pit": "15%",
+  "div": 15,
+  "need": [
+   "A qualifying investment of €250,000+",
+   "Clean record",
+   "Health insurance"
+  ],
+  "pros": [
+   "9% company tax",
+   "Ten-year permit",
+   "No minimum stay"
+  ],
+  "cons": [
+   "Investment needed up front",
+   "Rules changed recently",
+   "Administration in Hungarian"
+  ],
+  "renew": "Keep the investment",
+  "stay": "No minimum stay",
+  "stayDays": 0,
+  "citizen": "After 8 years",
+  "citYears": 8,
+  "dual": "Yes",
+  "lang": "Hungarian for citizenship",
+  "prYears": 3,
+  "english": false,
+  "eu": true,
+  "alts": [
+   {
+    "type": "Remote work",
+    "name": "White Card",
+    "inv": 0,
+    "prYears": 99,
+    "open": true,
+    "note": "For remote workers employed abroad",
+    "stay": "Live there",
+    "stayDays": 183
+   }
+  ],
+  "cost": {
+   "inc": 500,
+   "legal": 2000,
+   "office": 600,
+   "acct": 1500,
+   "pay": 300,
+   "permit": "Guest Investor · 10 years",
+   "family": "Can join you",
+   "market": "EU single market"
+  }
+ },
+ {
+  "name": "Slovenia",
+  "route": "Residence for the self-employed or company founders",
+  "who": "For founders running a Slovenian company or registered as self-employed.",
+  "inv": 0,
+  "invNote": "No fixed minimum",
+  "fee": 100,
+  "setup": 2000,
+  "acct": 2000,
+  "time": "2–3 months",
+  "valid": "1 year, renewable",
+  "pr": "After 5 years",
+  "cit": 22,
+  "pit": "50%",
+  "div": 25,
+  "need": [
+   "A registered company or sole proprietorship",
+   "Proof of funds",
+   "Health insurance"
+  ],
+  "pros": [
+   "High quality of life",
+   "Eurozone, central location",
+   "Low crime"
+  ],
+  "cons": [
+   "High personal tax",
+   "Small home market",
+   "Administration in Slovene"
+  ],
+  "renew": "Company active; taxes paid",
+  "stay": "Live in Slovenia",
+  "stayDays": 183,
+  "citizen": "After 10 years",
+  "citYears": 10,
+  "dual": "Limited",
+  "lang": "Slovene",
+  "prYears": 5,
+  "english": true,
+  "eu": true,
+  "alts": [
+   {
+    "type": "Remote work",
+    "name": "Digital nomad visa",
+    "inv": 0,
+    "prYears": 99,
+    "open": true,
+    "note": "For people earning from clients abroad",
+    "stay": "Live there",
+    "stayDays": 183
+   }
+  ],
+  "cost": {
+   "inc": 500,
+   "legal": 1500,
+   "office": 800,
+   "acct": 2000,
+   "pay": 400,
+   "permit": "Business residence · 1 year, renewable",
+   "family": "Can join you",
+   "market": "EU single market"
+  }
+ },
+ {
+  "name": "Croatia",
+  "route": "Residence for company founders",
+  "who": "For founders of a Croatian company that employs local staff.",
+  "inv": 0,
+  "invNote": "Company with local staff",
+  "fee": 100,
+  "setup": 2000,
+  "acct": 1500,
+  "time": "1–3 months",
+  "valid": "1 year, renewable",
+  "pr": "After 5 years",
+  "cit": 18,
+  "pit": "33%",
+  "div": 10,
+  "need": [
+   "A Croatian company",
+   "Local employees (usually three)",
+   "Proof of funds"
+  ],
+  "pros": [
+   "Adriatic lifestyle",
+   "Eurozone and Schengen",
+   "10% company tax for small firms"
+  ],
+  "cons": [
+   "Local hiring requirement",
+   "Seasonal economy",
+   "Bureaucracy"
+  ],
+  "renew": "Company keeps its local employees",
+  "stay": "Live in Croatia",
+  "stayDays": 183,
+  "citizen": "After 8 years",
+  "citYears": 8,
+  "dual": "Limited",
+  "lang": "Croatian",
+  "prYears": 5,
+  "english": true,
+  "eu": true,
+  "alts": [
+   {
+    "type": "Remote work",
+    "name": "Digital nomad permit",
+    "inv": 0,
+    "prYears": 99,
+    "open": true,
+    "note": "Up to 18 months; no path to residence",
+    "stay": "Live there",
+    "stayDays": 183
+   }
+  ],
+  "cost": {
+   "inc": 500,
+   "legal": 1500,
+   "office": 600,
+   "acct": 1500,
+   "pay": 300,
+   "permit": "Founder residence · 1 year, renewable",
+   "family": "Can join you",
+   "market": "EU single market"
+  }
+ },
+ {
+  "name": "Romania",
+  "route": "Residence for investors and business",
+  "who": "For founders who invest in a Romanian company and create local jobs.",
+  "inv": 70000,
+  "invNote": "About €70,000 and local jobs",
+  "fee": 100,
+  "setup": 1500,
+  "acct": 1200,
+  "time": "1–2 months",
+  "valid": "1 year, renewable",
+  "pr": "After 5 years",
+  "cit": 16,
+  "pit": "10%",
+  "div": 10,
+  "need": [
+   "Investment in a Romanian company",
+   "A plan to create local jobs",
+   "Proof of funds"
+  ],
+  "pros": [
+   "10% personal income tax",
+   "Micro-company tax regime",
+   "Strong IT talent"
+  ],
+  "cons": [
+   "Investment and jobs required",
+   "Bureaucracy",
+   "Uneven infrastructure"
+  ],
+  "renew": "Investment and jobs kept",
+  "stay": "Live in Romania",
+  "stayDays": 183,
+  "citizen": "After 8 years",
+  "citYears": 8,
+  "dual": "Yes",
+  "lang": "Romanian",
+  "prYears": 5,
+  "english": true,
+  "eu": true,
+  "alts": [
+   {
+    "type": "Remote work",
+    "name": "Digital nomad visa",
+    "inv": 0,
+    "prYears": 99,
+    "open": true,
+    "note": "For people earning from clients abroad",
+    "stay": "Live there",
+    "stayDays": 183
+   }
+  ],
+  "cost": {
+   "inc": 300,
+   "legal": 1200,
+   "office": 500,
+   "acct": 1200,
+   "pay": 250,
+   "permit": "Investor residence · 1 year, renewable",
+   "family": "Can join you",
+   "market": "EU single market"
+  }
+ },
+ {
+  "name": "Bulgaria",
+  "route": "Residence through your company",
+  "who": "No dedicated startup visa: residence comes through a Bulgarian company that hires locally or invests.",
+  "inv": 0,
+  "invNote": "Local jobs or investment, case by case",
+  "fee": 200,
+  "setup": 1500,
+  "acct": 1200,
+  "time": "1–3 months",
+  "valid": "1 year, renewable",
+  "pr": "After 5 years",
+  "cit": 10,
+  "pit": "10%",
+  "div": 5,
+  "need": [
+   "A Bulgarian company with local staff or investment",
+   "Proof of income and accommodation",
+   "Health insurance"
+  ],
+  "pros": [
+   "10% flat company and personal tax",
+   "Lowest running costs in the EU",
+   "EU market access"
+  ],
+  "cons": [
+   "No dedicated startup visa",
+   "Smaller investor pool",
+   "Slower administration"
+  ],
+  "renew": "Company employs locals or keeps the investment",
+  "stay": "Live in Bulgaria most of the year",
+  "stayDays": 183,
+  "citizen": "After 5 years",
+  "citYears": 5,
+  "dual": "Limited",
+  "lang": "Bulgarian test",
+  "prYears": 5,
+  "english": false,
+  "eu": true,
+  "alts": [
+   {
+    "type": "Investment",
+    "name": "Residence by investment",
+    "inv": 500000,
+    "prYears": 5,
+    "open": true,
+    "note": "Amounts set by law; case by case",
+    "stay": "No minimum stay",
+    "stayDays": 0
+   }
+  ],
+  "cost": {
+   "inc": 200,
+   "legal": 1300,
+   "office": 400,
+   "acct": 1200,
+   "pay": 250,
+   "permit": "Residence through your company · 1 year, renewable",
+   "family": "Can join you",
+   "market": "EU single market"
+  }
+ },
+ {
+  "name": "Greece",
+  "route": "Residence by investment",
+  "who": "Long-term residence for founders and investors who invest in Greece.",
+  "inv": 250000,
+  "invNote": "From €250,000 (property or business)",
+  "fee": 2000,
+  "setup": 3000,
+  "acct": 2000,
+  "time": "2–4 months",
+  "valid": "5 years, renewable",
+  "pr": "After 7 years",
+  "cit": 22,
+  "pit": "44%",
+  "div": 5,
+  "need": [
+   "A qualifying investment",
+   "Clean criminal record",
+   "Health insurance"
+  ],
+  "pros": [
+   "5% dividend tax",
+   "Income tax break for new residents",
+   "Mediterranean quality of life"
+  ],
+  "cons": [
+   "Investment route, not a startup visa",
+   "Bureaucracy",
+   "Smaller venture capital market"
+  ],
+  "renew": "Keep the investment",
+  "stay": "No minimum stay (but time abroad does not count to citizenship)",
+  "stayDays": 0,
+  "citizen": "After 7 years of living there",
+  "citYears": 7,
+  "dual": "Yes",
+  "lang": "Greek test",
+  "prYears": 7,
+  "english": true,
+  "eu": true,
+  "alts": [
+   {
+    "type": "Real estate",
+    "name": "Golden Visa (real estate)",
+    "inv": 250000,
+    "prYears": 7,
+    "open": true,
+    "note": "€250,000 in some areas; €400,000–€800,000 in popular ones",
+    "stay": "No minimum stay",
+    "stayDays": 0
+   },
+   {
+    "type": "Remote work",
+    "name": "Digital nomad visa",
+    "inv": 0,
+    "prYears": 7,
+    "open": true,
+    "note": "For people earning from clients abroad",
+    "stay": "Live there",
+    "stayDays": 183
+   },
+   {
+    "type": "Passive income",
+    "name": "Financially independent person visa",
+    "inv": 0,
+    "prYears": 7,
+    "open": true,
+    "note": "Passive income, no work in Greece",
+    "stay": "Live there",
+    "stayDays": 183
+   }
+  ],
+  "cost": {
+   "inc": 800,
+   "legal": 2200,
+   "office": 1000,
+   "acct": 2000,
+   "pay": 400,
+   "permit": "Residence by investment · 5 years, renewable",
+   "family": "Included",
+   "market": "EU single market"
+  }
+ },
+ {
+  "name": "Montenegro",
+  "route": "Temporary residence for business",
+  "who": "For founders who register and run a company in Montenegro.",
+  "inv": 0,
+  "invNote": "No fixed minimum",
+  "fee": 100,
+  "setup": 1000,
+  "acct": 1000,
+  "time": "About 1 month",
+  "valid": "1 year, renewable",
+  "pr": "After 5 years",
+  "cit": 9,
+  "pit": "15%",
+  "div": 15,
+  "need": [
+   "A registered Montenegrin company",
+   "Proof of funds and address",
+   "Health insurance"
+  ],
+  "pros": [
+   "Low company and personal tax",
+   "Uses the euro",
+   "Adriatic coast"
+  ],
+  "cons": [
+   "Small market",
+   "Outside the EU (candidate country)",
+   "Limited banking options"
+  ],
+  "renew": "Company active",
+  "stay": "Live in Montenegro",
+  "stayDays": 183,
+  "citizen": "After 10 years",
+  "citYears": 10,
+  "dual": "No",
+  "lang": "Montenegrin",
+  "prYears": 5,
+  "english": false,
+  "eu": false,
+  "alts": [
+   {
+    "type": "Real estate",
+    "name": "Residence through property ownership",
+    "inv": 100000,
+    "prYears": 5,
+    "open": true,
+    "note": "Owning a home there; renewed yearly",
+    "stay": "Live there part of the year",
+    "stayDays": 90
+   },
+   {
+    "type": "Remote work",
+    "name": "Digital nomad residence",
+    "inv": 0,
+    "prYears": 99,
+    "open": true,
+    "note": "For people earning from clients abroad",
+    "stay": "Live there",
+    "stayDays": 183
+   }
+  ],
+  "cost": {
+   "inc": 200,
+   "legal": 800,
+   "office": 400,
+   "acct": 1000,
+   "pay": 250,
+   "permit": "Business residence · 1 year, renewable",
+   "family": "Can join you",
+   "market": "Montenegro (EU candidate)"
+  }
+ },
+ {
+  "name": "Malta",
+  "route": "Malta Start-up Residence Programme",
+  "who": "For non-EU founders of innovative start-ups, with family included.",
+  "inv": 25000,
+  "invNote": "About €25,000 investment or funding",
+  "fee": 1000,
+  "setup": 4000,
+  "acct": 3500,
+  "time": "2–4 months",
+  "valid": "3 years, renewable",
+  "pr": "After 5 years",
+  "cit": 35,
+  "pit": "35%",
+  "div": 0,
+  "need": [
+   "Investment or funding of about €25,000",
+   "An innovative business",
+   "Health insurance and address"
+  ],
+  "pros": [
+   "English-speaking",
+   "Tax refunds can cut company tax sharply",
+   "Hub for gaming and fintech"
+  ],
+  "cons": [
+   "35% headline company tax before refunds",
+   "Small home market",
+   "Higher set-up costs"
+  ],
+  "renew": "Company still innovative and active",
+  "stay": "Live in Malta",
+  "stayDays": 183,
+  "citizen": "Discretionary, after 5–7 years",
+  "citYears": 7,
+  "dual": "Yes",
+  "lang": "English or Maltese",
+  "prYears": 5,
+  "english": true,
+  "eu": true,
+  "alts": [
+   {
+    "type": "Real estate",
+    "name": "Permanent Residence Programme",
+    "inv": 150000,
+    "prYears": 0,
+    "open": true,
+    "note": "Property purchase or rent plus a government contribution; permanent from the start",
+    "stay": "No minimum stay",
+    "stayDays": 0
+   },
+   {
+    "type": "Remote work",
+    "name": "Nomad residence permit",
+    "inv": 0,
+    "prYears": 99,
+    "open": true,
+    "note": "For people earning from clients abroad",
+    "stay": "Live there",
+    "stayDays": 183
+   }
+  ],
+  "cost": {
+   "inc": 1000,
+   "legal": 3000,
+   "office": 1500,
+   "acct": 3500,
+   "pay": 400,
+   "permit": "Start-up Residence · 3 years, renewable",
+   "family": "Included",
+   "market": "EU single market"
+  }
+ },
+ {
+  "name": "Cyprus",
+  "route": "Start-up visa scheme",
+  "who": "For non-EU founders who set up an innovative company with its head office in Cyprus.",
+  "inv": 25000,
+  "invNote": "€25,000 starting capital",
+  "fee": 200,
+  "setup": 3000,
+  "acct": 2500,
+  "time": "1–2 months",
+  "valid": "1 year, renewable",
+  "pr": "After 5 years",
+  "cit": 15,
+  "pit": "35%",
+  "div": 0,
+  "need": [
+   "€25,000 starting capital",
+   "An innovative business plan",
+   "Head office in Cyprus"
+  ],
+  "pros": [
+   "15% company tax",
+   "No tax on dividends for non-domiciled residents",
+   "English widely used in business"
+  ],
+  "cons": [
+   "Small home market",
+   "Island logistics",
+   "Limited venture capital"
+  ],
+  "renew": "Company active; head office in Cyprus",
+  "stay": "Live in Cyprus",
+  "stayDays": 183,
+  "citizen": "After 7 years (faster for skilled)",
+  "citYears": 7,
+  "dual": "Yes",
+  "lang": "Greek B1",
+  "prYears": 5,
+  "english": true,
+  "eu": true,
+  "alts": [
+   {
+    "type": "Real estate",
+    "name": "Permanent residence by property",
+    "inv": 300000,
+    "prYears": 0,
+    "open": true,
+    "note": "From €300,000 in new property; permanent from the start",
+    "stay": "A visit every 2 years",
+    "stayDays": 1
+   },
+   {
+    "type": "Remote work",
+    "name": "Digital nomad visa",
+    "inv": 0,
+    "prYears": 99,
+    "open": true,
+    "note": "For people earning from clients abroad",
+    "stay": "Live there",
+    "stayDays": 183
+   }
+  ],
+  "cost": {
+   "inc": 500,
+   "legal": 2500,
+   "office": 1200,
+   "acct": 2500,
+   "pay": 300,
+   "permit": "Start-up visa · 1 year, renewable",
+   "family": "Can join you",
+   "market": "EU single market"
+  }
+ },
+ {
+  "name": "UAE",
+  "route": "Golden Visa for entrepreneurs",
+  "who": "Long-term residence for entrepreneurs who own or found an approved or qualifying project.",
+  "inv": 125000,
+  "invNote": "About €125k project value, or an approval",
+  "fee": 3000,
+  "setup": 10000,
+  "acct": 4000,
+  "time": "2–6 weeks",
+  "valid": "10 years",
+  "pr": "Long-term residence; citizenship rare",
+  "cit": 9,
+  "pit": "0%",
+  "div": 0,
+  "need": [
+   "An approved or qualifying business",
+   "Proof of the project’s value or an endorsement",
+   "A company in a free zone or on the mainland"
+  ],
+  "pros": [
+   "No personal income tax",
+   "Fast set-up",
+   "Ten-year residence without a local sponsor"
+  ],
+  "cons": [
+   "Higher set-up and office costs",
+   "Citizenship rarely available",
+   "9% company tax above a profit threshold"
+  ],
+  "renew": "Keep the qualifying business or investment",
+  "stay": "No minimum stay",
+  "stayDays": 0,
+  "citizen": "Not generally available",
+  "citYears": 99,
+  "dual": "No",
+  "lang": "None",
+  "prYears": 99,
+  "english": true,
+  "eu": false,
+  "alts": [
+   {
+    "type": "Real estate",
+    "name": "Golden Visa through property",
+    "inv": 500000,
+    "prYears": 99,
+    "open": true,
+    "note": "From about €500,000 (AED 2m); 10-year residence",
+    "stay": "No minimum stay",
+    "stayDays": 0
+   },
+   {
+    "type": "Remote work",
+    "name": "Remote work visa",
+    "inv": 0,
+    "prYears": 99,
+    "open": true,
+    "note": "For people earning from employers abroad",
+    "stay": "Live there",
+    "stayDays": 183
+   }
+  ],
+  "cost": {
+   "inc": 4000,
+   "legal": 6000,
+   "office": 5000,
+   "acct": 4000,
+   "pay": 500,
+   "permit": "Golden Visa · 10 years",
+   "family": "Can join you",
+   "market": "Gulf, Africa, South Asia"
+  }
+ },
+ {
+  "name": "Singapore",
+  "route": "EntrePass",
+  "who": "For founders starting a venture-backed or innovative business in Singapore.",
+  "inv": 0,
+  "invNote": "Funding or innovation criteria",
+  "fee": 200,
+  "setup": 3000,
+  "acct": 3000,
+  "time": "About 8 weeks",
+  "valid": "1 year, then 2",
+  "pr": "Case by case",
+  "cit": 17,
+  "pit": "24%",
+  "div": 0,
+  "need": [
+   "A registered Singapore company",
+   "Evidence of funding, innovation or expertise",
+   "A business plan"
+  ],
+  "pros": [
+   "Hub for Asia-Pacific",
+   "Low tax and no dividend tax",
+   "Efficient government"
+  ],
+  "cons": [
+   "High living and office costs",
+   "Renewal needs business targets",
+   "Permanent residence not guaranteed"
+  ],
+  "renew": "Business meets spending and hiring targets",
+  "stay": "Live in Singapore",
+  "stayDays": 183,
+  "citizen": "Case by case",
+  "citYears": 99,
+  "dual": "No",
+  "lang": "None",
+  "prYears": 8,
+  "english": true,
+  "eu": false,
+  "alts": [
+   {
+    "type": "Investment",
+    "name": "Global Investor Programme",
+    "inv": 7000000,
+    "prYears": 2,
+    "open": true,
+    "note": "From about €7m (S$10m)",
+    "stay": "Live there",
+    "stayDays": 183
+   }
+  ],
+  "cost": {
+   "inc": 300,
+   "legal": 2700,
+   "office": 2400,
+   "acct": 3000,
+   "pay": 500,
+   "permit": "EntrePass · 1 year, then 2",
+   "family": "Can join with passes",
+   "market": "Asia-Pacific"
+  }
+ },
+ {
+  "name": "Canada",
+  "route": "Start-up Visa Program",
+  "who": "Permanent residence for founders backed by a designated venture fund, angel group or incubator.",
+  "inv": 50000,
+  "invNote": "From about €50k by a designated investor",
+  "fee": 1300,
+  "setup": 2000,
+  "acct": 3000,
+  "time": "Often over a year",
+  "valid": "Permanent residence",
+  "pr": "From the start",
+  "cit": 26.5,
+  "pit": "53%",
+  "div": 39,
+  "need": [
+   "Support from a designated organisation",
+   "Qualifying ownership in the company",
+   "Language and settlement-funds requirements"
+  ],
+  "pros": [
+   "Permanent residence for the whole family",
+   "Access to the North American market",
+   "Strong universities and talent"
+  ],
+  "cons": [
+   "Long processing times",
+   "High personal tax",
+   "Needs backing from a designated organisation"
+  ],
+  "renew": "Permanent residence: no business test after landing",
+  "stay": "2 years in Canada in every 5",
+  "stayDays": 146,
+  "citizen": "After 3 years",
+  "citYears": 3,
+  "dual": "Yes",
+  "lang": "English or French CLB 4",
+  "prYears": 0,
+  "english": true,
+  "eu": false,
+  "alts": [
+   {
+    "type": "Talent",
+    "name": "Express Entry",
+    "inv": 0,
+    "prYears": 0,
+    "open": true,
+    "note": "Skilled workers, points-based; permanent from the start",
+    "stay": "Live there",
+    "stayDays": 183
+   }
+  ],
+  "cost": {
+   "inc": 300,
+   "legal": 1700,
+   "office": 1200,
+   "acct": 3000,
+   "pay": 400,
+   "permit": "Start-up Visa · permanent residence",
+   "family": "Included",
+   "market": "North America"
+  }
+ },
+ {
+  "name": "Chile",
+  "route": "Start-Up Chile and visa support",
+  "who": "A government accelerator for founders building from Chile, with support for the residence process.",
+  "inv": 0,
+  "invNote": "Equity-free funding for selected teams",
+  "fee": 200,
+  "setup": 1500,
+  "acct": 1500,
+  "time": "1–3 months",
+  "valid": "1–2 years",
+  "pr": "After 2 years",
+  "cit": 27,
+  "pit": "40%",
+  "div": 10,
+  "need": [
+   "Selection into the programme",
+   "A scalable business",
+   "A plan to operate from Chile"
+  ],
+  "pros": [
+   "Equity-free funding for selected teams",
+   "Base for Latin American expansion",
+   "Low set-up costs"
+  ],
+  "cons": [
+   "Smaller domestic market",
+   "High company tax rate",
+   "Distance from Europe and the US"
+  ],
+  "renew": "Programme and business still active",
+  "stay": "Under 180 days a year abroad",
+  "stayDays": 183,
+  "citizen": "After 5 years",
+  "citYears": 5,
+  "dual": "Yes",
+  "lang": "None",
+  "prYears": 2,
+  "english": false,
+  "eu": false,
+  "alts": [
+   {
+    "type": "Investment",
+    "name": "Temporary residence for investors",
+    "inv": 0,
+    "prYears": 2,
+    "open": true,
+    "note": "Investment in a Chilean business",
+    "stay": "Live mainly there",
+    "stayDays": 183
+   }
+  ],
+  "cost": {
+   "inc": 200,
+   "legal": 1300,
+   "office": 800,
+   "acct": 1500,
+   "pay": 300,
+   "permit": "Residence with Start-Up Chile · 1–2 years",
+   "family": "Can join you",
+   "market": "Latin America"
+  }
+ }
+];

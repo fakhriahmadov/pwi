@@ -5,7 +5,7 @@ import { overLimit, clientIp } from "@/lib/accounts";
 import { notifyTeam } from "@/lib/registrations";
 
 const schema = z.object({
-  topic: z.enum(["general", "partner", "press", "speak", "data", "report"]),
+  topic: z.enum(["general", "partner", "press", "speak", "data", "report", "founder"]),
   name: z.string().min(1, "is required").max(120),
   email: z.email("must be a valid email address"),
   company: z.string().max(160).optional(),
@@ -13,7 +13,7 @@ const schema = z.object({
   message: z.string().max(5000).optional(),
 });
 
-const LABEL: Record<string, string> = { general: "General enquiry", partner: "Partnership enquiry", press: "Press enquiry", speak: "Speaker proposal", data: "Data request", report: "Report download" };
+const LABEL: Record<string, string> = { general: "General enquiry", partner: "Partnership enquiry", press: "Press enquiry", speak: "Speaker proposal", data: "Data request", report: "Report download", founder: "Founder hub profile" };
 
 export async function POST(req: Request) {
   if (rateLimited(req)) return fail("Too many messages. Please wait a minute and try again.", 429);

@@ -88,3 +88,16 @@
   .pi-ins .art-row .art-cover.art-m{display:flex}
   .pi-ins .art-row .art-x.art-m{display:block}
 }
+
+/* Lists (Unicorns, Rich lists) */
+.lists-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:16px}
+.list-card{background:var(--sand);color:var(--ink);padding:clamp(24px,3vw,36px);display:flex;flex-direction:column;gap:14px;text-decoration:none;min-height:220px;box-sizing:border-box;transition:transform .2s ease}
+.list-card:hover{transform:translateY(-3px);color:var(--ink)}
+.list-card-dark{background:var(--ink);color:var(--paper)}
+.list-card-dark:hover{color:var(--paper)}
+.list-k{font-size:11px;font-weight:500;letter-spacing:.32em;text-transform:uppercase;color:var(--red)}
+.list-card-dark .list-k,.list-card-dark .dot{color:var(--red-dark)}
+.list-t{font-family:var(--font-display);font-size:clamp(30px,4vw,44px);font-weight:400;line-height:1;letter-spacing:-.03em}
+.list-x{font-size:14px;color:var(--ink-body);max-width:42ch}
+.list-card-dark .list-x{color:var(--stone)}
+.list-go{margin-top:auto;font-size:13px;font-weight:600}

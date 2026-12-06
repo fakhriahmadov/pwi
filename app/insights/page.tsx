@@ -133,6 +133,16 @@ export default async function Insights() {
             </section>
           )}
 
+          <section aria-labelledby="lists-h">
+            <div style={{ display: "flex", flexDirection: "column", gap: 24 }}>
+              <div style={{ display: "flex", flexDirection: "column", gap: 10 }}><span style={{ fontSize: 12, fontWeight: 500, letterSpacing: ".14em", textTransform: "uppercase", color: "var(--red)" }}>Lists</span><h2 id="lists-h" style={{ margin: 0, fontFamily: "var(--font-display)", fontWeight: 400, fontSize: "clamp(28px, 6vw, 56px)", lineHeight: 1, letterSpacing: "-.035em" }}>Rankings</h2></div>
+              <div className="lists-grid">
+                <Link href="/insights/unicorns" className="list-card list-card-dark"><span className="list-k">Companies</span><span className="list-t">Unicorns<span className="dot">.</span></span><span className="list-x">Private companies valued at $1bn or more, by region and sector.</span><span className="list-go">See the list →</span></Link>
+                <Link href="/insights/rich-lists/latin-america" className="list-card"><span className="list-k">Fortunes</span><span className="list-t">Rich lists: Latin America<span className="dot">.</span></span><span className="list-x">The largest fortunes in Brazil, Mexico, Chile, Colombia, Argentina and Peru.</span><span className="list-go">See the lists →</span></Link>
+              </div>
+            </div>
+          </section>
+
           <section>
             <details className="method">
               <summary className="m-sum" style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 16, cursor: "pointer", listStyle: "none", minHeight: 56, borderTop: "1px solid var(--ink)", borderBottom: "1px solid var(--line)", padding: "12px 0" }}>
