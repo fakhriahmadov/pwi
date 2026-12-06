@@ -1010,19 +1010,19 @@ export const countries: Country[] = [
   "who": "For founders whose business plan is approved by an expert panel.",
   "inv": 0,
   "invNote": "No fixed minimum; expert panel approval",
-  "fee": 300,
+  "fee": 410,
   "setup": 2000,
   "acct": 3000,
-  "time": "2–4 months",
+  "time": "About 2 months after panel approval",
   "valid": "2 years, then 3",
-  "pr": "After 8 years",
+  "pr": "After 8 years (4 with extra conditions)",
   "cit": 22,
   "pit": "56%",
   "div": 42,
   "need": [
    "Business plan approved by the expert panel",
    "An innovative, scalable idea",
-   "Means to support yourself"
+   "About DKK 153,000 of personal funds if you come alone (2026)"
   ],
   "pros": [
    "One of the easiest places to do business",
@@ -1040,11 +1040,22 @@ export const countries: Country[] = [
   "citizen": "After 9 years",
   "citYears": 9,
   "dual": "Yes",
-  "lang": "Danish test",
+  "lang": "Danish B2 (Prøve i Dansk 3) and a citizenship test",
   "prYears": 8,
   "english": true,
   "eu": true,
-  "alts": [],
+  "alts": [
+   {
+    "type": "Talent",
+    "name": "Pay Limit scheme",
+    "inv": 0,
+    "prYears": 8,
+    "open": true,
+    "note": "Job offer with a high salary, set each year",
+    "stay": "Live there",
+    "stayDays": 183
+   }
+  ],
   "cost": {
    "inc": 100,
    "legal": 1900,
@@ -1062,7 +1073,7 @@ export const countries: Country[] = [
   "who": "For founders who own at least half of a Swedish business and can support themselves.",
   "inv": 20000,
   "invNote": "About €20,000 own capital plus living funds",
-  "fee": 200,
+  "fee": 180,
   "setup": 2500,
   "acct": 3000,
   "time": "6–12 months",
@@ -1084,20 +1095,41 @@ export const countries: Country[] = [
   "cons": [
    "Long processing times",
    "High personal tax",
-   "High living costs"
+   "Citizenship now takes 8 years"
   ],
   "renew": "Business profitable; you support yourself",
   "stay": "Live in Sweden",
   "stayDays": 183,
-  "citizen": "After 5 years",
-  "citYears": 5,
+  "citizen": "After 8 years (since June 2026)",
+  "citYears": 8,
   "dual": "Yes",
-  "lang": "None today (planned)",
+  "lang": "Civics test from August 2026; Swedish test from 2027 at the earliest",
   "prYears": 4,
   "english": true,
   "eu": true,
   "routeType": "Self-employed",
-  "alts": [],
+  "alts": [
+   {
+    "type": "Talent",
+    "name": "EU Blue Card",
+    "inv": 0,
+    "prYears": 4,
+    "open": true,
+    "note": "Job offer paying at least SEK 53,625 a month",
+    "stay": "Live there",
+    "stayDays": 183
+   },
+   {
+    "type": "Talent",
+    "name": "Work permit",
+    "inv": 0,
+    "prYears": 4,
+    "open": true,
+    "note": "Job offer paying at least 90% of the median salary (about SEK 34,500 a month)",
+    "stay": "Live there",
+    "stayDays": 183
+   }
+  ],
   "cost": {
    "inc": 200,
    "legal": 2300,
@@ -1112,7 +1144,7 @@ export const countries: Country[] = [
  {
   "name": "Norway",
   "route": "Residence for the self-employed",
-  "who": "For founders whose business can pay them a set minimum income in Norway.",
+  "who": "For skilled founders running a sole proprietorship that can pay them a set minimum income.",
   "inv": 0,
   "invNote": "Income at a set minimum",
   "fee": 600,
@@ -1125,8 +1157,8 @@ export const countries: Country[] = [
   "pit": "47%",
   "div": 37.8,
   "need": [
-   "A business that pays a set minimum income",
-   "Relevant education or experience",
+   "A sole proprietorship (not a limited company) with a set minimum profit",
+   "Skilled-worker qualifications (education or long experience)",
    "Business plan and budget"
   ],
   "pros": [
@@ -1136,7 +1168,7 @@ export const countries: Country[] = [
   ],
   "cons": [
    "Very high costs",
-   "Strict income test",
+   "Strict income test; no other work allowed, remote work included",
    "Outside the EU (EEA member)"
   ],
   "renew": "Business earns the required income",
@@ -1150,7 +1182,18 @@ export const countries: Country[] = [
   "english": true,
   "eu": true,
   "routeType": "Self-employed",
-  "alts": [],
+  "alts": [
+   {
+    "type": "Talent",
+    "name": "Skilled worker permit",
+    "inv": 0,
+    "prYears": 3,
+    "open": true,
+    "note": "Job offer for a skilled role at Norwegian pay levels",
+    "stay": "Live there",
+    "stayDays": 183
+   }
+  ],
   "cost": {
    "inc": 500,
    "legal": 2000,
