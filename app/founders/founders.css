@@ -116,3 +116,10 @@ textarea.fh-inp{min-height:88px;resize:vertical}
 .fh-panel .fh-lbl,.fh-panel .fh-note{color:var(--ink-muted)}
 
 .fh-hint{font-size:13px;line-height:1.45;color:var(--ink-muted);margin-top:-4px}
+
+/* at a glance: one stat per row so labels and numbers never clip */
+.cg-gcol{grid-template-columns:1fr}
+.cg-stat{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;column-gap:10px;row-gap:4px}
+.cg-stat>.cg-sl{grid-column:1/-1;overflow-wrap:anywhere}
+.cg-stat>.cg-sv{white-space:nowrap}
+.cg-stat .cg-tag{margin-top:0}
