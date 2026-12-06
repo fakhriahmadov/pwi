@@ -36,7 +36,7 @@ export function MoveTools({ countries: C, reviewed, weights, cfg }: { countries:
   const why = (r: (typeof ranked)[number]) => [r.inv ? `Needs ${eurK(r.inv)}${r.ok ? "" : " — over your budget"}` : "No investment needed", r.pr >= 99 ? "no permanent residence path" : r.pr === 0 ? "permanent from the start" : `permanent residence after ${r.pr} years`, `stay: ${(r.stayText.charAt(0).toLowerCase() + r.stayText.slice(1))}`, `citizenship ${r.cit >= 99 ? "not generally available" : `after ${r.cit} years`}`, `company tax ${r.x.cit}%`].join(" · ");
   const best = bestPerCountry(ranked);
   const types: Record<string, typeof ranked> = {};
-  ranked.forEach((r) => { (types[r.type] = types[r.type] || []).push(r); });
+  ranked.forEach((r) => { const l = (types[r.type] = types[r.type] || []); if (!l.some((o) => o.country === r.country)) l.push(r); });
 
   // ---- Compare ----
   const sel = cmp.map((n) => C.find((y) => y.name === n) || C[0]);
