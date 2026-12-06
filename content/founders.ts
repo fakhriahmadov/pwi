@@ -289,20 +289,20 @@ export const countries: Country[] = [
   "route": "Start-up Entrepreneur Programme",
   "who": "For founders of innovative, high-potential companies with funding behind them.",
   "inv": 50000,
-  "invNote": "€50,000 in funding",
+  "invNote": "€50,000 in funding (€30,000 for each extra co-founder)",
   "fee": 300,
   "setup": 2500,
   "acct": 3000,
-  "time": "3–4 months",
-  "valid": "2 years, then 3",
+  "time": "3–6 months",
+  "valid": "2 years (Stamp 4), then 3",
   "pr": "After 5 years",
   "cit": 12.5,
   "pit": "40%",
-  "div": 40,
+  "div": 52,
   "need": [
-   "€50,000 in funding (from any source)",
-   "An innovative, scalable business",
-   "Plan to create jobs in Ireland"
+   "€50,000 in funding from any source (€30,000 for each extra co-founder)",
+   "An innovative business able to reach about 10 jobs and €1 million in sales within 3–4 years",
+   "Apply from outside Ireland"
   ],
   "pros": [
    "12.5% company tax",
@@ -310,14 +310,14 @@ export const countries: Country[] = [
    "European base of many tech firms"
   ],
   "cons": [
-   "Dividends taxed at high personal rates",
+   "Dividends taxed at about 52% (income tax, USC and social insurance)",
    "Very expensive housing",
-   "Funding requirement up front"
+   "Funding and job targets up front"
   ],
   "renew": "Business plan targets met; jobs created",
   "stay": "Live in Ireland",
   "stayDays": 183,
-  "citizen": "After 5 years",
+  "citizen": "After 5 years (in the last 9)",
   "citYears": 5,
   "dual": "Yes",
   "lang": "No language test",
@@ -329,9 +329,19 @@ export const countries: Country[] = [
     "type": "Talent",
     "name": "Critical Skills permit",
     "inv": 0,
-    "prYears": 2,
+    "prYears": 5,
     "open": true,
-    "note": "Job offer in a listed role",
+    "note": "Job offer in a listed role; you can move to Stamp 4 (no work permit needed) after 2 years",
+    "stay": "Live there",
+    "stayDays": 183
+   },
+   {
+    "type": "Passive income",
+    "name": "Stamp 0 (independent means)",
+    "inv": 0,
+    "prYears": 99,
+    "open": true,
+    "note": "Income of at least €50,000 a year per person, plus savings for emergencies; no work and no public services",
     "stay": "Live there",
     "stayDays": 183
    },
@@ -341,9 +351,9 @@ export const countries: Country[] = [
     "inv": 1000000,
     "prYears": 5,
     "open": false,
-    "note": "Closed in 2023",
-    "stay": "Check the route",
-    "stayDays": 183
+    "note": "Closed to new applicants in February 2023",
+    "stay": "No minimum stay",
+    "stayDays": 0
    }
   ],
   "cost": {
@@ -363,15 +373,15 @@ export const countries: Country[] = [
   "who": "For founders of innovative companies working with an approved Dutch facilitator.",
   "inv": 0,
   "invNote": "No fixed minimum; approved facilitator",
-  "fee": 380,
+  "fee": 423,
   "setup": 3000,
   "acct": 3000,
-  "time": "2–3 months",
+  "time": "Up to 90 days",
   "valid": "1 year, then self-employed permit",
   "pr": "After 5 years",
   "cit": 25.8,
   "pit": "49.5%",
-  "div": 26,
+  "div": 31,
   "need": [
    "A mentor agreement with an approved facilitator",
    "An innovative product or service",
@@ -379,18 +389,18 @@ export const countries: Country[] = [
   ],
   "pros": [
    "English is the business language",
-   "Gateway to European logistics and markets",
+   "Company tax 19% on the first €200,000 of profit",
    "Active investor scene in Amsterdam"
   ],
   "cons": [
    "Housing shortage and high rents",
    "First permit lasts only one year",
-   "High personal tax"
+   "High personal tax (49.5%) and dividend tax up to 31%"
   ],
   "renew": "Facilitator agreement, then points test as self-employed",
   "stay": "Main residence in the Netherlands",
   "stayDays": 183,
-  "citizen": "After 5 years",
+  "citizen": "After 5 years (plans to extend this are under discussion)",
   "citYears": 5,
   "dual": "Limited",
   "lang": "Dutch A2 civic integration",
@@ -405,6 +415,16 @@ export const countries: Country[] = [
     "prYears": 5,
     "open": true,
     "note": "Points-based; separate DAFT route for US citizens",
+    "stay": "Live there",
+    "stayDays": 183
+   },
+   {
+    "type": "Talent",
+    "name": "Highly skilled migrant permit",
+    "inv": 0,
+    "prYears": 5,
+    "open": true,
+    "note": "Job offer from a recognised sponsor above a salary threshold; the 30% tax ruling may apply",
     "stay": "Live there",
     "stayDays": 183
    }
@@ -425,35 +445,35 @@ export const countries: Country[] = [
   "route": "Professional card for the self-employed",
   "who": "For non-EU founders whose business adds economic value in Belgium.",
   "inv": 0,
-  "invNote": "No fixed minimum; business must add value",
-  "fee": 200,
+  "invNote": "No fixed minimum; the business must add economic value",
+  "fee": 320,
   "setup": 3000,
   "acct": 3500,
-  "time": "3–6 months",
-  "valid": "1–5 years",
+  "time": "2–4 months",
+  "valid": "Usually 2 years in Flanders, up to 5 in Brussels; renewable",
   "pr": "After 5 years",
   "cit": 25,
   "pit": "50%",
   "div": 30,
   "need": [
-   "A professional card from the region",
-   "A business plan showing economic value",
-   "Clean record and health insurance"
+   "A professional card from the region (Flanders, Brussels or Wallonia)",
+   "A business plan showing economic value for Belgium",
+   "Clean record, health insurance and enough money to live on"
   ],
   "pros": [
-   "EU capital with institutions and HQs",
-   "Central location",
-   "Multilingual talent"
+   "EU capital with institutions and headquarters",
+   "20% company tax on the first €100,000 for small companies",
+   "Dividend tax can drop to 15% for small companies (VVPRbis)"
   ],
   "cons": [
-   "Very high personal tax",
+   "Very high personal tax (50%)",
    "Slow professional-card process",
    "Rules differ by region"
   ],
   "renew": "Business still meets the professional-card conditions",
   "stay": "Main residence in Belgium",
   "stayDays": 183,
-  "citizen": "After 5 years",
+  "citizen": "After 5 years, with a language, integration and work requirement",
   "citYears": 5,
   "dual": "Yes",
   "lang": "Dutch, French or German A2",
@@ -461,14 +481,25 @@ export const countries: Country[] = [
   "english": true,
   "eu": true,
   "routeType": "Self-employed",
-  "alts": [],
+  "alts": [
+   {
+    "type": "Talent",
+    "name": "EU Blue Card",
+    "inv": 0,
+    "prYears": 5,
+    "open": true,
+    "note": "Job offer for a highly qualified role above a salary threshold",
+    "stay": "Live there",
+    "stayDays": 183
+   }
+  ],
   "cost": {
    "inc": 1000,
    "legal": 2000,
    "office": 1500,
    "acct": 3500,
    "pay": 500,
-   "permit": "Professional card · 1–5 years",
+   "permit": "Professional card · €140 to apply, plus €90 for each year of validity",
    "family": "Can join you",
    "market": "EU single market"
   }
