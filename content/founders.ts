@@ -516,9 +516,9 @@ export const countries: Country[] = [
   "time": "2–4 months",
   "valid": "3 years",
   "pr": "After 5 years",
-  "cit": 24.9,
+  "cit": 23.9,
   "pit": "42%",
-  "div": 21,
+  "div": 23,
   "need": [
    "A business licence",
    "Share capital and a business plan",
@@ -540,12 +540,33 @@ export const countries: Country[] = [
   "citizen": "After 5 years",
   "citYears": 5,
   "dual": "Yes",
-  "lang": "Luxembourgish test",
+  "lang": "Luxembourgish test (speaking A2, listening B1) and a civics course",
   "prYears": 5,
   "english": true,
   "eu": true,
   "routeType": "Self-employed",
-  "alts": [],
+  "alts": [
+   {
+    "type": "Talent",
+    "name": "EU Blue Card",
+    "inv": 0,
+    "prYears": 5,
+    "open": true,
+    "note": "Job offer for a skilled role above a salary threshold",
+    "stay": "Live there",
+    "stayDays": 183
+   },
+   {
+    "type": "Investment",
+    "name": "Residence permit for investors",
+    "inv": 500000,
+    "prYears": 5,
+    "open": false,
+    "note": "Closed to new applications and renewals from 5 December 2026",
+    "stay": "Live there",
+    "stayDays": 183
+   }
+  ],
   "cost": {
    "inc": 1500,
    "legal": 2500,
@@ -584,13 +605,13 @@ export const countries: Country[] = [
   ],
   "cons": [
    "Administration largely in German",
-   "High company tax",
+   "High company tax (about 30%), cut step by step from 2028",
    "Slow appointments at immigration offices"
   ],
   "renew": "Business successful; income covers your living",
   "stay": "Absences over 6 months can end the permit",
   "stayDays": 183,
-  "citizen": "After 5 years",
+  "citizen": "After 5 years (3-year fast track ended in 2025)",
   "citYears": 5,
   "dual": "Yes",
   "lang": "German B1",
@@ -615,7 +636,7 @@ export const countries: Country[] = [
     "inv": 0,
     "prYears": 2,
     "open": true,
-    "note": "Job offer above a salary threshold",
+    "note": "Job offer paying at least €50,700 a year (2026; €45,934 in shortage jobs)",
     "stay": "Live there",
     "stayDays": 183
    },
@@ -625,7 +646,7 @@ export const countries: Country[] = [
     "inv": 0,
     "prYears": 5,
     "open": true,
-    "note": "Points-based visa to look for work",
+    "note": "Points-based visa to look for work for up to a year, with part-time work allowed",
     "stay": "Live there",
     "stayDays": 183
    }
@@ -643,10 +664,10 @@ export const countries: Country[] = [
  },
  {
   "name": "France",
-  "route": "French Tech Visa (Talent passport)",
-  "who": "For founders backed by a recognised French incubator or with a qualifying investment in France.",
+  "route": "French Tech Visa (Talent permit)",
+  "who": "For founders whose project a recognised French incubator or public body confirms as innovative.",
   "inv": 0,
-  "invNote": "No fixed minimum with a recognised incubator",
+  "invNote": "No fixed minimum once your project is recognised as innovative",
   "fee": 225,
   "setup": 3000,
   "acct": 3500,
@@ -655,11 +676,11 @@ export const countries: Country[] = [
   "pr": "After 5 years",
   "cit": 25,
   "pit": "45%",
-  "div": 30,
+  "div": 31,
   "need": [
-   "Support from a recognised incubator or €30,000 investment",
-   "A real and serious business project",
-   "Means of living"
+   "Recognition that your project is innovative (incubator or public body)",
+   "Means of at least the minimum wage (about €21,900 a year)",
+   "A real and serious business project"
   ],
   "pros": [
    "Family included in the permit",
@@ -677,11 +698,21 @@ export const countries: Country[] = [
   "citizen": "After 5 years",
   "citYears": 5,
   "dual": "Yes",
-  "lang": "French test for citizenship",
+  "lang": "French B2 and a civic exam for citizenship",
   "prYears": 5,
   "english": false,
   "eu": true,
   "alts": [
+   {
+    "type": "Startup",
+    "name": "Talent permit — business creator",
+    "inv": 30000,
+    "prYears": 5,
+    "open": true,
+    "note": "€30,000 into your business, plus a master’s degree or 5 years’ experience",
+    "stay": "Main residence in France",
+    "stayDays": 183
+   },
    {
     "type": "Self-employed",
     "name": "Residence permit for entrepreneurs and liberal professions",
@@ -694,12 +725,22 @@ export const countries: Country[] = [
    },
    {
     "type": "Investment",
-    "name": "Talent passport — investor",
+    "name": "Talent permit — investor",
     "inv": 300000,
     "prYears": 5,
     "open": true,
     "note": "€300,000 into a French company",
     "stay": "Main residence in France",
+    "stayDays": 183
+   },
+   {
+    "type": "Talent",
+    "name": "Talent permit — EU Blue Card",
+    "inv": 0,
+    "prYears": 5,
+    "open": true,
+    "note": "Job offer for a skilled role above a salary threshold",
+    "stay": "Live there",
     "stayDays": 183
    }
   ],
