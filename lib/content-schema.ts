@@ -128,7 +128,7 @@ export const PAGES: PageDef[] = [
       { key: "showPress", label: "Press block (press email)", type: "select", options: [{ value: "no", label: "Hidden" }, { value: "yes", label: "Shown" }] },
       { key: "showOffice", label: "Office block (address)", type: "select", options: [{ value: "no", label: "Hidden" }, { value: "yes", label: "Shown" }] },
     ] }],
-    defaults: { lead: "Partnerships, press, speaking and research requests — tell us what you have in mind.", showPress: "no", showOffice: "no", partnerTitle: "Partner a Future. Summit", partnerText: "Brand presence, hosted tables and conversations at our summits. Choose “Partnership & sponsorship” in the form." },
+    defaults: { lead: "Introductions, partnerships, press, speaking and research — tell us what you have in mind.", showPress: "no", showOffice: "no", partnerTitle: "Partner a Future. Summit", partnerText: "Brand presence, hosted tables and conversations at our summits. Choose “Partnership & sponsorship” in the form." },
   },
   {
     key: "footer", label: "Footer", group: "Site", description: "The short description under the logo in the footer.",

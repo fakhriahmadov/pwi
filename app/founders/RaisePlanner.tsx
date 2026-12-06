@@ -45,7 +45,7 @@ export function RaisePlanner({ cfg }: { cfg: CalcSettings }) {
       <div className="fh-wrap" style={{ paddingTop: 0 }}>
         <NextStep
           title="Raising this round?"
-          text="Tell us about your company and we introduce you to investors in the institute’s network. These numbers go with your message, and you can edit everything before sending."
+          text="Tell us about your company and we’ll introduce you to investors in the institute’s network. These numbers go with your message, and you can edit everything before sending."
           primary={<a className="fh-btn" href={contactHref({ topic: "invest", subject: "Introductions to investors", message: ["Hello,", "I’m planning a funding round and would like introductions to investors.", [`Amount to raise: ${eurK(raise)} (${eurK(burn)} a month for ${months} months)`, `Company worth today (pre-money): ${eurK(pre)}`, `Founders own today: ${own}% — after the round: ${pct(f)}`, `Shares set aside for staff: ${pool}%`].join("\n"), "Company: \nWebsite: \nStage: \nAnything else: "].join("\n\n") })}>Talk to us about investors →</a>}
           secondary={{ href: "#start", label: "Add your company" }}
         />
