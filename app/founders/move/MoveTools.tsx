@@ -14,8 +14,8 @@ const ROWS: [string, (x: Country) => string][] = [["Investment", (x) => x.invNot
 const GROUPS: [string, string[]][] = [["The route", ["Investment", "Gov. fee per person", "Processing", "Valid for", "Real estate or investment route"]], ["Staying", ["Permanent residence", "Renewal needs", "Minimum stay"]], ["Citizenship", ["Citizenship", "Dual citizenship", "Language test"]], ["Tax", ["Company tax", "Top personal tax", "Dividend tax"]]];
 const BEST: Record<string, (x: Country) => number> = { "Gov. fee per person": (x) => x.fee, "Company tax": (x) => x.cit, "Top personal tax": pitN, "Dividend tax": (x) => x.div };
 
-function Slider({ id, label, value, min, max, step, show, set }: { id: string; label: string; value: number; min: number; max: number; step: number; show: string; set: (n: number) => void }) {
-  return <div className="fh-sl"><div className="fh-sl-top"><label className="fh-lbl" htmlFor={id}>{label}</label><span className="fh-sl-v">{show}</span></div><input id={id} type="range" min={min} max={max} step={step} value={value} onChange={(e) => set(+e.target.value)} /></div>;
+function Slider({ id, label, value, min, max, step, show, set, hint }: { id: string; label: string; value: number; min: number; max: number; step: number; show: string; set: (n: number) => void; hint?: string }) {
+  return <div className="fh-sl"><div className="fh-sl-top"><label className="fh-lbl" htmlFor={id}>{label}</label><span className="fh-sl-v">{show}</span></div>{hint && <span className="fh-hint">{hint}</span>}<input id={id} type="range" min={min} max={max} step={step} value={value} onChange={(e) => set(+e.target.value)} /></div>;
 }
 
 function Opt({ v, cur, set, label }: { v: string; cur: string; set: (s: string) => void; label: string }) {
@@ -59,7 +59,7 @@ export function MoveTools({ countries: C, reviewed }: { countries: Country[]; re
   const isBest = (f: (x: Country) => number, k: number) => { const vals = sel.map(f), min = Math.min(...vals); return !vals.every((v) => v === min) && vals[k] === min; };
 
   // ---- Relocation cost ----
-  const lines: [string, number][] = [["Government fees", c.fee * people], ["Company set-up and legal", c.setup], ["Accounting, first year", c.acct], ["Living costs", live * runway]];
+  const lines: [string, number][] = [[`Residence permits (${people} ${people === 1 ? "person" : "people"})`, c.fee * people], ["Company set-up and lawyers", c.setup], ["Accounting for the first year", c.acct], [`Living costs for ${runway} months`, live * runway]];
   const tot = lines.reduce((a, l) => a + l[1], 0), mx = Math.max(...lines.map((l) => l[1]));
 
   // ---- What you keep ----
@@ -160,16 +160,16 @@ export function MoveTools({ countries: C, reviewed }: { countries: Country[]; re
       <section id="cost" className="fh-sand">
         <div className="fh-wrap row" style={{ paddingTop: "clamp(48px, 6vw, 88px)", paddingBottom: "clamp(48px, 6vw, 88px)", ["--g" as string]: "32px clamp(32px, 5vw, 72px)", alignItems: "flex-start" }}>
           <div className="stack min0" style={{ flex: "1 1 360px", ["--g" as string]: "22px" }}>
-            <div className="stack" style={{ ["--g" as string]: "10px" }}><span className="fh-k">Calculator</span><h2 className="fh-h2">What the move costs<span className="dot">.</span></h2><p style={{ margin: 0, color: "var(--ink-body)" }}>First-year estimate for {c.name}.</p></div>
+            <div className="stack" style={{ ["--g" as string]: "10px" }}><span className="fh-k">Calculator</span><h2 className="fh-h2">What the move costs<span className="dot">.</span></h2><p style={{ margin: 0, color: "var(--ink-body)" }}>How much money you need for your first year in {c.name}: permits, setting up the company, accounting, and your living costs until the company can pay you a salary. Pick a country, then answer three questions.</p></div>
             <div role="group" aria-label="Country" className="row" style={{ ["--g" as string]: "6px" }}>{C.map((x, k) => <button key={x.name} type="button" className="fh-cbtn light" aria-pressed={k === i} onClick={() => setI(k)}>{x.name}</button>)}</div>
-            <Slider id="mv-people" label="People moving" value={people} min={1} max={6} step={1} show={String(people)} set={setPeople} />
-            <Slider id="mv-live" label="Living costs per month" value={live} min={1500} max={15000} step={500} show={eur(live)} set={setLive} />
-            <Slider id="mv-run" label="Months until the company pays you" value={runway} min={3} max={24} step={1} show={String(runway)} set={setRunway} />
+            <Slider id="mv-people" label="How many people are moving?" hint="You, plus a partner or children. Each person needs a residence permit." value={people} min={1} max={6} step={1} show={`${people} ${people === 1 ? "person" : "people"}`} set={setPeople} />
+            <Slider id="mv-live" label="Your household’s living costs" hint="Rent, food, schools and transport for everyone moving." value={live} min={1500} max={15000} step={500} show={`${eur(live)} a month`} set={setLive} />
+            <Slider id="mv-run" label="Months before you take a salary" hint="How long you will live on savings while the company gets going. We add your living costs for these months." value={runway} min={3} max={24} step={1} show={`${runway} months`} set={setRunway} />
           </div>
           <div className="fh-panel min0" style={{ flex: "999 1 520px" }}>
-            <div className="stack" style={{ ["--g" as string]: "4px" }}><span className="fh-lbl">Estimated first year · {c.name}</span><span className="fh-big">{eur(tot)}</span><span style={{ fontSize: 14, color: "var(--ink-muted)" }}>{c.inv ? `plus ${eur(c.inv)} invested in your company · ` : ""}{people} {people === 1 ? "person" : "people"}, {runway} months</span></div>
-            <div>{lines.map(([l, v]) => <div key={l} className="mv-bar-row"><span style={{ fontSize: 14 }}>{l}</span><span style={{ height: 12, background: "var(--sand)" }}><span style={{ display: "block", height: 12, width: `${Math.max(1, (v / mx) * 100)}%`, background: l === "Living costs" ? "#B5B0A8" : "var(--ink)" }} /></span><span style={{ textAlign: "right", fontVariantNumeric: "tabular-nums", fontWeight: 500 }}>{eur(v)}</span></div>)}</div>
-            <p className="fh-note">Government fees for each person, company set-up and legal help, a year of accounting, and living costs until the company pays you. The investment is money that goes into your company, not a cost — shown separately.</p>
+            <div className="stack" style={{ ["--g" as string]: "4px" }}><span className="fh-lbl">Money you need for year one · {c.name}</span><span className="fh-big">{eur(tot)}</span><span style={{ fontSize: 14, color: "var(--ink-muted)" }}>Money to have ready before the company pays you{c.inv ? ` — plus ${eur(c.inv)} that you invest in your company` : ""}</span></div>
+            <div>{lines.map(([l, v]) => <div key={l} className="mv-bar-row"><span style={{ fontSize: 14 }}>{l}</span><span style={{ height: 12, background: "var(--sand)" }}><span style={{ display: "block", height: 12, width: `${Math.max(1, (v / mx) * 100)}%`, background: l.startsWith("Living") ? "#B5B0A8" : "var(--ink)" }} /></span><span style={{ textAlign: "right", fontVariantNumeric: "tabular-nums", fontWeight: 500 }}>{eur(v)}</span></div>)}</div>
+            <p className="fh-note">An estimate, not a quote. If the country asks you to invest in your company, that money is still yours — it is shown separately, not as a cost.</p>
           </div>
         </div>
       </section>
