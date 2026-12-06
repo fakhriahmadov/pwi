@@ -686,7 +686,7 @@ details.method[open] .method-plus{transform:rotate(45deg)}
   .news-t-bankruptcies .news-kick{color:var(--red)}
   .news-title{font-size:21px;line-height:1.24;letter-spacing:-.015em}
   .news-out{width:auto;opacity:1;transform:none;color:var(--red)}
-  .news-take{font-size:14.5px;line-height:1.5}
+  .news-take{display:none}
   .news-side{grid-column:1;flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 14px;margin-top:14px;padding-top:12px;border-top:1px solid var(--line);text-align:left;min-width:0}
   .news-fig{font-size:24px}
   .news-meta{justify-content:flex-start;margin-left:auto}
