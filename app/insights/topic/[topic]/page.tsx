@@ -24,7 +24,7 @@ export default async function TopicPage({ params }: P) {
         <h1 className="display-l">{topic}<span className="dot">.</span></h1>
         <p className="muted">{list.length} {list.length === 1 ? "article" : "articles"}</p>
       </div></section>
-      <section><div className="wrap grid" style={{ ["--g" as string]: "40px 24px" }}>{list.map((a) => <ArticleCard key={a.slug} a={a} />)}</div></section>
+      <section><div className="wrap grid al" style={{ ["--g" as string]: "40px 24px", ["--rows" as string]: "3" }}>{list.map((a) => <ArticleCard key={a.slug} a={a} />)}</div></section>
     </>
   );
 }

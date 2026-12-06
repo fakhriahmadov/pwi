@@ -197,3 +197,7 @@ a.partner:hover .partnerLogo{opacity:.7}
   .partner{height:120px;padding:18px 20px}
   .partner:nth-child(3){grid-column:1 / -1;border-left:0;border-top:1px solid var(--line)}
 }
+
+/* Theme cards side by side: number, title and text line up across cards. */
+.cards>.tcard{display:grid;grid-row:span 3;grid-template-rows:subgrid;align-content:start}
+.cards>.tcard>h3{align-self:start}

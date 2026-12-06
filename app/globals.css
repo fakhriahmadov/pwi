@@ -1024,3 +1024,10 @@ body:has(.admin) .site-header,body:has(.admin) .site-footer{display:none}
 
 /* Footer labels sit on ink: use the lighter red so they pass contrast */
 .site-footer .label{color:var(--red-dark)}
+
+/* Side-by-side items line up part by part (label with label, number with number, link with link),
+   however many lines each part wraps to. The container is a grid; --rows = parts per item. */
+.al>*{display:grid!important;grid-row:span var(--rows,2);grid-template-rows:subgrid;align-content:start}
+.al-end>*>:first-child{align-self:end}
+.facts>.fact{display:grid;grid-row:span 3;grid-template-rows:subgrid}
+.nl-dark .nl-tiles>.nl-tile{display:grid;grid-row:span 3;grid-template-rows:subgrid;align-content:start}

@@ -55,7 +55,7 @@ export default async function Insights() {
             <h1 style={{ margin: 0, fontFamily: "var(--font-display)", fontWeight: 400, fontSize: "clamp(44px, 14vw, 200px)", lineHeight: .88, letterSpacing: "-.055em" }}>Insights<span className="dot">.</span></h1>
             <p style={{ margin: 0, maxWidth: 640, fontSize: "clamp(17px, 1.5vw, 21px)", fontWeight: 300, lineHeight: 1.5, color: "var(--sand-2)" }}>{pubLead}</p>
           </div>
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(200px, 100%), 1fr))", gap: "24px 40px" }}>
+          <div className="al" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(200px, 100%), 1fr))", gap: "24px 40px", ["--rows" as string]: "3" }}>
             <div className="rise" style={{ ...factBox, animationDelay: ".15s" }}><span style={label}>Indexes</span><span style={big}>{all.length || "—"}</span><span style={{ fontSize: 13, color: "var(--stone-2)" }}>Global, regional and generational</span></div>
             <div className="rise" style={{ ...factBox, animationDelay: ".25s" }}><span style={label}>Fortunes tracked</span><span style={big}>{data ? data.count.toLocaleString("en-GB") : "—"}</span><span style={{ fontSize: 13, color: "var(--stone-2)" }}>{data ? `across ${data.countries} countries` : "worldwide"}</span></div>
             <div className="rise" style={{ ...factBox, animationDelay: ".35s" }}><span style={label}>Combined wealth</span><span style={big}>{lastF ? fmtBn(lastF.wealthBn) : "—"}</span><span style={{ fontSize: 13, color: "var(--stone-2)" }}>{lastF ? `in ${lastF.year}${fs.length > 1 ? ` · ${fs.length} years of history` : ""}` : "first figures coming soon"}</span></div>
@@ -136,7 +136,7 @@ export default async function Insights() {
           <section aria-labelledby="lists-h">
             <div style={{ display: "flex", flexDirection: "column", gap: 24 }}>
               <div style={{ display: "flex", flexDirection: "column", gap: 10 }}><span style={{ fontSize: 12, fontWeight: 500, letterSpacing: ".14em", textTransform: "uppercase", color: "var(--red)" }}>Lists</span><h2 id="lists-h" style={{ margin: 0, fontFamily: "var(--font-display)", fontWeight: 400, fontSize: "clamp(28px, 6vw, 56px)", lineHeight: 1, letterSpacing: "-.035em" }}>Rankings</h2></div>
-              <div className="lists-grid">
+              <div className="lists-grid al" style={{ ["--rows" as string]: "4" }}>
                 <Link href="/insights/unicorns" className="list-card list-card-dark"><span className="list-k">Companies</span><span className="list-t">Unicorns<span className="dot">.</span></span><span className="list-x">Private companies valued at $1bn or more, by region and sector.</span><span className="list-go">See the list →</span></Link>
                 <Link href="/insights/rich-lists/latin-america" className="list-card"><span className="list-k">Fortunes</span><span className="list-t">Rich lists: Latin America<span className="dot">.</span></span><span className="list-x">The largest fortunes in Brazil, Mexico, Chile, Colombia, Argentina and Peru.</span><span className="list-go">See the lists →</span></Link>
               </div>

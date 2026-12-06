@@ -28,7 +28,7 @@ export function CompanyCost({ countries, cfg }: { countries: Country[]; cfg: Cal
           <span className="fh-badge">Indicative figures</span>
         </div>
         <CountryPicker id="cc" countries={countries} index={ci} onPick={setCi} />
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(240px, 100%), 1fr))", gap: "20px 40px" }}>
+        <div className="al" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(240px, 100%), 1fr))", gap: "20px 40px", ["--rows" as string]: "3" }}>
           <CalcSlider id="cc-ppl" cfg={cfg.ccPeople} value={people} show={String(people)} set={setPeople} />
           <CalcSlider id="cc-team" cfg={cfg.ccTeam} value={team} show={String(team)} set={setTeam} />
           <CalcSlider id="cc-profit" cfg={cfg.ccProfit} value={profit} show={profit === 0 ? "€0" : eurK(profit)} set={setProfit} />

@@ -29,7 +29,7 @@ export function RaisePlanner({ cfg }: { cfg: CalcSettings }) {
           <CalcSlider id="rz-pool" cfg={cfg.rzPool} value={pool} show={pool + "%"} set={setPool} />
         </div>
         <div className="fh-card min0" style={{ flex: "999 1 520px", padding: "clamp(20px, 3vw, 36px)", gap: 22 }}>
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(150px, 1fr))", gap: "16px 28px" }}>
+          <div className="al al-end" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(150px, 1fr))", gap: "16px 28px", ["--rows" as string]: "2" }}>
             {([["Amount to raise", eurK(raise), ""], ["Company worth after", eurK(post), ""], ["Founders own after", pct(f), "var(--red)"]] as [string, string, string][]).map(([l, v, col]) => <div key={l} className="stack" style={{ ["--g" as string]: "4px" }}><span className="fh-lbl">{l}</span><span style={{ fontFamily: "var(--font-display)", fontSize: "clamp(32px, 4vw, 48px)", fontWeight: 300, lineHeight: 1, color: col || undefined }}>{v}</span></div>)}
           </div>
           <div className="stack" style={{ ["--g" as string]: "8px" }}>

@@ -120,7 +120,7 @@ function Single({ i, hover, setHover }: { i: ExplorerIndex; hover: number | null
           <span style={{ fontSize: 11, letterSpacing: ".2em", textTransform: "uppercase", color: "var(--stone-2)" }}>{kSel === nP - 1 ? "Latest" : "Year"}</span>
           <span style={{ fontFamily: GD, fontSize: 28, fontWeight: 500, lineHeight: 1.1 }}>{sel.year}</span>
         </div>
-        <div style={{ flex: "1 1 auto", minWidth: 0, display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(100px, 1fr))" }}>
+        <div className="al al-end" style={{ flex: "1 1 auto", minWidth: 0, display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(100px, 1fr))", ["--rows" as string]: "2" }}>
           {cells.map((c) => (
             <div key={c.k} style={{ padding: "10px clamp(12px, 2vw, 18px)", display: "flex", flexDirection: "column", gap: 2, boxShadow: "inset 1px 0 0 var(--sand-2), inset 0 -1px 0 var(--sand-2)" }}>
               <span style={{ fontSize: 12, color: "var(--ink-muted)" }}>{c.k}</span><span style={{ ...NUM, color: c.red ? "#C42F33" : "#0A0A0A" }}>{c.v}</span>

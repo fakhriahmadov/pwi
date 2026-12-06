@@ -28,7 +28,7 @@ export default async function FounderHub() {
             <h1 className="fh-h1">Founder hub<span className="dot">.</span></h1>
             <p className="fh-lead">Cost your company set-up, find the country to build it in, and meet partners, suppliers and customers through the institute’s network — at Future. Summit and our events.</p>
           </div>
-          <div className="fh-steps">
+          <div className="fh-steps al" style={{ ["--rows" as string]: "3" }}>
             <a href="#cost" className="fh-step"><span className="n">01 · Cost it</span><b>Set up the company</b><span>Incorporation, accounting and tax — and the residence permit that comes with it.</span></a>
             <Link href="/founders/move" className="fh-step"><span className="n">02 · Move</span><b>Build in another country</b><span>Founder visas and residence routes, country by country.</span></Link>
             <a href="#start" className="fh-step"><span className="n">03 · Create</span><b>Add your company</b><span>Join the network — partners, suppliers and customers — and get invited to Future. Summit and our events.</span></a>

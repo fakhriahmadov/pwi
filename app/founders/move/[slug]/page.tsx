@@ -49,12 +49,12 @@ export default async function CountryPage({ params }: { params: Promise<{ slug: 
       <section>
         <div className="fh-wrap stack" style={{ paddingTop: "clamp(40px, 5vw, 72px)", paddingBottom: "clamp(32px, 4vw, 56px)", ["--g" as string]: "24px" }}>
           <div className="stack" style={{ ["--g" as string]: "8px" }}><span className="fh-k">Visa options</span><h2 className="fh-h2">Ways to live there<span className="dot">.</span></h2></div>
-          <div className="cp-grid">
+          <div className="cp-grid al" style={{ ["--rows" as string]: "4" }}>
             {routes.map((r, k) => (
               <article key={r.id} id={r.id} className={`cp-route${k === 0 ? " main" : ""}${r.open ? "" : " closed"}`}>
                 <div className="row between" style={{ ["--g" as string]: "8px", alignItems: "center" }}><span className="mv-badge">{r.type}</span>{k === 0 && <span className="cp-flag">Main founder route</span>}{!r.open && <span className="cp-flag closed">Closed to new applicants</span>}</div>
                 <h3 className="cp-h3">{r.name}</h3>
-                {r.note && <p className="cp-note">{r.note}</p>}
+                <p className="cp-note">{r.note}</p>
                 <dl className="cp-dl">{r.facts.map(([l, v]) => <div key={l}><dt>{l}</dt><dd>{v}</dd></div>)}</dl>
               </article>
             ))}

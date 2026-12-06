@@ -111,26 +111,26 @@ export default async function Home() {
             </div>
             <p className="muted" style={{ maxWidth: "44ch" }}>{String(c.pillarsIntro)}</p>
           </div>
-          <div className="grid" style={v("--min", "340px")}>
+          <div className="grid al" style={{ ...v("--min", "340px"), ...v("--rows", "5") }}>
             <Link href="/insights" className="tile">
               <span style={{ fontFamily: "var(--font-display)", fontSize: 15, fontWeight: 500, color: "var(--ink-muted)" }}>01</span>
               <h3>{P(0).title}<span className="dot">.</span></h3><p style={{ color: "var(--ink-body)" }}>{P(0).text}</p>
-              {indexes.length > 0 && (
+              {indexes.length > 0 ? (
                 <span style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(180px, 100%), 1fr))", gap: 12, borderTop: "1px solid var(--line)", paddingTop: 14 }}>
                   {indexes.slice(0, 1).map((i) => (
                     <span key={i.slug} style={{ display: "flex", flexDirection: "column", gap: 2 }}><span style={{ fontSize: 11, fontWeight: 500, letterSpacing: ".2em", textTransform: "uppercase", color: "var(--ink-muted)" }}>{i.name}</span><span style={{ fontFamily: "var(--font-display)", fontSize: 26, fontWeight: 300 }}>{fmtLevel(i.result.latest?.level)} <span style={{ fontSize: 13, fontWeight: 600 }}>{i.result.changePct == null ? "" : `${i.result.changePct >= 0 ? "▲" : "▼"} ${Math.abs(i.result.changePct).toFixed(1)}%`}</span></span></span>
                   ))}
                   {articles[0] && <span style={{ display: "flex", flexDirection: "column", gap: 2 }}><span style={{ fontSize: 11, fontWeight: 500, letterSpacing: ".2em", textTransform: "uppercase", color: "var(--ink-muted)" }}>Latest article</span><span style={{ fontFamily: "var(--font-display)", fontSize: 15, fontWeight: 500, lineHeight: 1.3 }}>{articles[0].title}</span></span>}
                 </span>
-              )}
+              ) : <span />}
               <span className="more" style={{ marginTop: "auto" }}>{P(0).link}</span></Link>
             <Link href="/events" className="tile dark"><span style={{ fontFamily: "var(--font-display)", fontSize: 15, fontWeight: 500, color: "var(--stone-2)" }}>02</span><h3>{P(1).title}<span className="dot">.</span></h3><p style={{ color: "var(--stone)" }}>{P(1).text}</p>
-              {(next || past[0]) && (
+              {(next || past[0]) ? (
                 <span style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(180px, 100%), 1fr))", gap: 12, borderTop: "1px solid var(--ink-line)", paddingTop: 14 }}>
                   {next && <span style={{ display: "flex", flexDirection: "column", gap: 2 }}><span style={{ fontSize: 11, fontWeight: 500, letterSpacing: ".2em", textTransform: "uppercase", color: "var(--stone-2)" }}>Next summit</span><span style={{ fontFamily: "var(--font-display)", fontSize: 26, fontWeight: 300 }}>{next.city} <span style={{ fontSize: 13, fontWeight: 600 }}>{dayOfMonth(next.date)} {monthYear(next.date).replace(/^(\w{3})\w*/, "$1")}</span></span></span>}
                   {past[0] && <span style={{ display: "flex", flexDirection: "column", gap: 2 }}><span style={{ fontSize: 11, fontWeight: 500, letterSpacing: ".2em", textTransform: "uppercase", color: "var(--stone-2)" }}>Previous</span><span style={{ fontFamily: "var(--font-display)", fontSize: 15, fontWeight: 500, lineHeight: 1.3 }}>{past.slice(0, 2).map((e) => `${e.city} ${e.date.slice(0, 4)}`).join(" · ")}</span></span>}
                 </span>
-              )}
+              ) : <span />}
               <span className="more" style={{ marginTop: "auto", color: "var(--paper)" }}>{P(1).link}</span></Link>
           </div>
         </div>
@@ -143,7 +143,7 @@ export default async function Home() {
             <div className="stack" style={v("--g", "10px")}><span className="kicker">Insights</span><h2 className="h2">{String(c.insightsTitle)}</h2></div>
             <Link className="more" href="/insights">All insights →</Link>
           </div>
-          <div className="grid" style={v("--g", "32px 24px")}>{articles.slice(0, 3).map((a) => <ArticleCard key={a.slug} a={a} />)}</div>
+          <div className="grid al" style={{ ...v("--g", "32px 24px"), ...v("--rows", "3") }}>{articles.slice(0, 3).map((a) => <ArticleCard key={a.slug} a={a} />)}</div>
         </div>
       </section>
 
@@ -157,7 +157,7 @@ export default async function Home() {
           </div>
           <div className="stack" style={v("--g", "28px")}>
             {feat && <IndexBandChart index={feat} />}
-            <div className="grid" style={{ ...v("--min", "140px"), ...v("--g", "24px") }}>
+            <div className="grid al" style={{ ...v("--min", "140px"), ...v("--g", "24px"), ...v("--rows", "3") }}>
               <div className="fact"><span className="label">Countries</span><span className="fact-big">{data ? data.countries : "—"}</span><span className="fact-sub">covered</span></div>
               <div className="fact"><span className="label">Fortunes</span><span className="fact-big">{data ? data.count.toLocaleString("en") : "—"}</span><span className="fact-sub">tracked</span></div>
               <div className="fact"><span className="label">Since</span><span className="fact-big">{feat?.result.baseYear ?? "—"}</span><span className="fact-sub">of data</span></div>
