@@ -137,14 +137,14 @@ textarea.fh-inp{min-height:88px;resize:vertical}
 @media (max-width:480px){.cp-dl>div{grid-template-columns:1fr;gap:2px}}
 /* country picker grouped by region */
 .fh-pick{display:flex;flex-direction:column;gap:14px}
-.fh-rtabs{display:flex;gap:4px 22px;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid var(--ink-line);-webkit-mask-image:linear-gradient(90deg,#000 92%,transparent)}
+.fh-rtabs{display:flex;gap:4px 22px;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;touch-action:pan-x;scrollbar-width:none;box-shadow:inset 0 -1px 0 var(--ink-line);-webkit-mask-image:linear-gradient(90deg,#000 92%,transparent)}
 .fh-rtabs::-webkit-scrollbar{display:none}
-.fh-rtab{position:relative;flex:none;min-height:44px;padding:0 0 2px;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;background:none;font:inherit;font-size:14px;font-weight:500;color:var(--stone);cursor:pointer;white-space:nowrap}
+.fh-rtab{position:relative;flex:none;min-height:44px;padding:0 0 2px;border:0;border-bottom:2px solid transparent;background:none;font:inherit;font-size:14px;font-weight:500;color:var(--stone);cursor:pointer;white-space:nowrap}
 .fh-rtab .n{font-size:12px;font-weight:400;opacity:.7;margin-left:2px}
 .fh-rtab:hover{color:var(--paper)}
 .fh-rtab[aria-selected="true"]{color:var(--paper);border-bottom-color:var(--red)}
 .fh-rtab .dotsel{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--red);margin-left:6px;vertical-align:middle}
-.fh-pick.light .fh-rtabs{border-bottom-color:var(--line)}
+.fh-pick.light .fh-rtabs{box-shadow:inset 0 -1px 0 var(--line)}
 .fh-pick.light .fh-rtab{color:var(--ink-muted)}
 .fh-pick.light .fh-rtab:hover,.fh-pick.light .fh-rtab[aria-selected="true"]{color:var(--ink)}
 
