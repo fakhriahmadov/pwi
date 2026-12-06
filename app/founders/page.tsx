@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { countries } from "@/content/founders";
+import { getCountries } from "@/lib/founder-data";
 import { ProfileForm } from "./ProfileForm";
 import { CompanyCost } from "./CompanyCost";
 import { RaisePlanner } from "./RaisePlanner";
@@ -14,7 +14,10 @@ export const metadata: Metadata = {
 
 const ROUTES = ["Portugal", "Spain", "UAE", "United Kingdom"];
 
-export default function FounderHub() {
+export const revalidate = 300;
+
+export default async function FounderHub() {
+  const countries = await getCountries();
   const routes = ROUTES.map((n) => countries.find((c) => c.name === n)).filter(Boolean);
   return (
     <>

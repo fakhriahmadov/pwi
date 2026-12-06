@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { unicorns, listsUpdated } from "@/content/lists";
+import { getUnicorns } from "@/lib/founder-data";
 import { UnicornsView } from "./UnicornsView";
 import "../lists.css";
 
@@ -9,6 +9,9 @@ export const metadata: Metadata = {
   alternates: { canonical: "/insights/unicorns" },
 };
 
-export default function UnicornsPage() {
-  return <UnicornsView data={unicorns} updated={listsUpdated} />;
+export const revalidate = 300;
+
+export default async function UnicornsPage() {
+  const { items, updated } = await getUnicorns();
+  return <UnicornsView data={items} updated={updated} />;
 }

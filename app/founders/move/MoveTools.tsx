@@ -3,12 +3,10 @@ import Link from "next/link";
 import { useState } from "react";
 import type { Country } from "@/content/founders";
 import { eur, eurK } from "@/lib/money";
+import { CRITERIA, rank, bestPerCountry, pitN, slugify } from "@/lib/founder-score";
 
-type Route = { country: string; route: string; type: string; inv: number; pr: number; open: boolean; x: Country; cost: number; stayDays: number; stayText: string; cit: number };
-const PLAN: Record<string, string[]> = { start: ["Startup", "Self-employed", "Investment", "Talent", "Free movement"], remote: ["Remote work", "Passive income", "Talent", "Free movement"], invest: ["Real estate", "Investment", "Passive income", "Free movement"] };
 const TYPE_DESC: Record<string, string> = { Startup: "Visas for founders building a company", "Real estate": "Residence through buying property", Investment: "Residence through investing in companies or funds", "Remote work": "Live there while earning from abroad", "Passive income": "Live there on pensions, rents or dividends", Talent: "For people with a job offer or recognised talent", "Self-employed": "Permits for the self-employed", "Free movement": "EU citizens: just register as a resident" };
-const PRI: [string, string][] = [["tax", "Low taxes"], ["pr", "Fast permanent residence"], ["cost", "Low running costs"], ["en", "English-speaking"], ["eu", "EU access"], ["budget", "Lowest investment"], ["stay", "Low minimum stay"], ["citizen", "Fast citizenship"], ["dual", "Keep my passport (dual citizenship)"]];
-const pitN = (x: Country) => parseFloat(x.pit) || 0;
+const PRI: [string, string][] = CRITERIA.map((c) => [c.key, c.label]);
 const altLine = (x: Country) => { const a = x.alts.find((r) => (r.type === "Real estate" || r.type === "Investment") && r.open); return a ? `${a.name} · from ${eurK(a.inv)}` : "—"; };
 const ROWS: [string, (x: Country) => string][] = [["Investment", (x) => x.invNote], ["Gov. fee per person", (x) => eur(x.fee)], ["Processing", (x) => x.time], ["Valid for", (x) => x.valid], ["Real estate or investment route", altLine], ["Permanent residence", (x) => x.pr], ["Renewal needs", (x) => x.renew], ["Minimum stay", (x) => x.stay], ["Citizenship", (x) => x.citizen], ["Dual citizenship", (x) => x.dual], ["Language test", (x) => x.lang], ["Company tax", (x) => x.cit + "%" + (x.retained ? " (paid out only)" : "")], ["Top personal tax", (x) => x.pit], ["Dividend tax", (x) => x.div + "%"]];
 const GROUPS: [string, string[]][] = [["The route", ["Investment", "Gov. fee per person", "Processing", "Valid for", "Real estate or investment route"]], ["Staying", ["Permanent residence", "Renewal needs", "Minimum stay"]], ["Citizenship", ["Citizenship", "Dual citizenship", "Language test"]], ["Tax", ["Company tax", "Top personal tax", "Dividend tax"]]];
@@ -22,7 +20,7 @@ function Opt({ v, cur, set, label }: { v: string; cur: string; set: (s: string) 
   return <button type="button" className="fh-chip" aria-pressed={cur === v} onClick={() => set(v)}>{label}</button>;
 }
 
-export function MoveTools({ countries: C, reviewed }: { countries: Country[]; reviewed: string }) {
+export function MoveTools({ countries: C, reviewed, weights }: { countries: Country[]; reviewed: string; weights?: Record<string, number> }) {
   const [i, setI] = useState(0);
   const [nat, setNat] = useState("non"), [plan, setPlan] = useState("start"), [budget, setBudget] = useState(100000), [fam, setFam] = useState("yes"), [pri, setPri] = useState<string[]>(["tax", "pr"]), [mode, setMode] = useState("country");
   const [cmp, setCmp] = useState(["Portugal", "Spain", "Greece"]);
@@ -31,25 +29,9 @@ export function MoveTools({ countries: C, reviewed }: { countries: Country[]; re
   const c = C[i];
 
   // ---- Find your route ----
-  const routes: Route[] = [];
-  C.forEach((x) => {
-    const cost = x.setup + x.acct;
-    if (nat === "eu" && x.eu) { routes.push({ country: x.name, route: "Free movement — register as a resident", type: "Free movement", inv: 0, pr: 5, open: true, x, cost: x.acct, stayDays: 0, stayText: "Register after 3 months", cit: x.citYears }); return; }
-    routes.push({ country: x.name, route: x.route, type: x.inv >= 100000 ? "Investment" : "Startup", inv: x.inv, pr: x.prYears, open: true, x, cost, stayDays: x.stayDays, stayText: x.stay, cit: x.citYears });
-    x.alts.forEach((a) => routes.push({ country: x.name, route: a.name, type: a.type, inv: a.inv, pr: a.prYears, open: a.open, x, cost, stayDays: a.stayDays, stayText: a.stay, cit: a.prYears >= 99 ? 99 : x.citYears }));
-  });
-  const maxCost = Math.max(...routes.map((r) => r.cost)), maxInv = Math.max(1, ...routes.map((r) => r.inv));
-  const score = (r: Route) => {
-    const parts: Record<string, number> = { tax: 1 - ((r.x.cit / 35) * 0.5 + (pitN(r.x) / 56) * 0.5), pr: r.pr >= 99 ? 0 : 1 - Math.min(r.pr, 10) / 10, cost: 1 - r.cost / maxCost, en: r.x.english ? 1 : 0.2, eu: r.x.eu ? 1 : 0.1, budget: 1 - Math.sqrt(r.inv / maxInv), stay: 1 - Math.min(r.stayDays, 183) / 183, citizen: r.cit >= 99 ? 0 : 1 - Math.min(r.cit, 12) / 12, dual: r.x.dual === "Yes" ? 1 : r.x.dual === "Limited" ? 0.4 : 0 };
-    const sel = pri.length ? pri : ["tax", "pr"];
-    let sc = sel.reduce((a, k) => a + parts[k], 0) / sel.length;
-    if (fam === "yes" && r.type === "Remote work") sc *= 0.92;
-    return Math.max(0.05, Math.min(1, sc));
-  };
-  const ranked = routes.filter((r) => r.open && PLAN[plan].includes(r.type)).map((r) => ({ ...r, ok: r.inv <= budget, sc: score(r) })).sort((a, b) => Number(b.ok) - Number(a.ok) || b.sc - a.sc);
-  const why = (r: (typeof ranked)[number]) => [r.inv ? `Needs ${eurK(r.inv)}${r.ok ? "" : " — over your budget"}` : "No investment needed", r.pr >= 99 ? "no permanent residence path" : r.pr === 0 ? "permanent from the start" : `permanent residence after ${r.pr} years`, `stay: ${r.stayText.toLowerCase()}`, `citizenship ${r.cit >= 99 ? "not generally available" : `after ${r.cit} years`}`, `company tax ${r.x.cit}%`].join(" · ");
-  const best: typeof ranked = []; const seen = new Set<string>();
-  ranked.forEach((r) => { if (!seen.has(r.country)) { seen.add(r.country); best.push(r); } });
+  const { ranked } = rank(C, { nat: nat as "eu" | "non", plan: plan as "start" | "remote" | "invest", budget, family: fam === "yes", priorities: pri }, weights);
+  const why = (r: (typeof ranked)[number]) => [r.inv ? `Needs ${eurK(r.inv)}${r.ok ? "" : " — over your budget"}` : "No investment needed", r.pr >= 99 ? "no permanent residence path" : r.pr === 0 ? "permanent from the start" : `permanent residence after ${r.pr} years`, `stay: ${(r.stayText.charAt(0).toLowerCase() + r.stayText.slice(1))}`, `citizenship ${r.cit >= 99 ? "not generally available" : `after ${r.cit} years`}`, `company tax ${r.x.cit}%`].join(" · ");
+  const best = bestPerCountry(ranked);
   const types: Record<string, typeof ranked> = {};
   ranked.forEach((r) => { (types[r.type] = types[r.type] || []).push(r); });
 
@@ -94,7 +76,7 @@ export function MoveTools({ countries: C, reviewed }: { countries: Country[]; re
                 {best.slice(0, 12).map((r, n) => (
                   <li key={r.country} className="mv-fit" style={{ opacity: r.ok ? 1 : 0.45 }}>
                     <span style={{ fontFamily: "var(--font-display)", fontSize: 15, color: "var(--ink-muted)" }}>{n + 1}</span>
-                    <span className="stack min0" style={{ ["--g" as string]: "2px" }}><span style={{ fontFamily: "var(--font-display)", fontSize: 20, fontWeight: 500, lineHeight: 1.2 }}>{r.country}</span><span style={{ fontSize: 13, color: "var(--ink-body)" }}>{r.route} <span className="mv-badge">{r.type}</span></span></span>
+                    <span className="stack min0" style={{ ["--g" as string]: "2px" }}><Link href={`/founders/move/${r.slug}`} className="mv-link" style={{ fontFamily: "var(--font-display)", fontSize: 20, fontWeight: 500, lineHeight: 1.2 }}>{r.country} <span aria-hidden="true">→</span></Link><span style={{ fontSize: 13, color: "var(--ink-body)" }}>{r.route} <span className="mv-badge">{r.type}</span></span></span>
                     <span className="mv-why" style={{ fontSize: 13, color: "var(--ink-muted)", lineHeight: 1.45 }}>{why(r)}</span>
                     <span className="stack" style={{ ["--g" as string]: "6px" }}><span style={{ textAlign: "right", fontFamily: "var(--font-display)", fontSize: 18, fontWeight: 500 }}>{Math.round(r.sc * 100)}%</span><span style={{ height: 6, background: "var(--sand)" }}><span style={{ display: "block", height: 6, width: `${Math.round(r.sc * 100)}%`, background: r.ok ? "var(--red)" : "#B5B0A8" }} /></span></span>
                   </li>
@@ -107,7 +89,7 @@ export function MoveTools({ countries: C, reviewed }: { countries: Country[]; re
                     <span style={{ fontFamily: "var(--font-display)", fontSize: 20, fontWeight: 500 }}>{t}</span>
                     <span style={{ fontSize: 13, color: "var(--ink-muted)" }}>{TYPE_DESC[t] || ""}</span>
                     <ol style={{ listStyle: "none", margin: 0, padding: 0 }}>
-                      {types[t].slice(0, 4).map((r, n) => <li key={r.country + r.route} style={{ display: "grid", gridTemplateColumns: "24px minmax(0,1fr) auto", gap: 10, padding: "8px 0", borderBottom: "1px solid var(--line)", opacity: r.ok ? 1 : 0.45 }}><span style={{ color: "var(--ink-muted)", fontSize: 13 }}>{n + 1}</span><span className="stack" style={{ ["--g" as string]: "0" }}><span style={{ fontWeight: 500 }}>{r.country}</span><span style={{ fontSize: 12, color: "var(--ink-muted)" }}>{r.route}</span></span><span style={{ fontFamily: "var(--font-display)", fontWeight: 500 }}>{Math.round(r.sc * 100)}%</span></li>)}
+                      {types[t].slice(0, 4).map((r, n) => <li key={r.country + r.route} style={{ display: "grid", gridTemplateColumns: "24px minmax(0,1fr) auto", gap: 10, padding: "8px 0", borderBottom: "1px solid var(--line)", opacity: r.ok ? 1 : 0.45 }}><span style={{ color: "var(--ink-muted)", fontSize: 13 }}>{n + 1}</span><span className="stack" style={{ ["--g" as string]: "0" }}><Link href={`/founders/move/${r.slug}`} className="mv-link" style={{ fontWeight: 500 }}>{r.country}</Link><span style={{ fontSize: 12, color: "var(--ink-muted)" }}>{r.route}</span></span><span style={{ fontFamily: "var(--font-display)", fontWeight: 500 }}>{Math.round(r.sc * 100)}%</span></li>)}
                     </ol>
                   </div>
                 ))}
@@ -203,7 +185,7 @@ export function MoveTools({ countries: C, reviewed }: { countries: Country[]; re
             {C.map((x, k) => <button key={x.name} type="button" className="mv-ctry" aria-pressed={k === i} onClick={() => setI(k)}><span style={{ fontFamily: "var(--font-display)", fontSize: 18, fontWeight: 500 }}>{x.name}</span><small style={{ fontSize: 13, color: "var(--ink-muted)" }}>{x.route}</small></button>)}
           </div>
           <article className="stack min0" style={{ flex: "999 1 560px", ["--g" as string]: "28px" }}>
-            <div className="stack" style={{ ["--g" as string]: "10px" }}><span className="fh-k">{c.name}</span><h2 className="fh-h2">{c.route}<span className="dot">.</span></h2><p style={{ margin: 0, fontSize: 18, fontWeight: 300, color: "var(--ink-body)", maxWidth: "60ch" }}>{c.who}</p></div>
+            <div className="stack" style={{ ["--g" as string]: "10px" }}><span className="fh-k">{c.name}</span><h2 className="fh-h2">{c.route}<span className="dot">.</span></h2><Link href={`/founders/move/${slugify(c.name)}`} className="fh-more">Every visa option in {c.name} →</Link><p style={{ margin: 0, fontSize: 18, fontWeight: 300, color: "var(--ink-body)", maxWidth: "60ch" }}>{c.who}</p></div>
             <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(150px, 1fr))", gap: "16px 28px" }}>
               {([["Investment", c.invNote], ["Processing", c.time], ["Valid for", c.valid], ["Permanent residence", c.pr], ["Renewal needs", c.renew], ["Minimum stay", c.stay], ["Citizenship", c.citizen], ["Dual citizenship", c.dual], ["Language test", c.lang]] as [string, string][]).map(([l, v]) => <div key={l} className="stack" style={{ borderTop: "1px solid var(--ink)", paddingTop: 12, ["--g" as string]: "4px" }}><span className="fh-lbl" style={{ fontSize: 11 }}>{l}</span><span style={{ fontFamily: "var(--font-display)", fontSize: 18, fontWeight: 500, lineHeight: 1.3 }}>{v}</span></div>)}
             </div>

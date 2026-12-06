@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { richLatam, listsUpdated } from "@/content/lists";
+import { getLatam } from "@/lib/founder-data";
 import { RichListView } from "./RichListView";
 import "../../lists.css";
 
@@ -9,6 +9,9 @@ export const metadata: Metadata = {
   alternates: { canonical: "/insights/rich-lists/latin-america" },
 };
 
-export default function RichListPage() {
-  return <RichListView data={richLatam} updated={listsUpdated} />;
+export const revalidate = 300;
+
+export default async function RichListPage() {
+  const { lists, updated } = await getLatam();
+  return <RichListView data={lists} updated={updated} />;
 }

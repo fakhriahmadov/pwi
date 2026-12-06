@@ -8,6 +8,8 @@
     "start": "next start",
     "lint": "next lint",
     "typecheck": "tsc --noEmit",
+    "ranking:check": "node scripts/ranking-check.mjs",
+    "ranking:snapshot": "node scripts/ranking-check.mjs --update",
     "db:push": "prisma db push",
     "db:studio": "prisma studio",
     "vercel-build": "prisma generate && node scripts/db-sync.mjs && node scripts/data-updates.mjs && next build"

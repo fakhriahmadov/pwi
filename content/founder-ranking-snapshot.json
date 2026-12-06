@@ -1,0 +1,74 @@
+{
+ "method": "1.0",
+ "data": "65b3cb84",
+ "weights": {
+  "tax": 1,
+  "pr": 1,
+  "cost": 1,
+  "en": 1,
+  "eu": 1,
+  "budget": 1,
+  "stay": 1,
+  "citizen": 1,
+  "dual": 1
+ },
+ "made": "2026-12-06",
+ "results": {
+  "founder-default": [
+   "Bulgaria — Residence through your company (63)",
+   "Ireland — Critical Skills permit (63)",
+   "Montenegro — Temporary residence for business (62)",
+   "Romania — Residence for investors and business (59)",
+   "Canada — Express Entry (57)"
+  ],
+  "founder-zero": [
+   "Montenegro — Temporary residence for business (100)",
+   "Bulgaria — Residence through your company (97)",
+   "Latvia — Startup visa (97)",
+   "Lithuania — Startup Visa Lithuania (97)",
+   "Chile — Start-Up Chile and visa support (96)"
+  ],
+  "founder-eu": [
+   "Belgium — Professional card for the self-employed (86)",
+   "France — French Tech Visa (Talent passport) (86)",
+   "Germany — EU Blue Card (86)",
+   "Ireland — Critical Skills permit (86)",
+   "Luxembourg — Residence for the self-employed (86)"
+  ],
+  "founder-english": [
+   "Romania — Residence for investors and business (84)",
+   "Singapore — EntrePass (77)",
+   "Lithuania — Startup Visa Lithuania (75)",
+   "Estonia — Startup visa (74)",
+   "Cyprus — Start-up visa scheme (74)"
+  ],
+  "remote": [
+   "UAE — Remote work visa (44)",
+   "Hungary — White Card (37)",
+   "Montenegro — Digital nomad residence (37)",
+   "Romania — Digital nomad visa (34)",
+   "Czech Republic — Digital nomad visa (25)"
+  ],
+  "investor-1m": [
+   "Malta — Permanent Residence Programme (81)",
+   "Cyprus — Permanent residence by property (80)",
+   "Bulgaria — Residence by investment (69)",
+   "Portugal — Golden Visa (investment funds) (68)",
+   "Hungary — Guest Investor residence (68)"
+  ],
+  "investor-300k": [
+   "UAE — Golden Visa for entrepreneurs (81)",
+   "Montenegro — Residence through property ownership (76)",
+   "Switzerland — Lump-sum taxation residence (72)",
+   "Hungary — Guest Investor residence (69)",
+   "Spain — Non-lucrative visa (68)"
+  ],
+  "eu-citizen": [
+   "Romania — Free movement — register as a resident (84)",
+   "Singapore — EntrePass (77)",
+   "Lithuania — Free movement — register as a resident (75)",
+   "Estonia — Free movement — register as a resident (74)",
+   "Cyprus — Free movement — register as a resident (74)"
+  ]
+ }
+}

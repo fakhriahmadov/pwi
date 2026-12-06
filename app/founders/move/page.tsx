@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { countries, reviewed } from "@/content/founders";
+import { getCountries, getWeights, reviewed } from "@/lib/founder-data";
 import { MoveTools } from "./MoveTools";
 import "../founders.css";
 
@@ -10,7 +10,10 @@ export const metadata: Metadata = {
   alternates: { canonical: "/founders/move" },
 };
 
-export default function Move() {
+export const revalidate = 300;
+
+export default async function Move() {
+  const [countries, weights] = await Promise.all([getCountries(), getWeights()]);
   return (
     <>
       <section className="fh-ink">
@@ -23,7 +26,7 @@ export default function Move() {
           </div>
         </div>
       </section>
-      <MoveTools countries={countries} reviewed={reviewed} />
+      <MoveTools countries={countries} reviewed={reviewed} weights={weights} />
     </>
   );
 }

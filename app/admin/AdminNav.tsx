@@ -16,6 +16,7 @@ const GROUPS: { title?: string; tabs: Tab[] }[] = [
     { href: "/admin/reports", key: "reports", label: "Reports", icon: "file" },
     { href: "/admin/about", key: "about", label: "About page", icon: "info" },
     { href: "/admin/pages/investors", key: "investors", label: "Investors", icon: "briefcase" },
+    { href: "/admin/founders", key: "founders", label: "Founder hub", icon: "globe" },
   ] },
   { title: "People", tabs: [
     { href: "/admin?tab=registrations", key: "registrations", label: "Registrations", icon: "ticket", count: "registrations" },
@@ -42,6 +43,7 @@ const P: Record<string, string> = {
   mail: "M3 5h18v14H3zM3.5 6l8.5 7 8.5-7",
   key: "M14 10a4 4 0 1 0-3.9 4H11l1.5 1.5L14 14l1.5 1.5L17 14l3 3v3h-3",
   out: "M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10",
+  globe: "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM3 12h18M12 3c2.5 2.5 3.5 5.5 3.5 9s-1 6.5-3.5 9c-2.5-2.5-3.5-5.5-3.5-9s1-6.5 3.5-9z",
   ext: "M14 4h6v6M20 4l-9 9M18 14v6H4V6h6",
   arrow: "M5 12h14M13 6l6 6-6 6",
   user: "M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c0-4.4 3.6-8 8-8s8 3.6 8 8",
