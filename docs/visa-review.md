@@ -78,8 +78,8 @@ Every route on a country page (not only the main one) gets: who it is for, inves
 | 16 | Finland | Done | 7 Dec 2026 | Self-employed permit (€750 fee) and specialist / EU Blue Card (€3,937 a month) detailed; PR moved to 6 years (new rules from 8 Jan 2026). Sources: https://migri.fi/en/-/changes-to-finnish-immigration-service-processing-fees-as-of-1-january-2026 · https://migri.fi/working-in-finland/income-requirement · https://migri.fi/en/-/amendments-to-provisions-on-permanent-residence-permits-enter-into-force-on-8-january-2026 |
 | 17 | Estonia | Done | 7 Dec 2026 | Entrepreneur permit (€16,000 / €65,000, €380 fee), EU Blue Card (~1.5× average wage) and digital nomad visa (€4,500 a month) detailed. Sources: https://www.jobbatical.com/blog/estonia-immigration-fees · https://www.riigiteataja.ee/public-api/api/v1/en/akt/506012026003/blob-html · https://www.politsei.ee/en/instructions/applying-for-temporary-residence-permit-for-entrepreneurship |
 | 18 | Latvia | Done | 7 Dec 2026 | Only other route (residence through property) is closed; note checked, no change. Source: Pass 1 review of the 2026 Immigration Law |
-| 19 | Lithuania | To do | | |
-| 20 | Poland | To do | | |
+| 19 | Lithuania | Done | 7 Dec 2026 | Shareholder/manager permit (€14,000 / €28,000, 33% ownership, 1 employee) and company investment (€300,000 + jobs) detailed; €160 permit + €140 visa. Sources: https://www.deloitte.com/lt/en/services/legal/perspectives/trp-for-business---work-purposes--in-lithuania.html · https://armenian-lawyer.com/business-immigration/lithuanias-business-residency-requirements-for-2025-capital-employment-and-activity-thresholds/ · https://www.migracija.lt |
+| 20 | Poland | Done | 7 Dec 2026 | EU Blue Card detailed (PLN 13,355 a month, PLN 440 + 100 fees, 1–9 months). Sources: https://mos.cudzoziemcy.gov.pl/ru/baza-pytan-i-odpowiedzi/zezwolenia-pobyt-i-praca/niebieska-karta-ue/ · https://home-affairs.ec.europa.eu/policies/migration-and-asylum/eu-immigration-portal/eu-blue-card/eu-blue-card-poland_en |
 | 21 | Czech Republic | To do | | |
 | 22 | Hungary | To do | | |
 | 23 | Slovenia | To do | | |

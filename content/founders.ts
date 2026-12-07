@@ -1899,9 +1899,20 @@ export const countries: Country[] = [
     "inv": 14000,
     "prYears": 5,
     "open": true,
-    "note": "About €14,000 of your own in a company with €28,000 equity, plus local jobs",
+    "note": "For people who own at least a third of an active Lithuanian company and work in it",
     "stay": "Live mainly there",
-    "stayDays": 183
+    "stayDays": 183,
+    "invNote": "About €14,000 of your own in a company with at least €28,000 of equity",
+    "fee": 300,
+    "time": "About 2–4 months (faster for an extra fee)",
+    "valid": "1–2 years at first, renewable",
+    "renew": "Company active for at least 6 months, with at least 1 employee besides you",
+    "need": [
+     "At least 33% ownership of the company",
+     "Business plan and proof the money is invested",
+     "Local staff hired as the business grows",
+     "Health insurance and a place to live"
+    ]
    },
    {
     "type": "Investment",
@@ -1909,9 +1920,20 @@ export const countries: Country[] = [
     "inv": 300000,
     "prYears": 5,
     "open": true,
-    "note": "Investment and local jobs",
+    "note": "For larger investors who put money into a Lithuanian company and create local jobs",
     "stay": "Live mainly there",
-    "stayDays": 183
+    "stayDays": 183,
+    "invNote": "At least €300,000 invested in a Lithuanian company",
+    "fee": 300,
+    "time": "About 2–4 months",
+    "valid": "Up to 2 years, renewable",
+    "renew": "Investment kept and the jobs maintained",
+    "need": [
+     "Proof of the investment and where the money came from",
+     "Company registered in Lithuania",
+     "Jobs created for local staff",
+     "Health insurance"
+    ]
    }
   ],
   "cost": {
@@ -1972,9 +1994,19 @@ export const countries: Country[] = [
     "inv": 0,
     "prYears": 5,
     "open": true,
-    "note": "Job offer for a skilled role above a salary threshold",
+    "note": "For university graduates with a skilled job offer of at least 6 months; family can join and work",
     "stay": "Live there",
-    "stayDays": 183
+    "stayDays": 183,
+    "invNote": "None; salary of at least about PLN 13,355 a month (about €3,100, 2026)",
+    "fee": 125,
+    "time": "Officially 1–2 months, often 4–9 months in practice",
+    "valid": "Up to 3 years (job contract plus 3 months), renewable",
+    "renew": "Job at the current salary threshold",
+    "need": [
+     "Degree of 3 years or more, or 5 years of relevant experience",
+     "Job contract of at least 6 months at the threshold",
+     "Health insurance and a place to live"
+    ]
    }
   ],
   "cost": {
