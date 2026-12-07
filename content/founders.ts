@@ -2246,9 +2246,19 @@ export const countries: Country[] = [
     "inv": 0,
     "prYears": 5,
     "open": true,
-    "note": "Job offer for a skilled role above a salary threshold",
+    "note": "For university graduates with a skilled job offer of at least 6 months; family can join",
     "stay": "Live there",
-    "stayDays": 183
+    "stayDays": 183,
+    "invNote": "None; salary of at least about 1.2 times the Slovenian average gross wage (roughly €3,100 a month)",
+    "fee": 100,
+    "time": "About 1–2 months",
+    "valid": "Up to 2 years (job contract plus 3 months), renewable",
+    "renew": "Job at the current salary threshold",
+    "need": [
+     "Degree of 3 years or more",
+     "Job contract of at least 6 months at the threshold",
+     "Health insurance and a place to live"
+    ]
    },
    {
     "type": "Remote work",
@@ -2256,9 +2266,20 @@ export const countries: Country[] = [
     "inv": 0,
     "prYears": 99,
     "open": true,
-    "note": "Since late 2025, for people working for employers or clients outside Slovenia",
+    "note": "For remote workers employed by, or freelancing for, companies outside Slovenia; no work for Slovenian clients",
     "stay": "Live there",
-    "stayDays": 183
+    "stayDays": 183,
+    "invNote": "None; income of at least twice the average Slovenian net salary (about €3,100 a month)",
+    "fee": 100,
+    "time": "About 1–2 months",
+    "valid": "1 year; cannot be renewed straight away",
+    "renew": "Not renewable in a row; leave and apply again later",
+    "need": [
+     "Contract with a foreign employer or clients",
+     "Proof of income for recent months",
+     "Health insurance and a place to live",
+     "Clean criminal record"
+    ]
    }
   ],
   "cost": {
@@ -2319,9 +2340,20 @@ export const countries: Country[] = [
     "inv": 0,
     "prYears": 99,
     "open": true,
-    "note": "Up to 18 months; no path to residence",
+    "note": "For remote workers employed by, or freelancing for, companies outside Croatia; foreign income is free of Croatian income tax",
     "stay": "Live there",
-    "stayDays": 183
+    "stayDays": 183,
+    "invNote": "None; income of at least €3,622.50 a month (2026), or savings of €43,470 for a year",
+    "fee": 100,
+    "time": "About 1–2 months",
+    "valid": "Up to 18 months; not renewable straight away",
+    "renew": "Not renewable in a row; leave for 6 months before applying again",
+    "need": [
+     "Proof of remote work for a foreign employer or clients",
+     "Bank statements showing the income or savings",
+     "Health insurance and a Croatian address",
+     "Clean criminal record"
+    ]
    }
   ],
   "cost": {

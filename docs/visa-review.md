@@ -82,8 +82,8 @@ Every route on a country page (not only the main one) gets: who it is for, inves
 | 20 | Poland | Done | 7 Dec 2026 | EU Blue Card detailed (PLN 13,355 a month, PLN 440 + 100 fees, 1–9 months). Sources: https://mos.cudzoziemcy.gov.pl/ru/baza-pytan-i-odpowiedzi/zezwolenia-pobyt-i-praca/niebieska-karta-ue/ · https://home-affairs.ec.europa.eu/policies/migration-and-asylum/eu-immigration-portal/eu-blue-card/eu-blue-card-poland_en |
 | 21 | Czech Republic | Done | 7 Dec 2026 | EU Blue Card (CZK 73,823 from May 2026) and digital nomad route (IT professionals, ~1.5× average wage) detailed. Sources: https://www.envoyglobal.com/news-alert/czechia-eu-blue-card-salary-threshold-increases-2026/ · https://expats.cz/czech-news/article/a-new-salary-threshold-is-changing-who-can-qualify-for-the-czech-blue-card · https://www.mpo.gov.cz |
 | 22 | Hungary | Done | 7 Dec 2026 | White Card detailed (€3,000 net a month, 1 + 1 year); closed property route note checked. Sources: https://oif.gov.hu/factsheets/white-card-residency-for-digital-nomads · https://nomadtaxguide.com/blog/hungary-white-card-digital-nomad |
-| 23 | Slovenia | To do | | |
-| 24 | Croatia | To do | | |
+| 23 | Slovenia | Done | 7 Dec 2026 | EU Blue Card (~1.2× average wage) and digital nomad visa (2× average net salary, ~€3,100, 1 year) detailed. Sources: https://www.gov.si/en/news/2025-11-21-temporary-residence-permit-for-digital-nomads/ · https://www.expatden.com/slovenia/slovenia-digital-nomad-visa/ |
+| 24 | Croatia | Done | 7 Dec 2026 | Digital nomad permit detailed (€3,622.50 a month in 2026, up to 18 months, 6 months out before reapplying). Sources: https://mup.gov.hr/aliens-281621/stay-and-work/286833 · https://remoteworkeurope.eu/news/2026/croatia-dnv-income-threshold-3622-2026 |
 | 25 | Romania | To do | | |
 | 26 | Bulgaria | To do | | |
 | 27 | Greece | To do | | |
