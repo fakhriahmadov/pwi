@@ -2910,9 +2910,20 @@ export const countries: Country[] = [
     "inv": 375000,
     "prYears": 0,
     "open": true,
-    "note": "Buy property for €375,000 or rent for €14,000 a year, plus about €99,000 in government fees and contributions; permanent from the start",
+    "note": "For wealthy families who want permanent EU residence without having to live in Malta",
     "stay": "No minimum stay",
-    "stayDays": 0
+    "stayDays": 0,
+    "invNote": "Buy property for at least €375,000 or rent for €14,000 a year (kept for 5 years), plus a €60,000 administration fee, €37,000 contribution and €2,000 donation",
+    "time": "About 6–8 months",
+    "valid": "Permanent; residence card renewed every 5 years",
+    "renew": "Property kept for 5 years and the card renewed",
+    "pr": "Permanent residence straight away",
+    "need": [
+     "Assets of at least €500,000 (€150,000 of them in financial assets)",
+     "Proof the money is legally earned",
+     "Health insurance and a clean record",
+     "Fees are per family, not per person; €7,500 more per extra adult"
+    ]
    },
    {
     "type": "Talent",
@@ -2920,9 +2931,20 @@ export const countries: Country[] = [
     "inv": 0,
     "prYears": 5,
     "open": true,
-    "note": "Fast-track work permit for managers and specialists earning about €45,000 a year or more",
+    "note": "Fast-track work permit for managers and highly qualified specialists hired by a Maltese company",
     "stay": "Live in Malta",
-    "stayDays": 183
+    "stayDays": 183,
+    "invNote": "None; salary of at least about €45,000 a year",
+    "fee": 310,
+    "time": "About 5–10 working days once the file is complete",
+    "valid": "1 year, renewable (up to 3 years at a time)",
+    "renew": "Same job at the salary threshold",
+    "need": [
+     "Degree or proven experience for the role",
+     "Employer's statement that the job is highly specialised",
+     "Job contract at the salary threshold",
+     "Health insurance"
+    ]
    },
    {
     "type": "Remote work",
@@ -2930,9 +2952,20 @@ export const countries: Country[] = [
     "inv": 0,
     "prYears": 99,
     "open": true,
-    "note": "At least €42,000 a year gross from work for clients or employers abroad; 1 year, renewable",
+    "note": "For remote workers employed by, or freelancing for, companies outside Malta",
     "stay": "Live there",
-    "stayDays": 183
+    "stayDays": 183,
+    "invNote": "None; gross income of at least €42,000 a year",
+    "fee": 300,
+    "time": "About 1 month",
+    "valid": "1 year, renewable up to 4 years in total",
+    "renew": "Same remote work and income",
+    "need": [
+     "Contract with a foreign employer or clients",
+     "Proof of income",
+     "Health insurance and a rental contract in Malta",
+     "Clean criminal record"
+    ]
    },
    {
     "type": "Investment",
@@ -3004,9 +3037,21 @@ export const countries: Country[] = [
     "inv": 300000,
     "prYears": 0,
     "open": true,
-    "note": "From €300,000 in new property plus a secure income from abroad; permanent from the start",
+    "note": "For people buying new property in Cyprus who want permanent residence and have a secure income from abroad",
     "stay": "A visit every 2 years",
-    "stayDays": 1
+    "stayDays": 1,
+    "invNote": "€300,000 in new property (or approved alternatives), plus €50,000 a year of income from abroad",
+    "fee": 500,
+    "time": "About 2–4 months",
+    "valid": "Permanent; you must visit at least once every 2 years",
+    "renew": "Property kept; visit Cyprus every 2 years",
+    "pr": "Permanent residence straight away",
+    "need": [
+     "New property from a developer, paid at least €300,000",
+     "Proof of €50,000 a year in foreign income",
+     "€30,000 in a Cypriot bank for 3 years",
+     "Clean criminal record"
+    ]
    },
    {
     "type": "Talent",
@@ -3016,7 +3061,18 @@ export const countries: Country[] = [
     "open": true,
     "note": "For directors and staff of foreign-owned companies (Business Facilitation Unit); salary of about €2,500 a month or more; family can join",
     "stay": "Live in Cyprus",
-    "stayDays": 183
+    "stayDays": 183,
+    "invNote": "None; salary of at least about €2,500 a month",
+    "fee": 140,
+    "time": "About 1 month through the Business Facilitation Unit",
+    "valid": "Up to 3 years, renewable",
+    "renew": "Same job with the foreign-owned company",
+    "need": [
+     "Employer registered as a foreign-interest company",
+     "Degree or relevant experience",
+     "Job contract at the salary threshold",
+     "Health insurance"
+    ]
    },
    {
     "type": "Remote work",
@@ -3024,9 +3080,20 @@ export const countries: Country[] = [
     "inv": 0,
     "prYears": 99,
     "open": true,
-    "note": "At least €3,500 a month net from employers or clients abroad; up to 3 years",
+    "note": "For remote workers employed by, or freelancing for, companies outside Cyprus",
     "stay": "Live there",
-    "stayDays": 183
+    "stayDays": 183,
+    "invNote": "None; net income of at least €3,500 a month (more with family)",
+    "fee": 140,
+    "time": "About 1–2 months",
+    "valid": "1 year, renewable for 2 more (3 years in total)",
+    "renew": "Same remote work and income",
+    "need": [
+     "Contract with a foreign employer or clients",
+     "Proof of income",
+     "Health insurance and a place to live",
+     "Clean criminal record"
+    ]
    }
   ],
   "cost": {
