@@ -1438,18 +1438,18 @@ export const countries: Country[] = [
   "time": "1–2 months",
   "valid": "1 year, then up to 3",
   "pr": "After 5 years",
-  "cit": 15,
+  "cit": 17,
   "pit": "32%",
   "div": 15,
   "need": [
-   "Approval by the expert committee",
+   "Approval by Startup Lithuania’s expert committee",
    "An innovative business plan",
    "Means of living"
   ],
   "pros": [
    "Low set-up and running costs",
    "Fintech-friendly regulator",
-   "Fast company registration"
+   "7% company tax for small companies (17% standard)"
   ],
   "cons": [
    "Small home market",
@@ -1467,6 +1467,16 @@ export const countries: Country[] = [
   "english": true,
   "eu": true,
   "alts": [
+   {
+    "type": "Self-employed",
+    "name": "Residence as a company shareholder or manager",
+    "inv": 14000,
+    "prYears": 5,
+    "open": true,
+    "note": "About €14,000 of your own in a company with €28,000 equity, plus local jobs",
+    "stay": "Live mainly there",
+    "stayDays": 183
+   },
    {
     "type": "Investment",
     "name": "Residence through company investment",
@@ -1529,7 +1539,18 @@ export const countries: Country[] = [
   "prYears": 5,
   "english": false,
   "eu": true,
-  "alts": [],
+  "alts": [
+   {
+    "type": "Talent",
+    "name": "EU Blue Card",
+    "inv": 0,
+    "prYears": 5,
+    "open": true,
+    "note": "Job offer for a skilled role above a salary threshold",
+    "stay": "Live there",
+    "stayDays": 183
+   }
+  ],
   "cost": {
    "inc": 500,
    "legal": 1500,
@@ -1551,7 +1572,7 @@ export const countries: Country[] = [
   "setup": 1500,
   "acct": 1500,
   "time": "2–3 months",
-  "valid": "1–2 years",
+  "valid": "Visa up to 1 year, then permit up to 2 years",
   "pr": "After 5 years",
   "cit": 21,
   "pit": "23%",
@@ -1583,6 +1604,16 @@ export const countries: Country[] = [
   "eu": true,
   "routeType": "Self-employed",
   "alts": [
+   {
+    "type": "Talent",
+    "name": "EU Blue Card",
+    "inv": 0,
+    "prYears": 5,
+    "open": true,
+    "note": "Job offer for a skilled role above a salary threshold",
+    "stay": "Live there",
+    "stayDays": 183
+   },
    {
     "type": "Remote work",
     "name": "Digital nomad visa",
