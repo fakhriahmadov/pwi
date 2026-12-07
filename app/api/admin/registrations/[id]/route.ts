@@ -17,6 +17,10 @@ export async function POST(req: Request, { params }: { params: Promise<{ id: str
     await db.enquiry.update({ where: { id }, data: { handled: true } });
     return back("tab=enquiries&done=1");
   }
+  if (action === "enquiry-delete") {
+    await db.enquiry.deleteMany({ where: { id } });
+    return back("tab=enquiries&done=1");
+  }
 
   const reg = await db.registration.findUnique({ where: { id } });
   if (!reg) return back("tab=registrations");

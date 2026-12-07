@@ -7,6 +7,7 @@ import { AdminNav } from "./AdminNav";
 import { Overview } from "./Overview";
 import { frequencyLabel, topicLabel } from "@/lib/newsletter-options";
 import { topicLabel as enquiryTopic, TOPICS } from "@/lib/enquiry-topics";
+import { DeleteEnquiry } from "./DeleteEnquiry";
 import { adminEmails, isAdminEmail } from "@/lib/session";
 
 const metaOf = (m: unknown) => ((m && typeof m === "object" ? m : {}) as { subject?: string; about?: string });
@@ -111,7 +112,7 @@ export default async function Admin({ searchParams }: { searchParams: SP }) {
                       <td style={{ whiteSpace: "nowrap" }}>{dt(q.createdAt)}</td><td><span className="pill">{enquiryTopic(q.topic)}</span>{metaOf(q.meta).about && <><br /><span className="muted" style={{ fontSize: 13 }}>{metaOf(q.meta).about}</span></>}</td>
                       <td><b style={{ fontWeight: 500 }}>{q.name}</b><br /><a href={`mailto:${q.email}`}>{q.email}</a>{q.company && <><br /><span className="muted">{q.company}</span></>}</td>
                       <td style={{ maxWidth: 480, whiteSpace: "pre-wrap" }}>{metaOf(q.meta).subject && <b style={{ fontWeight: 600, display: "block", marginBottom: 6 }}>{metaOf(q.meta).subject}</b>}{q.message}</td>
-                      <td>{!q.handled && <form method="post" action={`/api/admin/registrations/${q.id}`}><button className="chip" name="action" value="enquiry-done">Mark handled</button></form>}</td>
+                      <td><div className="row" style={{ ["--g" as string]: "6px", flexWrap: "nowrap" }}>{!q.handled && <form method="post" action={`/api/admin/registrations/${q.id}`}><button className="chip" name="action" value="enquiry-done">Mark handled</button></form>}<DeleteEnquiry id={q.id} name={q.name} /></div></td>
                     </tr>
                   ))}
                   {enquiries.length === 0 && <tr><td colSpan={5} className="muted">No enquiries yet.</td></tr>}
