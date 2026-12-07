@@ -1171,9 +1171,19 @@ export const countries: Country[] = [
     "inv": 0,
     "prYears": 5,
     "open": true,
-    "note": "The activity must bring investment or jobs to Austria",
+    "note": "For business owners whose company brings real benefit to Austria, such as new investment or jobs",
     "stay": "Live there",
-    "stayDays": 183
+    "stayDays": 183,
+    "invNote": "Usually at least €100,000 of capital brought into Austria, or jobs created or kept",
+    "fee": 160,
+    "time": "About 2–3 months, including the labour office review",
+    "valid": "Up to 2 years, renewable",
+    "renew": "The business delivered the promised investment or jobs",
+    "need": [
+     "Business plan showing the benefit to Austria",
+     "Proof of the capital or the planned jobs",
+     "Housing, health insurance and enough to live on"
+    ]
    },
    {
     "type": "Talent",
@@ -1181,9 +1191,20 @@ export const countries: Country[] = [
     "inv": 0,
     "prYears": 5,
     "open": true,
-    "note": "Job offer for a skilled role above a salary threshold",
+    "note": "For university graduates (or IT specialists with 3 years' experience) with a skilled job offer of at least 6 months",
     "stay": "Live there",
-    "stayDays": 183
+    "stayDays": 183,
+    "invNote": "None; salary of at least €55,678 a year (2026)",
+    "fee": 160,
+    "time": "About 2–3 months",
+    "valid": "Up to 2 years, renewable",
+    "renew": "Job at the salary threshold",
+    "pr": "Red-White-Red Card plus after 2 years; permanent residence after 5",
+    "need": [
+     "Degree of 3 years or more, or 3 years of IT experience",
+     "Job offer at the salary threshold",
+     "Housing and health insurance"
+    ]
    },
    {
     "type": "Passive income",
@@ -1191,9 +1212,20 @@ export const countries: Country[] = [
     "inv": 0,
     "prYears": 5,
     "open": true,
-    "note": "Quota-based; no work in Austria",
+    "note": "For people with steady income from savings, investments or a pension; places are limited by a yearly quota and no work is allowed",
     "stay": "Live there",
-    "stayDays": 183
+    "stayDays": 183,
+    "invNote": "None; regular income of at least about €2,620 a month after rent (about €4,130 for a couple)",
+    "fee": 160,
+    "time": "About 3–6 months, depending on quota places",
+    "valid": "1 year, renewable",
+    "renew": "Same income and housing; still no work in Austria",
+    "need": [
+     "A free place in the yearly quota",
+     "Proof of steady income from outside work",
+     "Housing and full health insurance",
+     "German at A1 level within 2 years"
+    ]
    }
   ],
   "cost": {
@@ -1254,9 +1286,21 @@ export const countries: Country[] = [
     "inv": 0,
     "prYears": 10,
     "open": true,
-    "note": "Quota-limited (4,500 B permits for non-EU nationals a year); employer must show no local or EU hire was found",
+    "note": "For managers, specialists and highly qualified people hired by a Swiss employer, within a yearly quota",
     "stay": "Live there",
-    "stayDays": 183
+    "stayDays": 183,
+    "invNote": "None; a salary in line with local Swiss pay for the role",
+    "fee": 150,
+    "time": "About 2–3 months for cantonal and federal approval",
+    "valid": "1 year (B permit), renewable",
+    "renew": "Same job, or an approved new one",
+    "pr": "C permit after 10 years (5 for some nationalities)",
+    "need": [
+     "Job offer from a Swiss employer",
+     "Proof no Swiss or EU candidate was found",
+     "Degree and several years of experience",
+     "A quota place for the canton"
+    ]
    },
    {
     "type": "Passive income",
@@ -1264,9 +1308,19 @@ export const countries: Country[] = [
     "inv": 0,
     "prYears": 10,
     "open": true,
-    "note": "Wealthy residents who do not work in Switzerland; canton by canton",
+    "note": "For wealthy people who move to Switzerland but do not work there; tax is based on living costs, not income, and each canton decides",
     "stay": "Live there; no work in Switzerland",
-    "stayDays": 183
+    "stayDays": 183,
+    "invNote": "None; tax paid on deemed spending of at least CHF 435,000 a year (federal minimum; cantons often ask more)",
+    "fee": 200,
+    "time": "About 2–4 months, including the tax ruling",
+    "valid": "1 year (B permit), renewable",
+    "renew": "Lump-sum tax paid; still no work in Switzerland",
+    "need": [
+     "Tax ruling agreed with the canton",
+     "Canton approval that your stay is in its fiscal interest",
+     "Home in Switzerland and health insurance"
+    ]
    }
   ],
   "cost": {
