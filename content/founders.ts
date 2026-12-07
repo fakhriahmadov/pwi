@@ -3422,7 +3422,19 @@ export const countries: Country[] = [
     "open": true,
     "note": "Each province sets its own rules, often CA$150,000–CA$600,000 investment and net-worth tests; work permit first, permanent residence once the business runs",
     "stay": "Live in the province",
-    "stayDays": 183
+    "stayDays": 183,
+    "invNote": "Set by each province; often CA$150,000–CA$600,000 invested, plus a personal net-worth test",
+    "fee": 1450,
+    "time": "About 6–12 months for the nomination, then about 6 months for permanent residence",
+    "valid": "Work permit for about 2 years while you run the business",
+    "renew": "Business performance agreement met (investment, jobs, active management)",
+    "pr": "After about 2 years once the province confirms the business targets",
+    "need": [
+     "Expression of interest and business plan for one province",
+     "Proof of net worth and legally earned funds",
+     "Exploratory visit or interview in many provinces",
+     "Active management of the business in that province"
+    ]
    },
    {
     "type": "Talent",
@@ -3432,7 +3444,19 @@ export const countries: Country[] = [
     "open": true,
     "note": "Skilled workers, points-based; Canadian work experience helps; permanent from the start",
     "stay": "Live there",
-    "stayDays": 183
+    "stayDays": 183,
+    "invNote": "None; points for age, education, language, work experience and a job offer",
+    "fee": 1450,
+    "time": "About 6–7 months after an invitation",
+    "valid": "Permanent residence; PR card renewed every 5 years",
+    "renew": "Live in Canada 2 years in every 5",
+    "pr": "Permanent residence straight away",
+    "need": [
+     "Language test results in English or French",
+     "Education credential assessment",
+     "Skilled work experience (Canadian experience scores higher)",
+     "Proof of settlement funds unless you have a job offer"
+    ]
    }
   ],
   "cost": {
@@ -3494,9 +3518,21 @@ export const countries: Country[] = [
     "inv": 0,
     "prYears": 2,
     "open": true,
-    "note": "Investment in a Chilean business; no fixed amount, assessed case by case",
+    "note": "For people investing in an active Chilean business, not property or bank deposits",
     "stay": "Live mainly there",
-    "stayDays": 183
+    "stayDays": 183,
+    "invNote": "No fixed legal minimum; in practice about US$500,000 in an active, productive business",
+    "fee": 100,
+    "time": "About 2–6 months",
+    "valid": "Up to 2 years",
+    "renew": "Investment active and documented",
+    "pr": "Permanent residence after 2 years",
+    "need": [
+     "Proof of the investment and its source",
+     "Business plan or company documents",
+     "Clean criminal record",
+     "Health insurance"
+    ]
    },
    {
     "type": "Talent",
@@ -3506,7 +3542,19 @@ export const countries: Country[] = [
     "open": true,
     "note": "Fast-track temporary residence for tech specialists with a job offer from a certified Chilean company",
     "stay": "Live mainly there",
-    "stayDays": 183
+    "stayDays": 183,
+    "invNote": "None; a job contract of at least 3 months with a certified tech company",
+    "fee": 100,
+    "time": "About 15 working days",
+    "valid": "Up to 2 years",
+    "renew": "Same job or another certified tech employer",
+    "pr": "Permanent residence after 2 years",
+    "need": [
+     "Job contract with a certified tech company",
+     "Sponsorship letter from InvestChile or Start-Up Chile",
+     "Degree or proven tech experience",
+     "Clean criminal record"
+    ]
    }
   ],
   "cost": {
