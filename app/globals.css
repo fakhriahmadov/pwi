@@ -1071,3 +1071,11 @@ body:has(.admin) .site-header,body:has(.admin) .site-footer{display:none}
 @media (pointer:coarse){
   .site-footer a,a.fh-k,a.kicker,a.ls-back,a.story-back,a.side-more,nav.muted a,dd a,.sources a,li>a[target=_blank]{padding-block:4px;margin-block:-4px}
 }
+
+/* Phones/tablets: the account button is a round icon — keep its tap area round, centre the avatar,
+   no sticky grey "hover" square after a tap, and no text-selection handles on a long press. */
+@media (max-width:1023px){
+  .signin-btn{border-radius:50%;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+  .signin-btn .head-av{margin-left:0}
+}
+@media (hover:none){.signin-btn:hover{background:none;box-shadow:none}.signin-btn:hover svg,.signin-btn:hover .head-av{transform:none}}
