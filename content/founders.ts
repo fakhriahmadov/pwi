@@ -1652,13 +1652,13 @@ export const countries: Country[] = [
   "pit": "15%",
   "div": 15,
   "need": [
-   "A qualifying investment of €250,000+",
-   "Clean record",
-   "Health insurance"
+   "€250,000+ in an approved real estate fund",
+   "Clean record and health insurance",
+   "Apply within 30 days of arriving in Hungary"
   ],
   "pros": [
    "9% company tax",
-   "Ten-year permit",
+   "Ten-year permit; you may also run your own business",
    "No minimum stay"
   ],
   "cons": [
@@ -1686,6 +1686,16 @@ export const countries: Country[] = [
     "note": "For remote workers employed abroad",
     "stay": "Live there",
     "stayDays": 183
+   },
+   {
+    "type": "Real estate",
+    "name": "Guest Investor — property purchase",
+    "inv": 500000,
+    "prYears": 3,
+    "open": false,
+    "note": "Removed in January 2025; only the fund and donation options remain",
+    "stay": "No minimum stay",
+    "stayDays": 0
    }
   ],
   "cost": {
@@ -1709,13 +1719,13 @@ export const countries: Country[] = [
   "setup": 2000,
   "acct": 2000,
   "time": "2–3 months",
-  "valid": "1 year, renewable",
+  "valid": "Up to 1 year at a time, renewable",
   "pr": "After 5 years",
   "cit": 22,
   "pit": "50%",
   "div": 25,
   "need": [
-   "A registered company or sole proprietorship",
+   "A registered company or sole proprietorship in Slovenia",
    "Proof of funds",
    "Health insurance"
   ],
@@ -1742,12 +1752,22 @@ export const countries: Country[] = [
   "routeType": "Self-employed",
   "alts": [
    {
+    "type": "Talent",
+    "name": "EU Blue Card",
+    "inv": 0,
+    "prYears": 5,
+    "open": true,
+    "note": "Job offer for a skilled role above a salary threshold",
+    "stay": "Live there",
+    "stayDays": 183
+   },
+   {
     "type": "Remote work",
     "name": "Digital nomad visa",
     "inv": 0,
     "prYears": 99,
     "open": true,
-    "note": "For people earning from clients abroad",
+    "note": "Since late 2025, for people working for employers or clients outside Slovenia",
     "stay": "Live there",
     "stayDays": 183
    }
@@ -1766,9 +1786,9 @@ export const countries: Country[] = [
  {
   "name": "Croatia",
   "route": "Residence for company founders",
-  "who": "For founders of a Croatian company that employs local staff.",
-  "inv": 0,
-  "invNote": "Company with local staff",
+  "who": "For founders who set up and run a Croatian company or trade.",
+  "inv": 26545,
+  "invNote": "At least €26,545 invested in the company",
   "fee": 100,
   "setup": 2000,
   "acct": 1500,
@@ -1779,9 +1799,9 @@ export const countries: Country[] = [
   "pit": "33%",
   "div": 10,
   "need": [
-   "A Croatian company",
-   "Local employees (usually three)",
-   "Proof of funds"
+   "A Croatian company or trade that you run",
+   "About €26,545 invested in it",
+   "Proof of funds and a business plan"
   ],
   "pros": [
    "Adriatic lifestyle",
@@ -1789,11 +1809,11 @@ export const countries: Country[] = [
    "10% company tax for small firms"
   ],
   "cons": [
-   "Local hiring requirement",
+   "About €26,500 must be invested up front",
    "Seasonal economy",
    "Bureaucracy"
   ],
-  "renew": "Company keeps its local employees",
+  "renew": "Company active; taxes and contributions paid",
   "stay": "Live in Croatia",
   "stayDays": 183,
   "citizen": "After 8 years",
