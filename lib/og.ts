@@ -16,8 +16,12 @@ export const ogSign = (c: OgCard) => createHmac("sha256", secret()).update(paylo
 /** Only images this site serves can be placed on a card. */
 export const ogImageAllowed = (src?: string) => !!src && /^\/(images|media)\/[\w./%-]+$/.test(src) && !src.includes("..");
 
+/** Full addresses on this site (as some helpers return) become paths. */
+const local = (src?: string) => (src && src.startsWith(site.url) ? src.slice(site.url.length) : src);
+
 export function ogUrl(c: OgCard) {
-  const card = { ...c, image: ogImageAllowed(c.image) ? c.image : undefined };
+  const img = local(c.image);
+  const card = { ...c, image: ogImageAllowed(img) ? img : undefined };
   const q = new URLSearchParams({ t: card.title, p: card.path });
   if (card.kicker) q.set("k", card.kicker);
   if (card.image) q.set("i", card.image);
