@@ -2136,27 +2136,27 @@ export const countries: Country[] = [
   "pit": "15%",
   "div": 15,
   "need": [
-   "A registered Montenegrin company",
-   "Proof of funds and address",
-   "Health insurance"
+   "A registered Montenegrin company that really operates",
+   "Proof of funds, accommodation and health insurance",
+   "Work permit as director, applied for with the residence permit"
   ],
   "pros": [
-   "Low company and personal tax",
+   "Company tax 9% on the first €100,000 of profit (12–15% above)",
    "Uses the euro",
-   "Adriatic coast"
+   "Digital nomads pay no tax on foreign income"
   ],
   "cons": [
    "Small market",
    "Outside the EU (candidate country)",
-   "Limited banking options"
+   "Citizenship takes 10 years and you must give up your other passport"
   ],
-  "renew": "Company active",
+  "renew": "Company active and taxes paid",
   "stay": "Live in Montenegro",
   "stayDays": 183,
   "citizen": "After 10 years",
   "citYears": 10,
   "dual": "No",
-  "lang": "Montenegrin",
+  "lang": "Montenegrin language test for citizenship",
   "prYears": 5,
   "english": false,
   "eu": false,
@@ -2164,10 +2164,10 @@ export const countries: Country[] = [
    {
     "type": "Real estate",
     "name": "Residence through property ownership",
-    "inv": 100000,
+    "inv": 0,
     "prYears": 5,
     "open": true,
-    "note": "Owning a home there; renewed yearly",
+    "note": "Owning a home there supports a one-year permit, renewed yearly; no fixed minimum price, but rules tightened in 2026",
     "stay": "Live there part of the year",
     "stayDays": 90
    },
@@ -2177,9 +2177,19 @@ export const countries: Country[] = [
     "inv": 0,
     "prYears": 99,
     "open": true,
-    "note": "For people earning from clients abroad",
+    "note": "Up to 2 years, renewable once (4 in total); income of roughly €1,400–€2,000 a month from abroad, not taxed in Montenegro",
     "stay": "Live there",
     "stayDays": 183
+   },
+   {
+    "type": "Investment",
+    "name": "Citizenship by investment",
+    "inv": 250000,
+    "prYears": 0,
+    "open": false,
+    "note": "Ended at the end of 2022",
+    "stay": "—",
+    "stayDays": 0
    }
   ],
   "cost": {
@@ -2198,20 +2208,20 @@ export const countries: Country[] = [
   "route": "Malta Start-up Residence Programme",
   "who": "For non-EU founders of innovative start-ups, with family included.",
   "inv": 25000,
-  "invNote": "About €25,000 investment or funding",
-  "fee": 1000,
+  "invNote": "€25,000 in share capital or investment (€10,000 more per co-founder beyond four)",
+  "fee": 750,
   "setup": 4000,
   "acct": 3500,
   "time": "2–4 months",
-  "valid": "3 years, renewable",
+  "valid": "3 years, then renewable for 5",
   "pr": "After 5 years",
   "cit": 35,
   "pit": "35%",
   "div": 0,
   "need": [
-   "Investment or funding of about €25,000",
-   "An innovative business",
-   "Health insurance and address"
+   "Business plan approved by Malta Enterprise",
+   "€25,000 paid-up capital or investment in the Maltese company",
+   "Health insurance and a clean criminal record"
   ],
   "pros": [
    "English-speaking",
@@ -2226,7 +2236,7 @@ export const countries: Country[] = [
   "renew": "Company still innovative and active",
   "stay": "Live in Malta",
   "stayDays": 183,
-  "citizen": "Discretionary, after 5–7 years",
+  "citizen": "Usually after 5 of the last 7 years; discretionary",
   "citYears": 7,
   "dual": "Yes",
   "lang": "English or Maltese",
@@ -2237,12 +2247,22 @@ export const countries: Country[] = [
    {
     "type": "Real estate",
     "name": "Permanent Residence Programme",
-    "inv": 150000,
+    "inv": 375000,
     "prYears": 0,
     "open": true,
-    "note": "Property purchase or rent plus a government contribution; permanent from the start",
+    "note": "Buy property for €375,000 or rent for €14,000 a year, plus about €99,000 in government fees and contributions; permanent from the start",
     "stay": "No minimum stay",
     "stayDays": 0
+   },
+   {
+    "type": "Talent",
+    "name": "Key Employee Initiative",
+    "inv": 0,
+    "prYears": 5,
+    "open": true,
+    "note": "Fast-track work permit for managers and specialists earning about €45,000 a year or more",
+    "stay": "Live in Malta",
+    "stayDays": 183
    },
    {
     "type": "Remote work",
@@ -2250,9 +2270,19 @@ export const countries: Country[] = [
     "inv": 0,
     "prYears": 99,
     "open": true,
-    "note": "For people earning from clients abroad",
+    "note": "At least €42,000 a year gross from work for clients or employers abroad; 1 year, renewable",
     "stay": "Live there",
     "stayDays": 183
+   },
+   {
+    "type": "Investment",
+    "name": "Citizenship by investment",
+    "inv": 600000,
+    "prYears": 0,
+    "open": false,
+    "note": "Ended after the EU Court of Justice ruling of April 2025",
+    "stay": "—",
+    "stayDays": 0
    }
   ],
   "cost": {
@@ -2270,8 +2300,8 @@ export const countries: Country[] = [
   "name": "Cyprus",
   "route": "Start-up visa scheme",
   "who": "For non-EU founders who set up an innovative company with its head office in Cyprus.",
-  "inv": 25000,
-  "invNote": "€25,000 starting capital",
+  "inv": 20000,
+  "invNote": "About €20,000 starting capital (less for a solo founder)",
   "fee": 200,
   "setup": 3000,
   "acct": 2500,
@@ -2282,18 +2312,19 @@ export const countries: Country[] = [
   "pit": "35%",
   "div": 0,
   "need": [
-   "€25,000 starting capital",
-   "An innovative business plan",
-   "Head office in Cyprus"
+   "About €20,000 starting capital",
+   "An innovative business plan approved by the Deputy Ministry of Research",
+   "Head office and tax residence in Cyprus",
+   "Team of up to 5 founders"
   ],
   "pros": [
-   "15% company tax",
-   "No tax on dividends for non-domiciled residents",
+   "15% company tax (from 2026)",
+   "Dividends: 0% for non-domiciled residents, 5% for others (from 2026)",
    "English widely used in business"
   ],
   "cons": [
+   "Start-up scheme currently runs to December 2026, with a quota of 150 visas",
    "Small home market",
-   "Island logistics",
    "Limited venture capital"
   ],
   "renew": "Company active; head office in Cyprus",
@@ -2313,9 +2344,19 @@ export const countries: Country[] = [
     "inv": 300000,
     "prYears": 0,
     "open": true,
-    "note": "From €300,000 in new property; permanent from the start",
+    "note": "From €300,000 in new property plus a secure income from abroad; permanent from the start",
     "stay": "A visit every 2 years",
     "stayDays": 1
+   },
+   {
+    "type": "Talent",
+    "name": "Work permit through a foreign-owned company",
+    "inv": 0,
+    "prYears": 5,
+    "open": true,
+    "note": "For directors and staff of foreign-owned companies (Business Facilitation Unit); salary of about €2,500 a month or more; family can join",
+    "stay": "Live in Cyprus",
+    "stayDays": 183
    },
    {
     "type": "Remote work",
@@ -2323,7 +2364,7 @@ export const countries: Country[] = [
     "inv": 0,
     "prYears": 99,
     "open": true,
-    "note": "For people earning from clients abroad",
+    "note": "At least €3,500 a month net from employers or clients abroad; up to 3 years",
     "stay": "Live there",
     "stayDays": 183
    }
