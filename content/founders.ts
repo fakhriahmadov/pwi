@@ -900,9 +900,20 @@ export const countries: Country[] = [
     "inv": 30000,
     "prYears": 5,
     "open": true,
-    "note": "€30,000 into your business, plus a master’s degree or 5 years’ experience",
+    "note": "For founders starting a real business in France with a degree or solid experience; now called “talent – project holder”",
     "stay": "Main residence in France",
-    "stayDays": 183
+    "stayDays": 183,
+    "invNote": "At least €30,000 put into your own business",
+    "fee": 325,
+    "time": "About 2–4 weeks for the visa, then 2–3 months for the card",
+    "valid": "Up to 4 years, renewable",
+    "renew": "The business is running and pays you at least the minimum wage",
+    "need": [
+     "Business plan for a real and serious project",
+     "Master’s degree or 5 years of experience at that level",
+     "Proof of the €30,000 investment",
+     "Health insurance and a place to live"
+    ]
    },
    {
     "type": "Self-employed",
@@ -910,9 +921,20 @@ export const countries: Country[] = [
     "inv": 0,
     "prYears": 5,
     "open": true,
-    "note": "The activity must be viable and pay you at least the minimum wage",
+    "note": "For people running a business or working as a freelancer who do not qualify for a talent permit",
     "stay": "Live there",
-    "stayDays": 183
+    "stayDays": 183,
+    "invNote": "None; the activity must pay you at least the French minimum wage (about €21,600 a year)",
+    "fee": 325,
+    "time": "About 1–3 months, including the business review",
+    "valid": "1 year at first, then a multi-year card of up to 4 years",
+    "renew": "Proof the business is viable and pays you at least the minimum wage",
+    "need": [
+     "Business plan and financial forecast",
+     "Company registration or professional licence",
+     "Enough money to live on until the business pays",
+     "Health insurance"
+    ]
    },
    {
     "type": "Investment",
@@ -920,9 +942,19 @@ export const countries: Country[] = [
     "inv": 300000,
     "prYears": 5,
     "open": true,
-    "note": "€300,000 into a French company",
+    "note": "For people who invest directly in a French company and create or keep jobs there",
     "stay": "Main residence in France",
-    "stayDays": 183
+    "stayDays": 183,
+    "invNote": "€300,000 directly into fixed assets of a French company, yourself or through a company you own",
+    "fee": 325,
+    "time": "About 2–4 weeks for the visa, then 2–3 months for the card",
+    "valid": "Up to 4 years, renewable",
+    "renew": "Investment kept and the job promise met",
+    "need": [
+     "Proof of the €300,000 investment",
+     "Commitment to create or keep jobs in France within 4 years",
+     "Health insurance and a place to live"
+    ]
    },
    {
     "type": "Talent",
@@ -930,9 +962,19 @@ export const countries: Country[] = [
     "inv": 0,
     "prYears": 5,
     "open": true,
-    "note": "Job offer for a skilled role above a salary threshold",
+    "note": "For university graduates (or people with 5 years’ experience) with a skilled job offer of at least a year; family can join",
     "stay": "Live there",
-    "stayDays": 183
+    "stayDays": 183,
+    "invNote": "None; salary of at least €59,373 a year (2026)",
+    "fee": 325,
+    "time": "About 1–3 months",
+    "valid": "Up to 4 years, renewable",
+    "renew": "Job at the salary threshold in force at renewal",
+    "need": [
+     "Degree of 3 years or more, or 5 years of experience",
+     "Job contract of at least 1 year at the threshold",
+     "Health insurance"
+    ]
    }
   ],
   "cost": {
@@ -993,9 +1035,20 @@ export const countries: Country[] = [
     "inv": 0,
     "prYears": 5,
     "open": true,
-    "note": "Yearly quota (about 650 places in 2026); for freelancers and business owners",
+    "note": "For freelancers and business owners, within a yearly quota (about 650 places in 2026)",
     "stay": "Live there",
-    "stayDays": 183
+    "stayDays": 183,
+    "invNote": "None; enough resources to set up the business and an income above about €9,000 a year",
+    "fee": 250,
+    "time": "3–6 months: a work permit (nulla osta) from Italy, then the visa",
+    "valid": "Up to 2 years, renewable",
+    "renew": "The activity is running and pays you enough to live on",
+    "need": [
+     "A place in the yearly quota",
+     "Clearance (nulla osta) from the local police headquarters",
+     "Chamber of Commerce statement on the money needed for the business",
+     "Accommodation and health insurance"
+    ]
    },
    {
     "type": "Investment",
@@ -1003,9 +1056,20 @@ export const countries: Country[] = [
     "inv": 250000,
     "prYears": 5,
     "open": true,
-    "note": "€250,000 in an innovative startup, €500,000 in a company or €2m in Italian government bonds",
-    "stay": "Live mainly in Italy",
-    "stayDays": 183
+    "note": "For investors in Italian companies, startups or government bonds, or large donors",
+    "stay": "No minimum stay",
+    "stayDays": 0,
+    "invNote": "€250,000 in an innovative startup, €500,000 in a company, €2m in government bonds or a €1m donation",
+    "fee": 250,
+    "time": "About 30 days for clearance, then a few weeks for the visa",
+    "valid": "2 years, then 3 years",
+    "renew": "Investment kept in full",
+    "need": [
+     "Proof the money is yours and legally earned",
+     "Investment made within 3 months of arriving",
+     "Clearance (nulla osta) from the investor visa committee",
+     "Health insurance"
+    ]
    },
    {
     "type": "Remote work",
@@ -1013,9 +1077,20 @@ export const countries: Country[] = [
     "inv": 0,
     "prYears": 5,
     "open": true,
-    "note": "Highly skilled remote workers earning at least about €28,000 a year",
+    "note": "For highly skilled remote workers, employed or freelance, working for clients outside Italy",
     "stay": "Live there",
-    "stayDays": 183
+    "stayDays": 183,
+    "invNote": "None; income of at least about €28,000 a year",
+    "fee": 250,
+    "time": "About 1–3 months",
+    "valid": "1 year, renewable",
+    "renew": "Same remote work and income",
+    "need": [
+     "Degree or high professional qualification",
+     "At least 6 months of experience in remote work",
+     "Health insurance and a place to live",
+     "Clean criminal record"
+    ]
    },
    {
     "type": "Passive income",
@@ -1023,9 +1098,19 @@ export const countries: Country[] = [
     "inv": 0,
     "prYears": 5,
     "open": true,
-    "note": "Passive income, no work in Italy",
+    "note": "For people living on pensions, dividends, rent or other passive income; no work in Italy",
     "stay": "Live there",
-    "stayDays": 183
+    "stayDays": 183,
+    "invNote": "None; passive income of at least about €31,000 a year, about 20% more for a spouse",
+    "fee": 230,
+    "time": "About 1–3 months",
+    "valid": "1 year, then 2 years",
+    "renew": "Same passive income and home in Italy",
+    "need": [
+     "Proof of steady passive income (not salary)",
+     "A home bought or rented for at least a year",
+     "Health insurance"
+    ]
    }
   ],
   "cost": {
