@@ -531,9 +531,19 @@ export const countries: Country[] = [
     "inv": 0,
     "prYears": 5,
     "open": true,
-    "note": "Points-based; separate DAFT route for US citizens",
+    "note": "For freelancers and business owners whose work serves a Dutch economic interest; scored on a points test. US citizens can use the easier DAFT route instead",
     "stay": "Live there",
-    "stayDays": 183
+    "stayDays": 183,
+    "invNote": "No fixed amount (DAFT for US citizens: at least €4,500 in a Dutch business)",
+    "fee": 430,
+    "time": "About 3–6 months (the points test is assessed by the Netherlands Enterprise Agency)",
+    "valid": "2 years, then renewable for 5",
+    "renew": "Business still active and earning enough to live on",
+    "need": [
+     "At least 90 points on the test: experience, business plan and value for the Netherlands",
+     "Registration with the Dutch Chamber of Commerce",
+     "Required licences and enough income from the business"
+    ]
    },
    {
     "type": "Talent",
@@ -541,9 +551,19 @@ export const countries: Country[] = [
     "inv": 0,
     "prYears": 5,
     "open": true,
-    "note": "Job offer from a recognised sponsor above a salary threshold; the 30% tax ruling may apply",
+    "note": "For employees hired by a recognised Dutch sponsor; family can join and work; the 30% tax ruling may apply",
     "stay": "Live there",
-    "stayDays": 183
+    "stayDays": 183,
+    "invNote": "None; salary of at least about €5,940 a month (€4,360 under 30) in 2026",
+    "fee": 430,
+    "time": "About 2–4 weeks (the employer applies)",
+    "valid": "As long as the job contract, up to 5 years",
+    "renew": "Job with a recognised sponsor at the current salary threshold",
+    "need": [
+     "Job offer from an IND-recognised sponsor",
+     "Salary above the 2026 threshold for your age",
+     "Valid passport; family members apply with you"
+    ]
    }
   ],
   "cost": {
@@ -605,9 +625,19 @@ export const countries: Country[] = [
     "inv": 0,
     "prYears": 5,
     "open": true,
-    "note": "Job offer for a highly qualified role above a salary threshold",
+    "note": "For university graduates with a highly qualified job offer; family can join; after 2 years you can move within the EU more easily",
     "stay": "Live there",
-    "stayDays": 183
+    "stayDays": 183,
+    "invNote": "None; salary of about €57,000 (Brussels) to €64,000–€69,000 (Flanders, Wallonia) a year in 2026",
+    "fee": 370,
+    "time": "About 1–3 months (regional work approval, then the residence card)",
+    "valid": "Up to 3 years (4 in some regions), renewable",
+    "renew": "Same or similar job at the current salary threshold",
+    "need": [
+     "A degree (or equivalent experience in IT)",
+     "Job offer of at least 1 year at the regional salary threshold",
+     "Application through the employer to the regional authority"
+    ]
    }
   ],
   "cost": {
