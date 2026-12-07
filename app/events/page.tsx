@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { shareMeta } from "@/lib/og";
 import Link from "next/link";
 import { upcomingEvents, pastEvents } from "@/lib/events";
 import { longDate, monthYear, weekday, dayOfMonth } from "@/lib/format";
@@ -8,7 +9,7 @@ import { getContent } from "@/lib/content";
 import s from "./events.module.css";
 import { JsonLd, abs } from "@/lib/seo";
 
-export const metadata: Metadata = { title: "Events — Future. Summit", description: "Future. Summit — one-day private conversations for founders, family principals and investors on how we live, build businesses and shape wealth.", alternates: { canonical: "/events" } };
+export const metadata: Metadata = { title: "Events — Future. Summit", description: "Future. Summit — one-day private conversations for founders, family principals and investors on how we live, build businesses and shape wealth.", alternates: { canonical: "/events" }, ...shareMeta({ title: "Events — Future. Summit", cardTitle: "Future. Summit", kicker: "Events", path: "/events" }) };
 export const revalidate = 300;
 
 const WORDS = ["No summits", "One summit", "Two summits", "Three summits", "Four summits", "Five summits"];

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { shareMeta } from "@/lib/og";
 import { notFound, permanentRedirect } from "next/navigation";
 import type { Metadata } from "next";
 import { JsonLd, abs, breadcrumbLd, orgId, seoTitle, seoDesc } from "@/lib/seo";
@@ -17,9 +18,8 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: P): Promise<Metadata> {
   const a = await getArticle((await params).slug);
   if (!a) return {};
-  const img = a.image ? [{ url: a.image, width: 1800, height: 772, alt: a.title }] : undefined;
   const description = seoDesc(a.excerpt);
-  return { title: seoTitle(a.title), description, alternates: { canonical: `/insights/${a.slug}` }, openGraph: { type: "article", title: a.title, description, url: `/insights/${a.slug}`, publishedTime: a.date, authors: [a.author], section: a.topic, tags: [a.topic, "private wealth"], ...(img ? { images: img } : {}) }, twitter: { card: "summary_large_image", title: a.title, description, ...(img ? { images: [a.image!] } : {}) } };
+  return { title: seoTitle(a.title), description, alternates: { canonical: `/insights/${a.slug}` }, ...shareMeta({ title: a.title, description, type: "article", kicker: a.topic, path: `/insights/${a.slug}`, image: a.image, extra: { publishedTime: a.date, authors: [a.author], section: a.topic, tags: [a.topic, "private wealth"] } }) };
 }
 
 export default async function ArticlePage({ params }: P) {

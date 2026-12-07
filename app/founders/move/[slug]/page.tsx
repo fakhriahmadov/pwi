@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { shareMeta } from "@/lib/og";
 import { IntroLink } from "../../IntroLink";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -21,6 +22,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     title: seoTitle(`${c.name} founder visa & residence options`),
     description: seoDesc(`${c.route} and ${n - 1 ? `${n - 1} other route${n > 2 ? "s" : ""}` : "no other routes"} to live and build a company in ${theName(c.name)}: investment, permanent residence (${yrs(c.prYears).toLowerCase()}), company tax ${c.cit}%, stay and citizenship.`),
     alternates: { canonical: `/founders/move/${slug}` },
+    ...shareMeta({ title: `${c.name} founder visa & residence options`, cardTitle: c.name, kicker: "Founder hub · Visas & residence", path: `/founders/move/${slug}` }),
   };
 }
 

@@ -1,4 +1,5 @@
 import { getContent } from "@/lib/content";
+import { shareMeta } from "@/lib/og";
 import { renderMarkdown } from "@/lib/markdown";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
@@ -17,7 +18,7 @@ const DESC: Record<string, string> = {
   cookies: "Which cookies the Private Wealth Institute website uses, what each one does, and how to change your cookie settings.",
   terms: "Terms of use for the Private Wealth Institute website, research, newsletter and Future. Summit registrations.",
 };
-export async function generateMetadata({ params }: P): Promise<Metadata> { const p = (await params).page, d = await read(p); return d ? { title: d.title, description: DESC[p], alternates: { canonical: `/legal/${p}` } } : {}; }
+export async function generateMetadata({ params }: P): Promise<Metadata> { const p = (await params).page, d = await read(p); return d ? { title: d.title, description: DESC[p], alternates: { canonical: `/legal/${p}` }, ...shareMeta({ title: d.title, kicker: "Legal", path: `/legal/${p}` }) } : {}; }
 
 export default async function Legal({ params }: P) {
   const d = await read((await params).page);

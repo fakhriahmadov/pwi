@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { shareMeta } from "@/lib/og";
 import { getLatam } from "@/lib/founder-data";
 import { RichListView } from "./RichListView";
 import { JsonLd, abs, breadcrumbLd, orgId } from "@/lib/seo";
@@ -8,6 +9,7 @@ export const metadata: Metadata = {
   title: "Rich lists: Latin America",
   description: "The largest fortunes in Brazil, Mexico, Chile, Colombia, Argentina and Peru — who holds them, where the money came from, built or inherited.",
   alternates: { canonical: "/insights/rich-lists/latin-america" },
+  ...shareMeta({ title: "Rich lists: Latin America", kicker: "Insights · Lists", path: "/insights/rich-lists/latin-america", description: "The largest fortunes in Brazil, Mexico, Chile, Colombia, Argentina and Peru." }),
 };
 
 export const revalidate = 300;

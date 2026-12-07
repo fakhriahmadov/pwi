@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { shareMeta } from "@/lib/og";
 import Link from "next/link";
 import { getCountries, getCalcSettings } from "@/lib/founder-data";
 import { ProfileForm } from "./ProfileForm";
@@ -11,6 +12,7 @@ export const metadata: Metadata = {
   title: "Founder hub — set up a company abroad",
   description: "What it costs to set up and run a company in 34 countries, with the residence permit it brings. Plan your raise and meet partners at Future. Summit.",
   alternates: { canonical: "/founders" },
+  ...shareMeta({ title: "Founder hub — set up a company abroad", cardTitle: "Founder hub", kicker: "Set up a company abroad", path: "/founders", description: "What it costs to set up and run a company in 34 countries, with the residence permit it brings." }),
 };
 
 const ROUTES = ["Portugal", "Spain", "UAE", "United Kingdom"];

@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation";
+import { shareMeta } from "@/lib/og";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { getArticles, getTopics, topicSlug } from "@/lib/articles";
@@ -12,7 +13,7 @@ export async function generateMetadata({ params }: P): Promise<Metadata> {
   const t = (await getTopics()).find((x) => topicSlug(x) === slug);
   if (!t) return {};
   const list = (await getArticles()).filter((a) => a.topic === t);
-  return { title: seoTitle(`${t} — research and commentary`), description: seoDesc(`${t}: ${list.length} ${list.length === 1 ? "article" : "articles"} from the Private Wealth Institute — ${list.map((a) => a.title).join("; ")}.`), alternates: { canonical: `/insights/topic/${slug}` } };
+  return { title: seoTitle(`${t} — research and commentary`), description: seoDesc(`${t}: ${list.length} ${list.length === 1 ? "article" : "articles"} from the Private Wealth Institute — ${list.map((a) => a.title).join("; ")}.`), alternates: { canonical: `/insights/topic/${slug}` }, ...shareMeta({ title: `${t} — research and commentary`, cardTitle: t, kicker: `Insights · ${list.length} ${list.length === 1 ? "article" : "articles"}`, path: `/insights/topic/${slug}` }) };
 }
 
 export default async function TopicPage({ params }: P) {

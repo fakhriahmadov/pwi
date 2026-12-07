@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { shareMeta } from "@/lib/og";
 import { getUnicorns } from "@/lib/founder-data";
 import { UnicornsView } from "./UnicornsView";
 import { JsonLd, abs, breadcrumbLd, orgId } from "@/lib/seo";
@@ -8,6 +9,7 @@ export const metadata: Metadata = {
   title: "Unicorns",
   description: "Private companies valued at $1bn or more — by region and sector, with Latin America’s fastest risers. From the Private Wealth Institute.",
   alternates: { canonical: "/insights/unicorns" },
+  ...shareMeta({ title: "Unicorns", kicker: "Insights · Lists", path: "/insights/unicorns", description: "Private companies valued at $1bn or more — by region and sector." }),
 };
 
 export const revalidate = 300;

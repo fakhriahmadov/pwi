@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { shareMeta } from "@/lib/og";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { getStory, regionLabel } from "@/lib/news";
@@ -21,8 +22,7 @@ export async function generateMetadata({ params }: P): Promise<Metadata> {
   if (!r) return {};
   const s = r.story, description = seoDesc(s.takeaway || s.body);
   return { title: seoTitle(s.title), description, alternates: { canonical: `/news/${s.slug}` },
-    openGraph: { type: "article", title: s.title, description, url: `/news/${s.slug}`, publishedTime: s.eventDate.toISOString(), modifiedTime: (s.approvedAt ?? s.eventDate).toISOString(), section: regionLabel(s.region), images: [{ url: "/og-default.jpg", width: 1200, height: 630, alt: "Private Wealth Institute — daily brief" }] },
-    twitter: { card: "summary_large_image", title: s.title, description, images: ["/og-default.jpg"] } };
+    ...shareMeta({ title: s.title, description, type: "article", kicker: `Daily brief · ${regionLabel(s.region)}`, path: `/news/${s.slug}`, extra: { publishedTime: s.eventDate.toISOString(), modifiedTime: (s.approvedAt ?? s.eventDate).toISOString(), section: regionLabel(s.region) } }) };
 }
 
 /** Share buttons: LinkedIn, X, email and copy link. */

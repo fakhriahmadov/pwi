@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { shareMeta } from "@/lib/og";
 import Link from "next/link";
 import { getCountries, getWeights, getCalcSettings, reviewed } from "@/lib/founder-data";
 import { MoveTools } from "./MoveTools";
@@ -9,6 +10,7 @@ export const metadata: Metadata = {
   title: { absolute: "Founder visas & residence routes in 34 countries" },
   description: "Compare startup, investment, digital nomad and talent visas in 34 countries: cost, company tax, minimum stay, permanent residence and citizenship.",
   alternates: { canonical: "/founders/move" },
+  ...shareMeta({ title: "Founder visas & residence routes in 34 countries", cardTitle: "Move & build", kicker: "Founder hub · 34 countries", path: "/founders/move", description: "Compare startup, investment, digital nomad and talent visas in 34 countries." }),
 };
 
 export const revalidate = 300;

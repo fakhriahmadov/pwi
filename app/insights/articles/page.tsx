@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { shareMeta } from "@/lib/og";
 import type { Metadata } from "next";
 import { getArticles, pickFeatured } from "@/lib/articles";
 import { InsightsList } from "./InsightsList";
@@ -9,7 +10,7 @@ import { JsonLd, abs } from "@/lib/seo";
 // Content comes from the database: refresh at least every 5 minutes (admin saves refresh at once).
 export const revalidate = 300;
 
-export const metadata: Metadata = { title: "All articles", description: "Every research article from the Private Wealth Institute — on billionaires, family wealth, industries and countries — with charts and reports to download.", alternates: { canonical: "/insights/articles" } };
+export const metadata: Metadata = { title: "All articles", description: "Every research article from the Private Wealth Institute — on billionaires, family wealth, industries and countries — with charts and reports to download.", alternates: { canonical: "/insights/articles" }, ...shareMeta({ title: "All articles", kicker: "Insights", path: "/insights/articles" }) };
 
 /** The article archive (the Insights page shows only the latest five). */
 export default async function Articles() {

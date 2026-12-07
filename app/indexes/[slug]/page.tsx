@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { shareMeta } from "@/lib/og";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { getPublishedIndexes, fmtLevel, fmtPct, fmtBn } from "@/lib/research";
@@ -20,7 +21,7 @@ export async function generateMetadata({ params }: P): Promise<Metadata> {
   const i = (await getPublishedIndexes()).find((x) => x.slug === slug);
   if (!i) return {};
   const r = i.result, l = r.latest;
-  return { title: `${i.name} — wealth index`, description: seoDesc(`${i.description ? i.description.replace(/\.?$/, ".") + " " : ""}${l ? `Level ${fmtLevel(l.level)} in ${l.year} (${r.baseYear} = 100), ${fmtPct(r.changePct)} on the year; ${l.count.toLocaleString("en")} fortunes worth ${fmtBn(l.wealthBn)}.` : ""} By the Private Wealth Institute.`), alternates: { canonical: `/indexes/${i.slug}` } };
+  return { title: `${i.name} — wealth index`, description: seoDesc(`${i.description ? i.description.replace(/\.?$/, ".") + " " : ""}${l ? `Level ${fmtLevel(l.level)} in ${l.year} (${r.baseYear} = 100), ${fmtPct(r.changePct)} on the year; ${l.count.toLocaleString("en")} fortunes worth ${fmtBn(l.wealthBn)}.` : ""} By the Private Wealth Institute.`), alternates: { canonical: `/indexes/${i.slug}` }, ...shareMeta({ title: `${i.name} — wealth index`, cardTitle: i.name, kicker: l ? `Wealth index · ${l.year} level ${fmtLevel(l.level)}` : "Wealth index", path: `/indexes/${i.slug}` }) };
 }
 
 function Bars({ title, rows, color }: { title: string; rows: Breakdown; color: string }) {

@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation";
+import { shareMeta } from "@/lib/og";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { getEvent, isPast, passPriceLabel } from "@/lib/events";
@@ -8,7 +9,7 @@ import { RequestForm } from "./RequestForm";
 type P = { params: Promise<{ slug: string }>; searchParams: Promise<{ pass?: string; cancelled?: string }> };
 export async function generateMetadata({ params }: P): Promise<Metadata> {
   const e = await getEvent((await params).slug);
-  return e ? { title: `${e.registration === "approval" ? "Request an invitation" : "Register"} — ${e.series} ${e.city}`, robots: { index: false } } : {};
+  return e ? { title: `${e.registration === "approval" ? "Request an invitation" : "Register"} — ${e.series} ${e.city}`, robots: { index: false }, ...shareMeta({ title: `${e.registration === "approval" ? "Request an invitation" : "Register"} — ${e.series} ${e.city}`, cardTitle: e.registration === "approval" ? "Request an invitation" : "Register", kicker: `${e.series} ${e.city}`, path: `/events/${e.slug}/register` }) } : {};
 }
 
 export default async function RegisterPage({ params, searchParams }: P) {

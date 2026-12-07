@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { shareMeta } from "@/lib/og";
 import { HeroGrow } from "@/components/HeroGrow";
 import { getArticles } from "@/lib/articles";
 import { upcomingEvents, pastEvents } from "@/lib/events";
@@ -18,7 +19,7 @@ type Pillar = { title?: string; text?: string; link?: string };
 
 // Content comes from the database: refresh at least every 5 minutes (admin saves refresh at once).
 export const revalidate = 300;
-export const metadata: import("next").Metadata = { title: { absolute: "Private Wealth Institute — wealth research, indexes & summits" }, alternates: { canonical: "/" } };
+export const metadata: import("next").Metadata = { title: { absolute: "Private Wealth Institute — wealth research, indexes & summits" }, alternates: { canonical: "/" }, ...shareMeta({ title: "Private Wealth Institute — wealth research, indexes & summits", cardTitle: "How wealth is made, kept and passed on", kicker: "Research · Indexes · Summits", path: "/" }) };
 
 const v = (k: string, val: string) => ({ [k]: val }) as React.CSSProperties;
 

@@ -6,7 +6,7 @@ const nextConfig: NextConfig = {
   // inlineCss: styles arrive inside the page itself, so the first paint does not wait for separate style-sheet downloads.
   experimental: { serverActions: { bodySizeLimit: "6mb" }, inlineCss: true },
   // The investor simulator is served only to confirmed members, so it lives outside public/.
-  outputFileTracingIncludes: { "/investors/simulator": ["./content/investors/**"] },
+  outputFileTracingIncludes: { "/investors/simulator": ["./content/investors/**"], "/og": ["./lib/og-fonts/**"] },
   // The region filter on All news is a pre-built page per region; the address visitors see stays /news?region=…
   async rewrites() {
     return { beforeFiles: [{ source: "/news", has: [{ type: "query", key: "region", value: "(?<region>[a-z-]+)" }], destination: "/news/r/:region" }] };

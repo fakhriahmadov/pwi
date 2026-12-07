@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { shareMeta } from "@/lib/og";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { JsonLd, abs, orgId, isoInZone, countryOf, ownImage, breadcrumbLd, seoTitle, seoDesc } from "@/lib/seo";
@@ -22,8 +23,7 @@ export async function generateMetadata({ params }: P): Promise<Metadata> {
   const img = ownImage(e.cardPhoto, e.photo);
   const desc = seoDesc(description);
   return { title: seoTitle(title), description: desc, alternates: { canonical: `/events/${e.slug}` },
-    openGraph: { type: "website", title, description: desc, url: `/events/${e.slug}`, ...(img ? { images: [{ url: img, alt: `${e.series} ${e.city}` }] } : {}) },
-    twitter: { card: "summary_large_image", title, description: desc, ...(img ? { images: [img] } : {}) } };
+    ...shareMeta({ title, description: desc, cardTitle: `${e.series} ${e.city}`, kicker: `${when}${e.venue ? ` · ${e.venue}` : ""}`, path: `/events/${e.slug}`, image: img }) };
 }
 
 const WORDS = ["", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten", "Eleven", "Twelve"];

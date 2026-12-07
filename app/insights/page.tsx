@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { shareMeta } from "@/lib/og";
 import type { Metadata } from "next";
 import { getArticles } from "@/lib/articles";
 import { reports as fileReports } from "@/content/reports";
@@ -16,7 +17,7 @@ import { getContent } from "@/lib/content";
 // Content comes from the database: refresh at least every 5 minutes (admin saves refresh at once).
 export const revalidate = 300;
 
-export const metadata: Metadata = { title: "Insights", description: "Wealth indexes, research reports and commentary from the Private Wealth Institute on how private wealth is created, kept and passed on.", alternates: { canonical: "/insights" } };
+export const metadata: Metadata = { title: "Insights", description: "Wealth indexes, research reports and commentary from the Private Wealth Institute on how private wealth is created, kept and passed on.", alternates: { canonical: "/insights" }, ...shareMeta({ title: "Insights", kicker: "Research · Indexes · Commentary", path: "/insights" }) };
 const v = (k: string, val: string) => ({ [k]: val }) as React.CSSProperties;
 
 /** Insights = the indexes (main column) + the latest articles and the newsletter (side panel). */

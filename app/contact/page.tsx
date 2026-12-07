@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
+import { shareMeta } from "@/lib/og";
 import { getContent } from "@/lib/content";
 import { ContactForm } from "./ContactForm";
 import { FORM_TOPICS } from "@/lib/enquiry-topics";
 
-export const metadata: Metadata = { title: "Contact", description: "Contact the Private Wealth Institute: introductions for founders moving abroad, investor introductions, partnerships, press, speaking and data requests.", alternates: { canonical: "/contact" } };
+export const metadata: Metadata = { title: "Contact", description: "Contact the Private Wealth Institute: introductions for founders moving abroad, investor introductions, partnerships, press, speaking and data requests.", alternates: { canonical: "/contact" }, ...shareMeta({ title: "Contact", cardTitle: "Contact us", kicker: "Introductions · Partnerships · Press", path: "/contact" }) };
 const TOPICS: string[] = FORM_TOPICS.map((t) => t.id);
 const str = (v: unknown, max: number) => (typeof v === "string" ? v.slice(0, max) : "");
 
