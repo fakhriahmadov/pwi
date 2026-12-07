@@ -2417,7 +2417,18 @@ export const countries: Country[] = [
     "open": true,
     "note": "For freelancers and professionals registered in Romania; no work permit needed, long-stay visa first",
     "stay": "Live in Romania",
-    "stayDays": 183
+    "stayDays": 183,
+    "invNote": "None; enough income to live on, at least the Romanian minimum wage",
+    "fee": 350,
+    "time": "About 1–2 months for the visa, then about 1 month for the permit",
+    "valid": "1 year, renewable",
+    "renew": "Registered activity with income and paid taxes",
+    "need": [
+     "Registration as a self-employed professional (PFA) or licence for your profession",
+     "Proof of qualifications for the activity",
+     "Proof of means and a place to live",
+     "Health insurance"
+    ]
    },
    {
     "type": "Talent",
@@ -2427,7 +2438,18 @@ export const countries: Country[] = [
     "open": true,
     "note": "Job offer with a salary of about the average gross wage (indexed each year) and a degree or relevant experience",
     "stay": "Live in Romania",
-    "stayDays": 183
+    "stayDays": 183,
+    "invNote": "None; salary of at least the Romanian average gross wage (roughly €1,900 a month in 2026)",
+    "fee": 350,
+    "time": "About 1–2 months for the work permit, then the visa",
+    "valid": "Up to 2 years, renewable",
+    "renew": "Job at the current salary threshold",
+    "need": [
+     "Degree, or 5 years of relevant experience (3 in IT)",
+     "Job contract of at least 6 months at the threshold",
+     "Work permit obtained by the employer",
+     "Health insurance"
+    ]
    },
    {
     "type": "Remote work",
@@ -2437,7 +2459,17 @@ export const countries: Country[] = [
     "open": true,
     "note": "About 3× the Romanian average gross wage (roughly €5,500 a month) from clients abroad; up to 2 years",
     "stay": "Live there",
-    "stayDays": 183
+    "stayDays": 183,
+    "invNote": "None; income of at least 3 times the Romanian average gross wage (roughly €5,500 a month) for the past 6 months",
+    "fee": 350,
+    "time": "About 1–2 months",
+    "valid": "1 year, renewable for another year",
+    "renew": "Same remote work and income",
+    "need": [
+     "Contract with a foreign employer, or ownership of a foreign company",
+     "Bank statements for the last 6 months",
+     "Health insurance and a clean criminal record"
+    ]
    }
   ],
   "cost": {
@@ -2501,7 +2533,18 @@ export const countries: Country[] = [
     "open": true,
     "note": "Company that employs local staff or brings investment; assessed case by case",
     "stay": "Live in Bulgaria most of the year",
-    "stayDays": 183
+    "stayDays": 183,
+    "invNote": "None fixed; the company must hire local staff or bring in investment",
+    "fee": 250,
+    "time": "About 2–3 months, including the visa",
+    "valid": "1 year, renewable",
+    "renew": "Company active, with local staff kept on",
+    "need": [
+     "Bulgarian company that you own or manage",
+     "Business plan approved by the investment agency",
+     "Local staff, often at least 10 Bulgarian employees",
+     "Health insurance and a place to live"
+    ]
    },
    {
     "type": "Investment",
@@ -2509,9 +2552,20 @@ export const countries: Country[] = [
     "inv": 512000,
     "prYears": 0,
     "open": true,
-    "note": "About €512,000 (formerly BGN 1 million) in a Bulgarian company or approved fund; leads to permanent residence",
+    "note": "For investors who want permanent residence straight away, with no minimum stay",
     "stay": "No minimum stay",
-    "stayDays": 0
+    "stayDays": 0,
+    "invNote": "About €512,000 (formerly BGN 1 million) in a Bulgarian company or approved fund",
+    "fee": 250,
+    "time": "About 3–6 months, including the investment certificate",
+    "valid": "Permanent residence from the start, renewed every 5 years",
+    "renew": "Investment kept for at least 2 years after permanent residence",
+    "pr": "Permanent residence straight away",
+    "need": [
+     "Certificate from the Bulgarian Investment Agency",
+     "Proof the money is legally earned",
+     "Clean criminal record"
+    ]
    },
    {
     "type": "Talent",
@@ -2521,7 +2575,17 @@ export const countries: Country[] = [
     "open": true,
     "note": "Job offer with a salary of at least the average gross wage and a degree",
     "stay": "Live in Bulgaria",
-    "stayDays": 183
+    "stayDays": 183,
+    "invNote": "None; salary of at least the Bulgarian average gross wage (roughly €1,250 a month)",
+    "fee": 250,
+    "time": "About 1–2 months",
+    "valid": "Up to 4 years, renewable",
+    "renew": "Job at the current salary threshold",
+    "need": [
+     "Degree, or 5 years of relevant experience",
+     "Job contract of at least 6 months at the threshold",
+     "Health insurance"
+    ]
    },
    {
     "type": "Remote work",
@@ -2531,7 +2595,18 @@ export const countries: Country[] = [
     "open": true,
     "note": "New since December 2025; income of roughly €31,000 a year from clients abroad",
     "stay": "Live there",
-    "stayDays": 183
+    "stayDays": 183,
+    "invNote": "None; income of at least about €31,000 a year (50 × the monthly minimum wage)",
+    "fee": 250,
+    "time": "About 1–2 months",
+    "valid": "1 year, renewable for another year",
+    "renew": "Same remote work and income",
+    "need": [
+     "Work for a foreign employer or clients only",
+     "Proof of income",
+     "Health insurance and a place to live",
+     "Apply for the permit within 14 days of arrival"
+    ]
    }
   ],
   "cost": {

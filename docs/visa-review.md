@@ -84,8 +84,8 @@ Every route on a country page (not only the main one) gets: who it is for, inves
 | 22 | Hungary | Done | 7 Dec 2026 | White Card detailed (€3,000 net a month, 1 + 1 year); closed property route note checked. Sources: https://oif.gov.hu/factsheets/white-card-residency-for-digital-nomads · https://nomadtaxguide.com/blog/hungary-white-card-digital-nomad |
 | 23 | Slovenia | Done | 7 Dec 2026 | EU Blue Card (~1.2× average wage) and digital nomad visa (2× average net salary, ~€3,100, 1 year) detailed. Sources: https://www.gov.si/en/news/2025-11-21-temporary-residence-permit-for-digital-nomads/ · https://www.expatden.com/slovenia/slovenia-digital-nomad-visa/ |
 | 24 | Croatia | Done | 7 Dec 2026 | Digital nomad permit detailed (€3,622.50 a month in 2026, up to 18 months, 6 months out before reapplying). Sources: https://mup.gov.hr/aliens-281621/stay-and-work/286833 · https://remoteworkeurope.eu/news/2026/croatia-dnv-income-threshold-3622-2026 |
-| 25 | Romania | To do | | |
-| 26 | Bulgaria | To do | | |
+| 25 | Romania | Done | 7 Dec 2026 | Independent activity, EU Blue Card (average gross wage) and digital nomad visa (3× average wage) detailed; long-stay visa fee rose to €300 in 2026. Sources: https://www.fragomen.com/insights/romania-eu-blue-card-regulations-implemented-alongside-other-reforms.html · https://home-affairs.ec.europa.eu/policies/migration-and-asylum/eu-immigration-portal/highly-qualified-worker-romania_en · https://www.atozserwisplus.com/blog/how-to-migrate-to-romania-in-2026 |
+| 26 | Bulgaria | Done | 7 Dec 2026 | Own-company residence, investment (€512,000, permanent residence), EU Blue Card and digital nomad visa (€31,000 a year) detailed. Sources: https://www.euronews.com/2026/01/07/bulgaria-has-launched-a-digital-nomad-visa-heres-who-is-eligible-and-how-to-apply · https://bnrnews.bg/en/post/410867/bulgaria-now-issues-visas-for-digital-nomads · https://www.investbg.government.bg |
 | 27 | Greece | To do | | |
 | 28 | Montenegro | To do | | |
 | 29 | Malta | To do | | |
