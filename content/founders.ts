@@ -699,9 +699,20 @@ export const countries: Country[] = [
     "inv": 0,
     "prYears": 5,
     "open": true,
-    "note": "Job offer for a skilled role above a salary threshold",
+    "note": "For university graduates (or IT specialists with 3 years' experience) with a skilled job offer; family can join and work",
     "stay": "Live there",
-    "stayDays": 183
+    "stayDays": 183,
+    "invNote": "None; salary of at least about €65,650 a year (from March 2026)",
+    "fee": 160,
+    "time": "About 1–2 months for the temporary authorisation, then the residence card",
+    "valid": "Up to 4 years (or the contract length + 3 months), renewable",
+    "renew": "Job at the current salary threshold",
+    "pr": "After 5 years (time in other EU Blue Card countries can count)",
+    "need": [
+     "Job offer of at least 6 months at the salary threshold",
+     "A degree, or 3 years of IT experience",
+     "Declaration of arrival and medical check after you arrive"
+    ]
    },
    {
     "type": "Investment",
@@ -773,9 +784,20 @@ export const countries: Country[] = [
     "inv": 0,
     "prYears": 3,
     "open": true,
-    "note": "For liberal professions such as IT, consulting, design and writing",
+    "note": "For liberal professions such as IT, consulting, design, writing and teaching, working for your own clients",
     "stay": "Live there",
-    "stayDays": 183
+    "stayDays": 183,
+    "invNote": "None; enough income from clients to live on (letters of intent help)",
+    "fee": 175,
+    "time": "1–3 months for the visa, longer in big cities",
+    "valid": "Up to 3 years, renewable",
+    "renew": "Freelance work still paying your living costs and taxes",
+    "pr": "After 3 years with a successful business (otherwise 5)",
+    "need": [
+     "Letters of intent or contracts from German clients",
+     "Professional qualification or licence for your field",
+     "Health insurance; a pension plan if you are over 45"
+    ]
    },
    {
     "type": "Talent",
@@ -783,9 +805,20 @@ export const countries: Country[] = [
     "inv": 0,
     "prYears": 2,
     "open": true,
-    "note": "Job offer paying at least €50,700 a year (2026; €45,934 in shortage jobs)",
+    "note": "For university graduates (or IT specialists with 3 years' experience) with a skilled job offer; family can join and work",
     "stay": "Live there",
-    "stayDays": 183
+    "stayDays": 183,
+    "invNote": "None; salary of at least €50,700 a year (2026; €45,934 in shortage jobs and for new graduates)",
+    "fee": 175,
+    "time": "About 1–3 months (faster with the employer's fast-track procedure)",
+    "valid": "Up to 4 years, renewable",
+    "renew": "Job at the current salary threshold",
+    "pr": "After 21 months with German B1, or 27 months with A1",
+    "need": [
+     "A recognised degree, or 3 years of IT experience",
+     "Job offer at the salary threshold",
+     "Health insurance"
+    ]
    },
    {
     "type": "Talent",
@@ -793,9 +826,20 @@ export const countries: Country[] = [
     "inv": 0,
     "prYears": 5,
     "open": true,
-    "note": "Points-based visa to look for work for up to a year, with part-time work allowed",
+    "note": "Points-based visa to come to Germany and look for a job, with part-time work and trial jobs allowed",
     "stay": "Live there",
-    "stayDays": 183
+    "stayDays": 183,
+    "invNote": "None; about €1,100 a month in savings or a blocked account",
+    "fee": 75,
+    "time": "About 1–3 months",
+    "valid": "Up to 1 year; then switch to a work permit or Blue Card",
+    "renew": "Cannot be renewed as a job search; switch once you find work",
+    "pr": "Not directly: counts once you switch to a work permit",
+    "need": [
+     "A recognised qualification, or 6 points (education, experience, languages, age, ties to Germany)",
+     "German at A1 or English at B2",
+     "Proof of funds and health insurance"
+    ]
    }
   ],
   "cost": {
