@@ -1721,9 +1721,20 @@ export const countries: Country[] = [
     "inv": 16000,
     "prYears": 5,
     "open": true,
-    "note": "€16,000 in the business as a sole trader, or €65,000 as a company shareholder",
+    "note": "For people running an established business in Estonia, as a sole trader or a company shareholder",
     "stay": "Live there",
-    "stayDays": 183
+    "stayDays": 183,
+    "invNote": "€16,000 put into the business as a sole trader, or €65,000 as a shareholder in an Estonian company",
+    "fee": 380,
+    "time": "About 1–2 months",
+    "valid": "Up to 5 years, renewable",
+    "renew": "Business still active and the investment kept",
+    "need": [
+     "Business plan and proof the capital is invested in Estonia",
+     "Company registered in Estonia",
+     "Proof of legal income for living costs",
+     "Health insurance"
+    ]
    },
    {
     "type": "Talent",
@@ -1731,9 +1742,19 @@ export const countries: Country[] = [
     "inv": 0,
     "prYears": 5,
     "open": true,
-    "note": "Job offer for a skilled role above a salary threshold",
+    "note": "For university graduates (or people with 5 years' experience) with a skilled job offer",
     "stay": "Live there",
-    "stayDays": 183
+    "stayDays": 183,
+    "invNote": "None; salary of at least about 1.5 times the Estonian average wage (roughly €3,000 a month)",
+    "fee": 280,
+    "time": "About 1–2 months",
+    "valid": "Up to 4 years (job contract plus 3 months), renewable",
+    "renew": "Job at the current salary threshold",
+    "need": [
+     "Degree or 5 years of relevant experience",
+     "Job contract of at least 6 months",
+     "Health insurance"
+    ]
    },
    {
     "type": "Remote work",
@@ -1741,9 +1762,19 @@ export const countries: Country[] = [
     "inv": 0,
     "prYears": 99,
     "open": true,
-    "note": "Income of at least €4,500 a month; up to a year, no path to residence",
+    "note": "For remote workers employed by, or freelancing for, companies outside Estonia",
     "stay": "Live there",
-    "stayDays": 183
+    "stayDays": 183,
+    "invNote": "None; income of at least €4,500 a month before tax for the past 6 months",
+    "fee": 100,
+    "time": "About 2–4 weeks",
+    "valid": "Up to 1 year; not renewable as a residence permit",
+    "renew": "Cannot be renewed into residence; apply again or switch route",
+    "need": [
+     "Contract with a foreign employer or clients",
+     "Bank statements showing the income",
+     "Health insurance and a clean record"
+    ]
    }
   ],
   "cost": {
