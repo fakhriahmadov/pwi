@@ -2652,32 +2652,32 @@ export const countries: Country[] = [
  },
  {
   "name": "Chile",
-  "route": "Start-Up Chile and visa support",
-  "who": "A government accelerator for founders building from Chile, with support for the residence process.",
+  "route": "Start-Up Chile (with Tech Visa)",
+  "who": "A government accelerator that funds selected founders and fast-tracks a two-year visa to build from Chile.",
   "inv": 0,
-  "invNote": "Equity-free funding for selected teams",
+  "invNote": "No investment needed: selected teams get CLP 15–75 million (about €14,000–€70,000) equity-free",
   "fee": 200,
   "setup": 1500,
   "acct": 1500,
-  "time": "1–3 months",
-  "valid": "1–2 years",
+  "time": "About 1 month after selection",
+  "valid": "2 years (temporary residence)",
   "pr": "After 2 years",
   "cit": 27,
   "pit": "40%",
   "div": 10,
   "need": [
-   "Selection into the programme",
-   "A scalable business",
-   "A plan to operate from Chile"
+   "Selection in a Start-Up Chile call (Build, Ignite or Growth)",
+   "A scalable, tech-based business",
+   "Temporary residence applied for before the funding agreement is signed"
   ],
   "pros": [
    "Equity-free funding for selected teams",
-   "Base for Latin American expansion",
-   "Low set-up costs"
+   "Company tax falling to 23% by 2029 (12.5% for small firms until 2027)",
+   "Base for Latin American expansion"
   ],
   "cons": [
-   "Smaller domestic market",
-   "High company tax rate",
+   "Selection is competitive and calls open only a few times a year",
+   "Company tax still 27% in 2026",
    "Distance from Europe and the US"
   ],
   "renew": "Programme and business still active",
@@ -2686,7 +2686,7 @@ export const countries: Country[] = [
   "citizen": "After 5 years",
   "citYears": 5,
   "dual": "Yes",
-  "lang": "None",
+  "lang": "None (Spanish needed day to day)",
   "prYears": 2,
   "english": false,
   "eu": false,
@@ -2697,7 +2697,17 @@ export const countries: Country[] = [
     "inv": 0,
     "prYears": 2,
     "open": true,
-    "note": "Investment in a Chilean business",
+    "note": "Investment in a Chilean business; no fixed amount, assessed case by case",
+    "stay": "Live mainly there",
+    "stayDays": 183
+   },
+   {
+    "type": "Talent",
+    "name": "Tech Visa for professionals",
+    "inv": 0,
+    "prYears": 2,
+    "open": true,
+    "note": "Fast-track temporary residence for tech specialists with a job offer from a certified Chilean company",
     "stay": "Live mainly there",
     "stayDays": 183
    }
@@ -2708,9 +2718,10 @@ export const countries: Country[] = [
    "office": 800,
    "acct": 1500,
    "pay": 300,
-   "permit": "Residence with Start-Up Chile · 1–2 years",
+   "permit": "Temporary residence via Start-Up Chile · 2 years",
    "family": "Can join you",
    "market": "Latin America"
-  }
+  },
+  "routeType": "Startup"
  }
 ];
