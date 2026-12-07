@@ -80,8 +80,8 @@ Every route on a country page (not only the main one) gets: who it is for, inves
 | 18 | Latvia | Done | 7 Dec 2026 | Only other route (residence through property) is closed; note checked, no change. Source: Pass 1 review of the 2026 Immigration Law |
 | 19 | Lithuania | Done | 7 Dec 2026 | Shareholder/manager permit (€14,000 / €28,000, 33% ownership, 1 employee) and company investment (€300,000 + jobs) detailed; €160 permit + €140 visa. Sources: https://www.deloitte.com/lt/en/services/legal/perspectives/trp-for-business---work-purposes--in-lithuania.html · https://armenian-lawyer.com/business-immigration/lithuanias-business-residency-requirements-for-2025-capital-employment-and-activity-thresholds/ · https://www.migracija.lt |
 | 20 | Poland | Done | 7 Dec 2026 | EU Blue Card detailed (PLN 13,355 a month, PLN 440 + 100 fees, 1–9 months). Sources: https://mos.cudzoziemcy.gov.pl/ru/baza-pytan-i-odpowiedzi/zezwolenia-pobyt-i-praca/niebieska-karta-ue/ · https://home-affairs.ec.europa.eu/policies/migration-and-asylum/eu-immigration-portal/eu-blue-card/eu-blue-card-poland_en |
-| 21 | Czech Republic | To do | | |
-| 22 | Hungary | To do | | |
+| 21 | Czech Republic | Done | 7 Dec 2026 | EU Blue Card (CZK 73,823 from May 2026) and digital nomad route (IT professionals, ~1.5× average wage) detailed. Sources: https://www.envoyglobal.com/news-alert/czechia-eu-blue-card-salary-threshold-increases-2026/ · https://expats.cz/czech-news/article/a-new-salary-threshold-is-changing-who-can-qualify-for-the-czech-blue-card · https://www.mpo.gov.cz |
+| 22 | Hungary | Done | 7 Dec 2026 | White Card detailed (€3,000 net a month, 1 + 1 year); closed property route note checked. Sources: https://oif.gov.hu/factsheets/white-card-residency-for-digital-nomads · https://nomadtaxguide.com/blog/hungary-white-card-digital-nomad |
 | 23 | Slovenia | To do | | |
 | 24 | Croatia | To do | | |
 | 25 | Romania | To do | | |

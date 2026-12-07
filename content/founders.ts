@@ -2068,9 +2068,19 @@ export const countries: Country[] = [
     "inv": 0,
     "prYears": 5,
     "open": true,
-    "note": "Job offer for a skilled role above a salary threshold",
+    "note": "For university graduates (or IT specialists with 3 years' experience) with a skilled job offer of at least 6 months",
     "stay": "Live there",
-    "stayDays": 183
+    "stayDays": 183,
+    "invNote": "None; salary of at least CZK 73,823 a month (about €2,950, from May 2026)",
+    "fee": 100,
+    "time": "About 1–3 months",
+    "valid": "Up to 2 years (job contract plus 3 months), renewable",
+    "renew": "Job at the current salary threshold",
+    "need": [
+     "Degree of 3 years or more, or 3 years of IT experience",
+     "Job contract of at least 6 months at the threshold",
+     "Health insurance and a place to live"
+    ]
    },
    {
     "type": "Remote work",
@@ -2078,9 +2088,20 @@ export const countries: Country[] = [
     "inv": 0,
     "prYears": 99,
     "open": true,
-    "note": "IT professionals from selected countries",
+    "note": "For highly skilled IT professionals from a short list of countries (such as the US, UK, Canada, Australia and Japan)",
     "stay": "Live there",
-    "stayDays": 183
+    "stayDays": 183,
+    "invNote": "None; income of at least about 1.5 times the Czech average wage (roughly €2,900 a month)",
+    "fee": 100,
+    "time": "About 1–3 months",
+    "valid": "Up to 1 year, renewable",
+    "renew": "Same remote work and income",
+    "need": [
+     "Citizenship of an eligible country",
+     "Degree or 3 years of IT experience",
+     "Contracts with foreign clients or employer",
+     "Health insurance and a place to live"
+    ]
    }
   ],
   "cost": {
@@ -2141,9 +2162,19 @@ export const countries: Country[] = [
     "inv": 0,
     "prYears": 99,
     "open": true,
-    "note": "For remote workers employed abroad",
+    "note": "For remote workers employed by, or owning, a company outside Hungary; no work for Hungarian clients",
     "stay": "Live there",
-    "stayDays": 183
+    "stayDays": 183,
+    "invNote": "None; net income of at least €3,000 a month for the past 6 months",
+    "fee": 110,
+    "time": "About 1 month",
+    "valid": "1 year, renewable once for another year",
+    "renew": "Same remote work and income kept up",
+    "need": [
+     "Contract with a foreign employer, or ownership of a foreign company",
+     "6 months of bank statements",
+     "Health insurance and a place to live"
+    ]
    },
    {
     "type": "Real estate",
