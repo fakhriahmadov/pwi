@@ -2385,7 +2385,7 @@ export const countries: Country[] = [
   "route": "Golden Visa for entrepreneurs",
   "who": "Long-term residence for entrepreneurs who own or found an approved or qualifying project.",
   "inv": 125000,
-  "invNote": "About €125k project value, or an approval",
+  "invNote": "A project worth at least AED 500,000 (about €120,000), or approval from an accredited incubator",
   "fee": 3000,
   "setup": 10000,
   "acct": 4000,
@@ -2396,19 +2396,19 @@ export const countries: Country[] = [
   "pit": "0%",
   "div": 0,
   "need": [
-   "An approved or qualifying business",
-   "Proof of the project’s value or an endorsement",
-   "A company in a free zone or on the mainland"
+   "A UAE company (free zone or mainland) worth at least AED 500,000, or an incubator endorsement",
+   "Approval from the economy ministry or the local economic department",
+   "Health insurance"
   ],
   "pros": [
    "No personal income tax",
-   "Fast set-up",
-   "Ten-year residence without a local sponsor"
+   "Company tax 0% on the first AED 375,000 of profit",
+   "Ten-year residence without a local sponsor, family included"
   ],
   "cons": [
    "Higher set-up and office costs",
    "Citizenship rarely available",
-   "9% company tax above a profit threshold"
+   "9% company tax above AED 375,000 of profit"
   ],
   "renew": "Keep the qualifying business or investment",
   "stay": "No minimum stay",
@@ -2424,12 +2424,32 @@ export const countries: Country[] = [
    {
     "type": "Real estate",
     "name": "Golden Visa through property",
-    "inv": 500000,
+    "inv": 470000,
     "prYears": 99,
     "open": true,
-    "note": "From about €500,000 (AED 2m); 10-year residence",
+    "note": "Property worth at least AED 2 million (about €470,000); 10-year residence",
     "stay": "No minimum stay",
     "stayDays": 0
+   },
+   {
+    "type": "Investment",
+    "name": "Golden Visa for investors",
+    "inv": 470000,
+    "prYears": 99,
+    "open": true,
+    "note": "AED 2 million in an approved fund or company capital, or a company paying AED 250,000 a year in tax",
+    "stay": "No minimum stay",
+    "stayDays": 0
+   },
+   {
+    "type": "Self-employed",
+    "name": "Green Visa for freelancers",
+    "inv": 0,
+    "prYears": 99,
+    "open": true,
+    "note": "5-year self-sponsored residence; a freelance permit plus a degree or about AED 360,000 a year income",
+    "stay": "Live there",
+    "stayDays": 183
    },
    {
     "type": "Remote work",
@@ -2437,7 +2457,7 @@ export const countries: Country[] = [
     "inv": 0,
     "prYears": 99,
     "open": true,
-    "note": "For people earning from employers abroad",
+    "note": "About US$3,500 a month from an employer or own company abroad; 1 year, renewable",
     "stay": "Live there",
     "stayDays": 183
    }
@@ -2458,8 +2478,8 @@ export const countries: Country[] = [
   "route": "EntrePass",
   "who": "For founders starting a venture-backed or innovative business in Singapore.",
   "inv": 0,
-  "invNote": "Funding or innovation criteria",
-  "fee": 200,
+  "invNote": "No fixed amount: venture funding, intellectual property, research ties or a strong track record",
+  "fee": 230,
   "setup": 3000,
   "acct": 3000,
   "time": "About 8 weeks",
@@ -2469,24 +2489,24 @@ export const countries: Country[] = [
   "pit": "24%",
   "div": 0,
   "need": [
-   "A registered Singapore company",
-   "Evidence of funding, innovation or expertise",
+   "A Singapore private limited company (or one you will register)",
+   "At least one EntrePass criterion: venture funding, own intellectual property, research ties or a strong track record",
    "A business plan"
   ],
   "pros": [
    "Hub for Asia-Pacific",
-   "Low tax and no dividend tax",
+   "17% company tax with start-up exemptions; no dividend tax",
    "Efficient government"
   ],
   "cons": [
    "High living and office costs",
-   "Renewal needs business targets",
+   "Renewal needs local spending and hiring targets",
    "Permanent residence not guaranteed"
   ],
   "renew": "Business meets spending and hiring targets",
   "stay": "Live in Singapore",
   "stayDays": 183,
-  "citizen": "Case by case",
+  "citizen": "Case by case, usually after 2 years as a permanent resident",
   "citYears": 99,
   "dual": "No",
   "lang": "None",
@@ -2497,10 +2517,30 @@ export const countries: Country[] = [
    {
     "type": "Investment",
     "name": "Global Investor Programme",
-    "inv": 7000000,
-    "prYears": 2,
+    "inv": 6600000,
+    "prYears": 0,
     "open": true,
-    "note": "From about €7m (S$10m)",
+    "note": "S$10 million in a Singapore business with hiring targets, or S$25 million in an approved fund; permanent residence from the start",
+    "stay": "Live there",
+    "stayDays": 183
+   },
+   {
+    "type": "Talent",
+    "name": "Employment Pass",
+    "inv": 0,
+    "prYears": 99,
+    "open": true,
+    "note": "Job offer paying at least about S$5,600 a month (more in finance), scored under the COMPASS points system; permanent residence case by case",
+    "stay": "Live there",
+    "stayDays": 183
+   },
+   {
+    "type": "Talent",
+    "name": "ONE Pass (Overseas Networks and Expertise Pass)",
+    "inv": 0,
+    "prYears": 99,
+    "open": true,
+    "note": "For top talent earning about S$30,000 a month or with outstanding achievements; 5 years, can run several companies",
     "stay": "Live there",
     "stayDays": 183
    }
@@ -2518,52 +2558,82 @@ export const countries: Country[] = [
  },
  {
   "name": "Canada",
-  "route": "Start-up Visa Program",
-  "who": "Permanent residence for founders backed by a designated venture fund, angel group or incubator.",
-  "inv": 50000,
-  "invNote": "From about €50k by a designated investor",
-  "fee": 1300,
+  "route": "Owner-operator work permit (C11)",
+  "who": "For founders who buy or start a Canadian business they control and run themselves. A work permit, not permanent residence.",
+  "inv": 0,
+  "invNote": "No fixed minimum; the investment must be substantial and the business must benefit Canada",
+  "fee": 110,
   "setup": 2000,
   "acct": 3000,
-  "time": "Often over a year",
-  "valid": "Permanent residence",
-  "pr": "From the start",
+  "time": "Several months",
+  "valid": "Usually 1–2 years, renewable",
+  "pr": "Not by itself: later through Express Entry or a provincial programme",
   "cit": 26.5,
   "pit": "53%",
   "div": 39,
   "need": [
-   "Support from a designated organisation",
-   "Qualifying ownership in the company",
-   "Language and settlement-funds requirements"
+   "At least 50% ownership of a Canadian business you run",
+   "A business plan showing jobs or other benefits for Canada",
+   "Proof of funds and a substantial investment"
   ],
   "pros": [
-   "Permanent residence for the whole family",
+   "Family can come with you (spouse can work)",
    "Access to the North American market",
    "Strong universities and talent"
   ],
   "cons": [
-   "Long processing times",
-   "High personal tax",
-   "Needs backing from a designated organisation"
+   "The Start-up Visa closed in 2026; its replacement pilot is not open yet",
+   "Permanent residence is not guaranteed",
+   "High personal tax"
   ],
-  "renew": "Permanent residence: no business test after landing",
-  "stay": "2 years in Canada in every 5",
-  "stayDays": 146,
+  "renew": "Business still active and benefiting Canada",
+  "stay": "Live in Canada",
+  "stayDays": 183,
   "citizen": "After 3 years",
   "citYears": 3,
   "dual": "Yes",
   "lang": "English or French CLB 4",
-  "prYears": 0,
+  "prYears": 2,
   "english": true,
   "eu": false,
   "alts": [
+   {
+    "type": "Startup",
+    "name": "Start-up Visa Program",
+    "inv": 50000,
+    "prYears": 0,
+    "open": false,
+    "note": "Paused: no new commitment certificates since 2025 and final applications closed on 30 June 2026; a new High Impact Start-up Pilot is announced but not open",
+    "stay": "2 years in Canada in every 5",
+    "stayDays": 146
+   },
+   {
+    "type": "Self-employed",
+    "name": "Self-employed Persons Program",
+    "inv": 0,
+    "prYears": 0,
+    "open": false,
+    "note": "Paused since April 2024 until further notice",
+    "stay": "2 years in Canada in every 5",
+    "stayDays": 146
+   },
+   {
+    "type": "Investment",
+    "name": "Provincial entrepreneur streams",
+    "inv": 100000,
+    "prYears": 2,
+    "open": true,
+    "note": "Each province sets its own rules, often CA$150,000–CA$600,000 investment and net-worth tests; work permit first, permanent residence once the business runs",
+    "stay": "Live in the province",
+    "stayDays": 183
+   },
    {
     "type": "Talent",
     "name": "Express Entry",
     "inv": 0,
     "prYears": 0,
     "open": true,
-    "note": "Skilled workers, points-based; permanent from the start",
+    "note": "Skilled workers, points-based; Canadian work experience helps; permanent from the start",
     "stay": "Live there",
     "stayDays": 183
    }
@@ -2574,10 +2644,11 @@ export const countries: Country[] = [
    "office": 1200,
    "acct": 3000,
    "pay": 400,
-   "permit": "Start-up Visa · permanent residence",
+   "permit": "Owner-operator work permit · 1–2 years, renewable",
    "family": "Included",
    "market": "North America"
-  }
+  },
+  "routeType": "Self-employed"
  },
  {
   "name": "Chile",
