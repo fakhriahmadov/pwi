@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { redirect } from "next/navigation";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = { title: "Newsletter", robots: { index: false } };
@@ -9,7 +10,9 @@ const COPY: Record<string, [string, string]> = {
 };
 
 export default async function Newsletter({ searchParams }: { searchParams: Promise<{ status?: string }> }) {
-  const [title, body] = COPY[(await searchParams).status || ""] || COPY.invalid;
+  const status = (await searchParams).status;
+  if (!status) redirect("/insights#newsletter"); // typed or linked without a status: go to the sign-up
+  const [title, body] = COPY[status] || COPY.invalid;
   return (
     <section className="paper"><div className="wrap stack" style={{ ["--g" as string]: "16px", maxWidth: 880 }}>
       <h1 className="h2-big">{title}<span className="dot">.</span></h1>

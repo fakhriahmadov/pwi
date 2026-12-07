@@ -12,7 +12,10 @@ export function IndexChart({ series, color, spark = false, label }: { series: Po
   const y = (v: number) => H - PY - ((v - lo) / (hi - lo)) * (H - PY * 2);
   const d = series.map((p, i) => `${i ? "L" : "M"}${x(i).toFixed(1)},${y(p.level).toFixed(1)}`).join(" ");
   const last = series[series.length - 1];
-  const ticks = [lo + (hi - lo) * 0.1, 100, lo + (hi - lo) * 0.9].filter((t, i, a) => a.findIndex((u) => Math.abs(u - t) < (hi - lo) * 0.12) === i);
+  // Round gridlines (e.g. 100, 120, 140) and always the base line at 100.
+  const step = [5, 10, 20, 25, 50, 100, 200, 250, 500].find((st) => (hi - lo) / st <= 4) ?? 1000;
+  const ticks: number[] = [100];
+  for (let t = Math.ceil(lo / step) * step; t <= hi; t += step) if (Math.abs(t - 100) >= step * 0.5) ticks.push(t);
   const svg = (
     <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio={spark ? undefined : "none"} style={spark ? { width: "100%", height: "auto", display: "block" } : { position: "absolute", inset: 0, width: "100%", height: "100%", overflow: "visible" }} role="img" aria-label={`${label}: ${series[0].year} ${series[0].level.toFixed(1)} to ${last.year} ${last.level.toFixed(1)}`}>
       {!spark && ticks.map((t) => <line key={t} x1={PX} x2={W - PX} y1={y(t)} y2={y(t)} stroke={t === 100 ? "#8C877F" : "#E3DCCF"} strokeDasharray={t === 100 ? "4 4" : undefined} vectorEffect="non-scaling-stroke" />)}
@@ -24,7 +27,7 @@ export function IndexChart({ series, color, spark = false, label }: { series: Po
   if (spark) return svg;
   // Labels are HTML (not SVG text) so they stay readable at any width.
   const pc = (v: number, of: number) => `${(v / of) * 100}%`;
-  const shown = series.filter((_, i) => i === 0 || i === series.length - 1 || series.length <= 8 || i % 2 === 0);
+  const shown = series.filter((_, i) => i === 0 || i === series.length - 1 || series.length <= 8 || (i % 2 === 0 && i !== series.length - 2));
   return (
     <div className="chart">
       <div className="chart-plot">

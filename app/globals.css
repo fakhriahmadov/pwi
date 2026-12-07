@@ -1065,3 +1065,9 @@ body:has(.admin) .site-header,body:has(.admin) .site-footer{display:none}
 .ct-done{grid-column:1/-1;max-width:640px;display:flex;flex-direction:column;gap:18px}
 .ct-done p{margin:0;color:var(--ink-body)}
 @media (max-width:880px){.ct-grid{grid-template-columns:minmax(0,1fr)}.ct-side{position:static}.ct-req{display:none}}
+
+/* Phones: give small text links (footer, "← back" links, breadcrumbs, source links) a tap area of at least 24px
+   without moving anything — the padding is cancelled by an equal negative margin. */
+@media (pointer:coarse){
+  .site-footer a,a.fh-k,a.kicker,a.ls-back,a.story-back,a.side-more,nav.muted a,dd a,.sources a,li>a[target=_blank]{padding-block:4px;margin-block:-4px}
+}

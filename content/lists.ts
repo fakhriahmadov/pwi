@@ -8,13 +8,49 @@ export const listsUpdated = "December 2026";
 export const regions = [["all", "All regions"], ["latam", "Latin America"], ["europe", "Europe"], ["na", "North America"], ["asia", "Asia"], ["mea", "Middle East & Africa"]] as const;
 export const unicorns: Unicorn[] = [
  {
+  "name": "Databricks",
+  "what": "Data and AI platform",
+  "country": "United States",
+  "region": "na",
+  "sector": "AI",
+  "valueBn": 190,
+  "since": 2019
+ },
+ {
+  "name": "Stripe",
+  "what": "Online payments",
+  "country": "United States",
+  "region": "na",
+  "sector": "Fintech",
+  "valueBn": 159,
+  "since": 2014
+ },
+ {
   "name": "Revolut",
   "what": "Digital banking",
   "country": "United Kingdom",
   "region": "europe",
   "sector": "Fintech",
-  "valueBn": 45,
+  "valueBn": 115,
   "since": 2018
+ },
+ {
+  "name": "Anduril",
+  "what": "Defence technology",
+  "country": "United States",
+  "region": "na",
+  "sector": "Hardware",
+  "valueBn": 61,
+  "since": 2019
+ },
+ {
+  "name": "Mistral AI",
+  "what": "Open AI models",
+  "country": "France",
+  "region": "europe",
+  "sector": "AI",
+  "valueBn": 24,
+  "since": 2023
  },
  {
   "name": "Celonis",
@@ -35,24 +71,6 @@ export const unicorns: Unicorn[] = [
   "since": 2019
  },
  {
-  "name": "Mistral AI",
-  "what": "Open AI models",
-  "country": "France",
-  "region": "europe",
-  "sector": "AI",
-  "valueBn": 6,
-  "since": 2023
- },
- {
-  "name": "Kavak",
-  "what": "Used-car marketplace",
-  "country": "Mexico",
-  "region": "latam",
-  "sector": "Marketplace",
-  "valueBn": 8.7,
-  "since": 2020
- },
- {
   "name": "Rappi",
   "what": "Delivery super-app",
   "country": "Colombia",
@@ -71,13 +89,40 @@ export const unicorns: Unicorn[] = [
   "since": 2019
  },
  {
+  "name": "Zepto",
+  "what": "Quick commerce",
+  "country": "India",
+  "region": "asia",
+  "sector": "Consumer",
+  "valueBn": 4.5,
+  "since": 2023
+ },
+ {
+  "name": "Tabby",
+  "what": "Buy now, pay later",
+  "country": "Saudi Arabia",
+  "region": "mea",
+  "sector": "Fintech",
+  "valueBn": 4.5,
+  "since": 2023
+ },
+ {
   "name": "Creditas",
   "what": "Secured lending",
   "country": "Brazil",
   "region": "latam",
   "sector": "Fintech",
-  "valueBn": 4.8,
+  "valueBn": 3.3,
   "since": 2020
+ },
+ {
+  "name": "Flutterwave",
+  "what": "Payments for Africa",
+  "country": "Nigeria",
+  "region": "mea",
+  "sector": "Fintech",
+  "valueBn": 3.25,
+  "since": 2021
  },
  {
   "name": "Ualá",
@@ -85,8 +130,17 @@ export const unicorns: Unicorn[] = [
   "country": "Argentina",
   "region": "latam",
   "sector": "Fintech",
-  "valueBn": 2.75,
+  "valueBn": 3.2,
   "since": 2021
+ },
+ {
+  "name": "Kavak",
+  "what": "Used-car marketplace",
+  "country": "Mexico",
+  "region": "latam",
+  "sector": "Marketplace",
+  "valueBn": 2.2,
+  "since": 2020
  },
  {
   "name": "Bitso",
@@ -107,60 +161,6 @@ export const unicorns: Unicorn[] = [
   "since": 2021
  },
  {
-  "name": "Habi",
-  "what": "Home buying",
-  "country": "Colombia",
-  "region": "latam",
-  "sector": "Proptech",
-  "valueBn": 1,
-  "since": 2021
- },
- {
-  "name": "Stripe",
-  "what": "Online payments",
-  "country": "United States",
-  "region": "na",
-  "sector": "Fintech",
-  "valueBn": 70,
-  "since": 2014
- },
- {
-  "name": "Databricks",
-  "what": "Data and AI platform",
-  "country": "United States",
-  "region": "na",
-  "sector": "AI",
-  "valueBn": 62,
-  "since": 2019
- },
- {
-  "name": "Anduril",
-  "what": "Defence technology",
-  "country": "United States",
-  "region": "na",
-  "sector": "Hardware",
-  "valueBn": 30,
-  "since": 2019
- },
- {
-  "name": "Shein",
-  "what": "Online fashion",
-  "country": "Singapore",
-  "region": "asia",
-  "sector": "Consumer",
-  "valueBn": 66,
-  "since": 2018
- },
- {
-  "name": "Zepto",
-  "what": "Quick commerce",
-  "country": "India",
-  "region": "asia",
-  "sector": "Consumer",
-  "valueBn": 5,
-  "since": 2023
- },
- {
   "name": "Ninja",
   "what": "Quick commerce",
   "country": "Saudi Arabia",
@@ -170,21 +170,12 @@ export const unicorns: Unicorn[] = [
   "since": 2023
  },
  {
-  "name": "Tabby",
-  "what": "Buy now, pay later",
-  "country": "Saudi Arabia",
-  "region": "mea",
-  "sector": "Fintech",
-  "valueBn": 3.3,
-  "since": 2023
- },
- {
-  "name": "Flutterwave",
-  "what": "Payments for Africa",
-  "country": "Nigeria",
-  "region": "mea",
-  "sector": "Fintech",
-  "valueBn": 3,
+  "name": "Habi",
+  "what": "Home buying",
+  "country": "Colombia",
+  "region": "latam",
+  "sector": "Proptech",
+  "valueBn": 1,
   "since": 2021
  }
 ];

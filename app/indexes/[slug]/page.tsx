@@ -97,7 +97,7 @@ export default async function IndexPage({ params }: P) {
         </div>
       </section>
 
-      {r.latest && (
+      {r.latest && [r.byRegion, r.byCountry, r.byIndustry, r.byGeneration].some((b) => b.length > 0) && (
         <section className="paper">
           <div className="wrap stack" style={v("--g", "32px")}>
             <div className="stack" style={v("--g", "8px")}><span className="kicker">Breakdown · {r.latest.year}</span><h2 className="h2">Where the wealth sits</h2><p className="muted" style={{ fontSize: 14 }}>Combined wealth and number of fortunes. Top ten in each view.</p></div>

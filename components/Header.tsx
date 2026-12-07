@@ -15,6 +15,11 @@ export function Header({ next }: { next: Next }) {
   const accountHref = me ? (me.role === "admin" ? "/admin" : "/account") : "/signin";
   const accountLabel = me ? (me.role === "admin" ? "Admin" : "My account") : "Sign in";
   useEffect(() => setOpen(false), [path]); // close after navigating
+  useEffect(() => { // Escape closes the phone menu
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") { setOpen(false); (document.querySelector(".menu-btn") as HTMLElement | null)?.focus(); } };
+    window.addEventListener("keydown", onKey); return () => window.removeEventListener("keydown", onKey);
+  }, [open]);
   const active = (href: string) => (href === "/" ? path === "/" : path.startsWith(href));
   return (
     <header className="site-header">
