@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { IntroLink } from "../../IntroLink";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { countries as BASE } from "@/content/founders";
+import { countries as BASE, type AltRoute } from "@/content/founders";
 import { getCountries, reviewed } from "@/lib/founder-data";
 import { mainType, slugify, theName } from "@/lib/founder-score";
 import { eur, eurK } from "@/lib/money";
@@ -24,6 +24,17 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   };
 }
 
+const altFacts = (a: AltRoute): [string, string][] => ([
+  ["Investment", a.invNote || (a.inv ? `From ${eurK(a.inv)}` : "None")],
+  ["Government fee", a.fee != null ? (a.fee ? `${eur(a.fee)} per person` : "None") : ""],
+  ["Processing", a.time || ""],
+  ["Valid for", a.valid || ""],
+  ["Renewal needs", a.renew || ""],
+  ["Permanent residence", a.pr || yrs(a.prYears)],
+  ["Minimum stay", a.stay || "—"],
+  ["What you need", (a.need || []).map((n) => `• ${n}`).join("\n")],
+] as [string, string][]).filter(([, v]) => v);
+
 const yrs = (n: number) => (n >= 99 ? "No path" : n === 0 ? "From the start" : `After ${n} year${n > 1 ? "s" : ""}`);
 
 export default async function CountryPage({ params }: { params: Promise<{ slug: string }> }) {
@@ -34,7 +45,7 @@ export default async function CountryPage({ params }: { params: Promise<{ slug: 
   const c = all[i], prev = all[(i - 1 + all.length) % all.length], next = all[(i + 1) % all.length];
   const routes = [
     { id: "main", type: mainType(c), name: c.route, open: true, note: c.who, facts: [["Investment", c.invNote], ["Government fee", `${eur(c.fee)} per person`], ["Processing", c.time], ["Valid for", c.valid], ["Renewal needs", c.renew], ["Permanent residence", c.pr], ["Minimum stay", c.stay]] as [string, string][] },
-    ...c.alts.map((a) => ({ id: slugify(a.name), type: a.type, name: a.name, open: a.open, note: a.note, facts: [["Investment", a.inv ? `From ${eurK(a.inv)}` : "None"], ["Permanent residence", yrs(a.prYears)], ["Minimum stay", a.stay || "—"]] as [string, string][] })),
+    ...c.alts.map((a) => ({ id: slugify(a.name), type: a.type, name: a.name, open: a.open, note: a.note, facts: altFacts(a) })),
   ];
   const url = abs(`/founders/move/${slug}`);
   const faq: [string, string][] = [
@@ -42,7 +53,7 @@ export default async function CountryPage({ params }: { params: Promise<{ slug: 
     [`How long until permanent residence in ${theName(c.name)}?`, `${c.pr}. Minimum stay: ${c.stay}.`],
     [`When can you get citizenship in ${theName(c.name)}?`, `${c.citizen}. Dual citizenship: ${c.dual}. Language test: ${c.lang}.`],
     [`What is company tax in ${theName(c.name)}?`, `${c.cit}%${c.retained ? ", charged only when profit is paid out" : ""}. Top personal income tax: ${c.pit}. Dividend tax: ${c.div}%.`],
-    ...(c.alts.some((a) => a.open) ? [[`What other residence routes does ${c.name} offer?`, c.alts.filter((a) => a.open).map((a) => `${a.name} (${a.type.toLowerCase()}${a.inv ? `, from ${eurK(a.inv)}` : ""})`).join("; ") + "."] as [string, string]] : []),
+    ...(c.alts.some((a) => a.open) ? [[`What other residence routes does ${c.name} offer?`, c.alts.filter((a) => a.open).map((a) => `${a.name} (${a.type.toLowerCase()}): ${a.note}${a.invNote ? `. Investment: ${a.invNote}` : a.inv ? `. From ${eurK(a.inv)}` : ""}`).join(". ") + "."] as [string, string]] : []),
   ];
   const ld = [
     breadcrumbLd([["Founder hub", "/founders"], ["Move & build", "/founders/move"], [c.name, `/founders/move/${slug}`]]),

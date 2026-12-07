@@ -133,7 +133,7 @@ textarea.fh-inp{min-height:88px;resize:vertical}
 .cp-dl{margin:0;display:flex;flex-direction:column}
 .cp-dl>div{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr);gap:12px;padding:8px 0;border-top:1px solid var(--line);font-size:14px}
 .cp-dl dt{color:var(--ink-muted)}
-.cp-dl dd{margin:0;font-weight:500;overflow-wrap:anywhere}
+.cp-dl dd{margin:0;font-weight:500;overflow-wrap:anywhere;white-space:pre-line}
 @media (max-width:480px){.cp-dl>div{grid-template-columns:1fr;gap:2px}}
 /* country picker grouped by region */
 .fh-pick{display:flex;flex-direction:column;gap:14px}

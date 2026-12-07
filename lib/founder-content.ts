@@ -80,7 +80,14 @@ const COUNTRY_SECTIONS: { title: string; help?: string; fields: Field[] }[] = [
       { key: "prYears", label: "Years to permanent residence", type: "number", help: "99 = no path." },
       { key: "stay", label: "Minimum stay, in words", type: "text" },
       { key: "stayDays", label: "Days a year you must live there", type: "number" },
-      { key: "note", label: "Note", type: "textarea" },
+      { key: "note", label: "Who it is for", type: "textarea" },
+      { key: "invNote", label: "Investment, in words", type: "text", help: "Shown on the card; leave empty to show the number above." },
+      { key: "fee", label: "Government fee per person (€)", type: "number" },
+      { key: "time", label: "Processing time", type: "text" },
+      { key: "valid", label: "Valid for", type: "text" },
+      { key: "renew", label: "Renewal needs", type: "text" },
+      { key: "pr", label: "Permanent residence, in words", type: "text", help: "Leave empty to use the years above." },
+      { key: "need", label: "What you need", type: "textarea", help: "One per line." },
     ] },
   ] },
 ];
@@ -92,13 +99,19 @@ export function countryToValues(x: Country): Values {
     cit: x.cit, retained: x.retained ? "yes" : "no", pit: x.pit, div: x.div, english: x.english ? "yes" : "no", eu: x.eu ? "yes" : "no",
     setup: x.setup, acct: x.acct, costInc: x.cost.inc, costLegal: x.cost.legal, costOffice: x.cost.office, costAcct: x.cost.acct, costPay: x.cost.pay, costPermit: x.cost.permit, costFamily: x.cost.family, costMarket: x.cost.market,
     pros: x.pros.join("\n"), cons: x.cons.join("\n"),
-    alts: x.alts.map((a) => ({ name: a.name, type: a.type, open: a.open ? "yes" : "no", inv: a.inv, prYears: a.prYears, stay: a.stay, stayDays: a.stayDays, note: a.note })),
+    alts: x.alts.map((a) => ({ name: a.name, type: a.type, open: a.open ? "yes" : "no", inv: a.inv, prYears: a.prYears, stay: a.stay, stayDays: a.stayDays, note: a.note, invNote: a.invNote ?? "", fee: a.fee ?? "", time: a.time ?? "", valid: a.valid ?? "", renew: a.renew ?? "", pr: a.pr ?? "", need: (a.need ?? []).join("\n") })),
   };
 }
 
+const altExtra = (a: Values): Partial<AltRoute> => {
+  const t = (k: string) => (typeof a[k] === "string" && String(a[k]).trim() ? String(a[k]).trim() : undefined);
+  const need = a.need != null ? lines(a.need) : [];
+  return { invNote: t("invNote"), fee: a.fee === "" || a.fee == null ? undefined : num(a.fee), time: t("time"), valid: t("valid"), renew: t("renew"), pr: t("pr"), need: need.length ? need : undefined };
+};
+
 export function valuesToCountry(v: Values, base: Country): Country & { hidden: boolean } {
   const s = (k: string, d: string) => (typeof v[k] === "string" && v[k] ? String(v[k]) : d);
-  const alts: AltRoute[] = Array.isArray(v.alts) ? (v.alts as Values[]).filter((a) => a && a.name).map((a) => ({ name: String(a.name), type: String(a.type || "Investment"), open: a.open !== "no", inv: num(a.inv), prYears: num(a.prYears, 5), stay: String(a.stay ?? ""), stayDays: num(a.stayDays), note: String(a.note ?? "") })) : base.alts;
+  const alts: AltRoute[] = Array.isArray(v.alts) ? (v.alts as Values[]).filter((a) => a && a.name).map((a) => ({ name: String(a.name), type: String(a.type || "Investment"), open: a.open !== "no", inv: num(a.inv), prYears: num(a.prYears, 5), stay: String(a.stay ?? ""), stayDays: num(a.stayDays), note: String(a.note ?? ""), ...altExtra(a) })) : base.alts;
   return {
     hidden: v.show === "no",
     name: s("name", base.name), route: s("route", base.route), routeType: typeof v.routeType === "string" ? v.routeType : base.routeType, who: s("who", base.who), inv: num(v.inv, base.inv), invNote: s("invNote", base.invNote), fee: num(v.fee, base.fee),

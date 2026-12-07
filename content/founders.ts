@@ -5,7 +5,11 @@
  * cit: company tax % (retained: only on profit paid out) · div: dividend tax % · prYears / citYears: 0 = from the start, 99 = no path
  * stayDays: days a year you must live there (0 = no minimum) · cost: Founder hub cost calculator inputs
  */
-export type AltRoute = { type: string; name: string; inv: number; prYears: number; open: boolean; note: string; stay: string; stayDays: number };
+export type AltRoute = {
+  type: string; name: string; inv: number; prYears: number; open: boolean; note: string; stay: string; stayDays: number;
+  /** Full detail, shown like the main route when present */
+  invNote?: string; fee?: number; time?: string; valid?: string; renew?: string; pr?: string; need?: string[];
+};
 export type Country = {
   name: string; route: string; who: string; inv: number; invNote: string; fee: number; setup: number; acct: number; time: string; valid: string; pr: string;
   cit: number; retained?: boolean; pit: string; div: number; need: string[]; pros: string[]; cons: string[];
@@ -64,7 +68,17 @@ export const countries: Country[] = [
     "open": true,
     "note": "For freelancers and owners of a small business; show income or a business plan and savings",
     "stay": "Live there",
-    "stayDays": 183
+    "stayDays": 183,
+    "invNote": "No fixed amount: savings for a year (about €11,000) and money to start the business",
+    "fee": 280,
+    "time": "Visa 2–3 months, then a residence appointment (often slow)",
+    "valid": "Visa 4 months, then a 2-year residence permit, renewable for 3",
+    "renew": "Business still active; taxes and social security paid",
+    "need": [
+     "A business plan, a Portuguese company or self-employed registration",
+     "Savings of about 12 × the minimum wage",
+     "Clean criminal record, accommodation and health insurance"
+    ]
    },
    {
     "type": "Investment",
@@ -74,7 +88,17 @@ export const countries: Country[] = [
     "open": true,
     "note": "€500,000 in a Portuguese investment fund (real estate no longer qualifies); 7 days in the first year, then 14 days every 2 years",
     "stay": "About 7 days a year",
-    "stayDays": 7
+    "stayDays": 7,
+    "invNote": "€500,000 in a qualifying Portuguese investment fund, kept for 5 years",
+    "fee": 6600,
+    "time": "Often 1–2 years because of backlogs",
+    "valid": "2 years, then renewed for 3",
+    "renew": "Investment kept and minimum stay met",
+    "need": [
+     "€500,000 in a qualifying fund (not real estate)",
+     "Clean criminal record and health insurance",
+     "7 days in Portugal in year one, then 14 days every 2 years"
+    ]
    },
    {
     "type": "Remote work",
@@ -84,7 +108,17 @@ export const countries: Country[] = [
     "open": true,
     "note": "Income from clients abroad of about 4× the Portuguese minimum wage (around €3,700 a month)",
     "stay": "Live there",
-    "stayDays": 183
+    "stayDays": 183,
+    "invNote": "None; income of about €3,700 a month (4 × the minimum wage)",
+    "fee": 280,
+    "time": "Visa 2–3 months, then a residence appointment",
+    "valid": "Visa 4 months, then a 2-year residence permit, renewable for 3",
+    "renew": "Remote income kept",
+    "need": [
+     "Work contract or clients outside Portugal for at least 3 months",
+     "Average income of about €3,700 a month",
+     "Accommodation and health insurance"
+    ]
    },
    {
     "type": "Passive income",
@@ -94,7 +128,17 @@ export const countries: Country[] = [
     "open": true,
     "note": "Stable passive income (pensions, rents, dividends) of at least the Portuguese minimum wage",
     "stay": "Live there",
-    "stayDays": 183
+    "stayDays": 183,
+    "invNote": "None; passive income of at least the minimum wage (about €920 a month), plus 50% for a spouse and 30% per child",
+    "fee": 280,
+    "time": "Visa 2–3 months, then a residence appointment",
+    "valid": "Visa 4 months, then a 2-year residence permit, renewable for 3",
+    "renew": "Passive income kept",
+    "need": [
+     "Proof of passive income for the last 6 months",
+     "Savings of about a year's minimum wage, often requested",
+     "Accommodation in Portugal and health insurance"
+    ]
    }
   ],
   "cost": {
@@ -157,7 +201,17 @@ export const countries: Country[] = [
     "open": true,
     "note": "Business plan approved by a professional body, and enough money to start",
     "stay": "Live there",
-    "stayDays": 183
+    "stayDays": 183,
+    "invNote": "Enough to start the business, as shown in the business plan",
+    "fee": 160,
+    "time": "1–3 months for the visa and work authorisation",
+    "valid": "1 year, then a 4-year renewal",
+    "renew": "Business active; taxes and social security paid",
+    "need": [
+     "Business plan approved by a professional body (such as ATA or a chamber)",
+     "Qualifications or licences the activity needs",
+     "Savings to live and start; clean criminal record"
+    ]
    },
    {
     "type": "Remote work",
@@ -167,7 +221,17 @@ export const countries: Country[] = [
     "open": true,
     "note": "Income from clients abroad of about twice the Spanish minimum wage (around €2,850 a month)",
     "stay": "Live there",
-    "stayDays": 183
+    "stayDays": 183,
+    "invNote": "None; income of about €2,850 a month (twice the minimum wage)",
+    "fee": 150,
+    "time": "About 20 working days if applying in Spain; 1–2 months through a consulate",
+    "valid": "1 year from a consulate, 3 years if applying in Spain; renewable for 2",
+    "renew": "Remote income kept; no more than 20% from Spanish clients",
+    "need": [
+     "Work for employers or clients outside Spain for at least 3 months",
+     "A degree or 3 years' experience",
+     "Income of about €2,850 a month; clean criminal record"
+    ]
    },
    {
     "type": "Passive income",
@@ -177,7 +241,17 @@ export const countries: Country[] = [
     "open": true,
     "note": "Passive income of about 4× Spain’s IPREM index (around €2,400 a month); you may not work",
     "stay": "Live there",
-    "stayDays": 183
+    "stayDays": 183,
+    "invNote": "None; about €28,800 a year in income or savings, plus about €7,200 per relative",
+    "fee": 100,
+    "time": "1–3 months through a consulate",
+    "valid": "1 year, then longer renewals",
+    "renew": "Funds kept; at least 183 days a year in Spain",
+    "need": [
+     "Income or savings of about €28,800 a year",
+     "Private Spanish health insurance with no co-payments",
+     "Clean criminal record and a medical certificate"
+    ]
    },
    {
     "type": "Investment",

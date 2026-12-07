@@ -53,3 +53,44 @@ Note: a country saved in Admin → Founder hub uses the saved version on the liv
 | 32 | Singapore | Done | 7 Dec 2026 | EntrePass criteria and fee (~S$330); GIP updated (S$10m business or S$25m fund; PR from the start); added Employment Pass (COMPASS, ~S$5,600/month) and ONE Pass (~S$30k/month); citizenship case by case after PR. Sources: https://www.mom.gov.sg/passes-and-permits/entrepass/eligibility · https://www.edb.gov.sg/en/how-we-help/global-investor-programme.html · https://www.mti.gov.sg/newsroom/oral-reply-to-pq-on-permanent-residency-grants-under-the-global-investor-programme-and-cumulative-investment-from-these-gip-permanent-residents-from-2015-to-2025 · https://www.mom.gov.sg/-/media/mom/documents/press-releases/2026/factsheet-on-foreign-workforce-policies-03032026.pdf |
 | 33 | Canada | Done | 7 Dec 2026 | Start-up Visa marked closed (final applications 30 June 2026; new pilot announced, not open); Self-employed Persons Program closed (paused since 2024); main route now the C11 owner-operator work permit; added provincial entrepreneur streams. Sources: https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/start-visa.html · https://www.canada.ca/en/immigration-refugees-citizenship/news/notices/immigration-measures-entrepreneurs.html · https://www.cicnews.com/2026/01/with-the-start-up-visa-program-now-closed-what-options-are-entrepreneurs-left-with-0167329.html |
 | 34 | Chile | Done | 7 Dec 2026 | Start-Up Chile funding tiers (CLP 15M/30M/75M) and two-year visa; company tax cut to 23% by 2029 (Law 21.850, Oct 2026), 12.5% SME rate to 2027; investor residence clarified (case by case); added Tech Visa for professionals. Sources: https://startupchile.org/content/uploads/brochure-big-12-eng-1.pdf · https://www.emol.com/noticias/Economia/2026/11/04/1216042/startup-chile-convocatoria.html · https://kpmg.com/cl/es/tendecias/tax-alert/national-reconstruction-law/reconstruction-law.html · https://taxsummaries.pwc.com/chile/corporate/taxes-on-corporate-income |
+
+## Pass 2: full detail for every other route
+
+Every route on a country page (not only the main one) gets: who it is for, investment in words, government fee, processing time, validity, renewal needs, permanent residence in words, and what you need. 2 countries per batch, 4 batches an hour.
+
+| # | Country | Status | Reviewed | Changes and sources |
+|---|---|---|---|---|
+| 1 | Portugal | Done | 7 Dec 2026 | All 4 other routes detailed (fees ~€110 visa + ~€170 permit after the March 2026 fee rise; Golden Visa ~€6,600 fees, 2+3 years; D8 ~€3,700/month; D7 minimum wage +50%/+30%). Sources: https://aima.gov.pt/pt/noticias/atualizacao-da-tabela-de-taxas · https://theportugalnews.com/news/2026-03-04/aima-raises-regularisation-fees/984951 · https://www.jobbatical.com/blog/portugal-immigration-updates |
+| 2 | Spain | Done | 7 Dec 2026 | 3 open routes detailed (self-employed 1 + 4 years; nomad 1 or 3 years, 20% Spanish-client cap; non-lucrative ~€28,800 a year, Spanish health insurance). Golden Visa stays closed. Sources: https://www.jobbatical.com/blog/spain-digital-nomad-visa-income-smi-increase · https://remoteworkeurope.eu/insights/spain-digital-nomad-visa-2026/ · https://www.inclusion.gob.es |
+| 3 | United Kingdom | To do | | |
+| 4 | Ireland | To do | | |
+| 5 | Netherlands | To do | | |
+| 6 | Belgium | To do | | |
+| 7 | Luxembourg | To do | | |
+| 8 | Germany | To do | | |
+| 9 | France | To do | | |
+| 10 | Italy | To do | | |
+| 11 | Austria | To do | | |
+| 12 | Switzerland | To do | | |
+| 13 | Denmark | To do | | |
+| 14 | Sweden | To do | | |
+| 15 | Norway | To do | | |
+| 16 | Finland | To do | | |
+| 17 | Estonia | To do | | |
+| 18 | Latvia | To do | | |
+| 19 | Lithuania | To do | | |
+| 20 | Poland | To do | | |
+| 21 | Czech Republic | To do | | |
+| 22 | Hungary | To do | | |
+| 23 | Slovenia | To do | | |
+| 24 | Croatia | To do | | |
+| 25 | Romania | To do | | |
+| 26 | Bulgaria | To do | | |
+| 27 | Greece | To do | | |
+| 28 | Montenegro | To do | | |
+| 29 | Malta | To do | | |
+| 30 | Cyprus | To do | | |
+| 31 | UAE | To do | | |
+| 32 | Singapore | To do | | |
+| 33 | Canada | To do | | |
+| 34 | Chile | To do | | |
