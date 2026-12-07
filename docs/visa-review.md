@@ -74,8 +74,8 @@ Every route on a country page (not only the main one) gets: who it is for, inves
 | 12 | Switzerland | Done | 7 Dec 2026 | Skilled-specialist B permit (quota, C permit after 10 years) and lump-sum taxation (CHF 435,000 federal minimum) detailed. Sources: https://kpmg.com/ch/en/insights/taxes/lump-sum-taxation.html · https://taxolution.ch/swiss-tax-guide/swiss-lump-sum-taxation/ · https://www.sem.admin.ch |
 | 13 | Denmark | Done | 7 Dec 2026 | Pay Limit scheme detailed (DKK 552,000, fee DKK 6,810 ≈ €915, 1 month). Sources: https://www.nyidanmark.dk/en-GB/You-want-to-apply/Work/Pay-Limit-Scheme · https://www.deloitte.com/dk/en/services/tax/perspectives/immigration-news-january-2026.html |
 | 14 | Sweden | Done | 7 Dec 2026 | EU Blue Card (SEK 53,625 a month) and work permit (90% of median, ~SEK 34,470 from June 2026) detailed. Sources: https://www.migrationsverket.se/en/news/2026-06-01-new-rules-for-work-permits-now-apply.html · https://migrationsverket.se/en/word-explanations/salary-requirements-for-a-work-permit.html · https://www.migrationsverket.se/en/you-want-to-apply/work/employee-or-self-employed/eu-blue-cards.html |
-| 15 | Norway | To do | | |
-| 16 | Finland | To do | | |
+| 15 | Norway | Done | 7 Dec 2026 | Skilled worker permit detailed (NOK 6,300 ≈ €540, PR after 3 years). Sources: https://www.udi.no/en/want-to-apply/work-immigration/skilled-workers/ · https://www.udi.no/en/word-definitions/fees/work-studies-and-au-pair/ |
+| 16 | Finland | Done | 7 Dec 2026 | Self-employed permit (€750 fee) and specialist / EU Blue Card (€3,937 a month) detailed; PR moved to 6 years (new rules from 8 Jan 2026). Sources: https://migri.fi/en/-/changes-to-finnish-immigration-service-processing-fees-as-of-1-january-2026 · https://migri.fi/working-in-finland/income-requirement · https://migri.fi/en/-/amendments-to-provisions-on-permanent-residence-permits-enter-into-force-on-8-january-2026 |
 | 17 | Estonia | To do | | |
 | 18 | Latvia | To do | | |
 | 19 | Lithuania | To do | | |

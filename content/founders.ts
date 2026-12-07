@@ -1550,9 +1550,20 @@ export const countries: Country[] = [
     "inv": 0,
     "prYears": 3,
     "open": true,
-    "note": "Job offer for a skilled role at Norwegian pay levels",
+    "note": "For people with a degree or vocational training who have a full-time job offer from a Norwegian employer",
     "stay": "Live there",
-    "stayDays": 183
+    "stayDays": 183,
+    "invNote": "None; pay and conditions at least normal for the job in Norway (minimum levels set by UDI)",
+    "fee": 540,
+    "time": "About 1–3 months (faster with an approved employer)",
+    "valid": "Up to 3 years at first, renewable",
+    "renew": "Same job, or a new one that also qualifies",
+    "pr": "After 3 years, with Norwegian at A2 and a civics test",
+    "need": [
+     "Degree, vocational training or special skills",
+     "Full-time job offer at Norwegian pay",
+     "Housing arranged in Norway"
+    ]
    }
   ],
   "cost": {
@@ -1611,21 +1622,44 @@ export const countries: Country[] = [
     "type": "Self-employed",
     "name": "Residence permit for a self-employed person",
     "inv": 0,
-    "prYears": 4,
+    "prYears": 6,
     "open": true,
-    "note": "Register your business in Finland; it must give you a secure income",
+    "note": "For people who run and work in their own business in Finland; owning a company alone is not enough",
     "stay": "Live there",
-    "stayDays": 183
+    "stayDays": 183,
+    "invNote": "None; the business must pay you a secure income (about €1,300 a month or more)",
+    "fee": 750,
+    "time": "About 3–6 months, including the business review",
+    "valid": "Up to 4 years, renewable",
+    "renew": "Business active in Finland and still paying you a secure income",
+    "pr": "After 6 years with 2 years of work and Finnish or Swedish (4 years with income of €40,000+)",
+    "need": [
+     "Business registered in Finland",
+     "Business plan approved by the local economic development office",
+     "Funding for the first year",
+     "Health insurance"
+    ]
    },
    {
     "type": "Talent",
     "name": "Specialist permit or EU Blue Card",
     "inv": 0,
-    "prYears": 4,
+    "prYears": 6,
     "open": true,
-    "note": "Job offer for a skilled role above a salary threshold; fast track available",
+    "note": "For graduates and experts with a skilled job offer; a 2-week fast track is available",
     "stay": "Live there",
-    "stayDays": 183
+    "stayDays": 183,
+    "invNote": "None; salary of at least €3,937 a month (2026)",
+    "fee": 600,
+    "time": "About 2 weeks on the fast track, otherwise 1–2 months",
+    "valid": "Up to 2 years (Blue Card) or 4 years (specialist), renewable",
+    "renew": "Same or similar job at the salary threshold",
+    "pr": "After 6 years with 2 years of work and Finnish or Swedish (4 years with income of €40,000+)",
+    "need": [
+     "Degree or special expertise",
+     "Job offer at the salary threshold",
+     "Health insurance"
+    ]
    }
   ],
   "cost": {
