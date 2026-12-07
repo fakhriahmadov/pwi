@@ -72,8 +72,8 @@ Every route on a country page (not only the main one) gets: who it is for, inves
 | 10 | Italy | Done | 7 Dec 2026 | Self-employment (quota, nulla osta), investor (2 + 3 years), digital nomad (~€28,000) and elective residence (~€31,000) detailed. Sources: https://investorvisa.mise.gov.it · https://conssydney.esteri.it/wp-content/uploads/2026/07/INVESTOR-VISA-checklist.pdf · https://www.expatica.com/it/visas/elective-residence-visa/ |
 | 11 | Austria | Done | 7 Dec 2026 | Self-employed key worker (~€100,000 or jobs), EU Blue Card (€55,678, RWR plus after 2 years) and financially independent permit (~€2,620 a month, quota) detailed. Sources: https://www.migration.gv.at/en/types-of-immigration/permanent-immigration/eubluecard/ · https://www.migration.gv.at/en/types-of-immigration/permanent-immigration/other-forms-of-settlement/ · https://taxnews.ey.com/news/2026-0152-austria-increases-minimum-salary-requirements-for-various-categories-of-foreign-employees |
 | 12 | Switzerland | Done | 7 Dec 2026 | Skilled-specialist B permit (quota, C permit after 10 years) and lump-sum taxation (CHF 435,000 federal minimum) detailed. Sources: https://kpmg.com/ch/en/insights/taxes/lump-sum-taxation.html · https://taxolution.ch/swiss-tax-guide/swiss-lump-sum-taxation/ · https://www.sem.admin.ch |
-| 13 | Denmark | To do | | |
-| 14 | Sweden | To do | | |
+| 13 | Denmark | Done | 7 Dec 2026 | Pay Limit scheme detailed (DKK 552,000, fee DKK 6,810 ≈ €915, 1 month). Sources: https://www.nyidanmark.dk/en-GB/You-want-to-apply/Work/Pay-Limit-Scheme · https://www.deloitte.com/dk/en/services/tax/perspectives/immigration-news-january-2026.html |
+| 14 | Sweden | Done | 7 Dec 2026 | EU Blue Card (SEK 53,625 a month) and work permit (90% of median, ~SEK 34,470 from June 2026) detailed. Sources: https://www.migrationsverket.se/en/news/2026-06-01-new-rules-for-work-permits-now-apply.html · https://migrationsverket.se/en/word-explanations/salary-requirements-for-a-work-permit.html · https://www.migrationsverket.se/en/you-want-to-apply/work/employee-or-self-employed/eu-blue-cards.html |
 | 15 | Norway | To do | | |
 | 16 | Finland | To do | | |
 | 17 | Estonia | To do | | |

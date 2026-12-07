@@ -1381,9 +1381,20 @@ export const countries: Country[] = [
     "inv": 0,
     "prYears": 8,
     "open": true,
-    "note": "Job offer with a high salary, set each year",
+    "note": "For anyone with a well-paid job offer from a Danish employer, in any field and without a degree check",
     "stay": "Live there",
-    "stayDays": 183
+    "stayDays": 183,
+    "invNote": "None; salary of at least DKK 552,000 a year (about €74,000, 2026)",
+    "fee": 915,
+    "time": "About 1 month (up to 3 if more information is needed)",
+    "valid": "Up to 4 years, tied to the job contract",
+    "renew": "Same job at the salary agreed when first approved",
+    "pr": "After 8 years (4 in some cases with strong work and language records)",
+    "need": [
+     "Job contract of at least 30 hours a week",
+     "Salary at the yearly minimum, paid into a Danish bank account",
+     "Danish health cover after registration"
+    ]
    }
   ],
   "cost": {
@@ -1445,9 +1456,19 @@ export const countries: Country[] = [
     "inv": 0,
     "prYears": 4,
     "open": true,
-    "note": "Job offer paying at least SEK 53,625 a month",
+    "note": "For university graduates (or people with 5 years' experience) with a skilled job offer of at least 6 months",
     "stay": "Live there",
-    "stayDays": 183
+    "stayDays": 183,
+    "invNote": "None; salary of at least SEK 53,625 a month (about €4,800, from July 2026)",
+    "fee": 200,
+    "time": "About 1–3 months (faster with a certified employer)",
+    "valid": "Up to 2 years, renewable",
+    "renew": "Job at the current salary threshold",
+    "need": [
+     "Degree of 3 years or more, or 5 years of relevant experience",
+     "Job offer of at least 6 months at the threshold",
+     "Health insurance until you are registered in Sweden"
+    ]
    },
    {
     "type": "Talent",
@@ -1455,9 +1476,19 @@ export const countries: Country[] = [
     "inv": 0,
     "prYears": 4,
     "open": true,
-    "note": "Job offer paying at least 90% of the median salary (about SEK 34,500 a month)",
+    "note": "For anyone with a job offer from a Swedish employer paying at least 90% of the median salary",
     "stay": "Live there",
-    "stayDays": 183
+    "stayDays": 183,
+    "invNote": "None; salary of at least about SEK 34,470 a month (from June 2026)",
+    "fee": 200,
+    "time": "About 10 days with a certified employer, otherwise 2–4 months",
+    "valid": "Up to 2 years, renewable",
+    "renew": "Same job and the current salary requirement",
+    "need": [
+     "Job offer at the salary floor with Swedish terms",
+     "Employer-provided health, life and pension insurance",
+     "Valid passport"
+    ]
    }
   ],
   "cost": {
