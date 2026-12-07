@@ -62,8 +62,8 @@ Every route on a country page (not only the main one) gets: who it is for, inves
 |---|---|---|---|---|
 | 1 | Portugal | Done | 7 Dec 2026 | All 4 other routes detailed (fees ~€110 visa + ~€170 permit after the March 2026 fee rise; Golden Visa ~€6,600 fees, 2+3 years; D8 ~€3,700/month; D7 minimum wage +50%/+30%). Sources: https://aima.gov.pt/pt/noticias/atualizacao-da-tabela-de-taxas · https://theportugalnews.com/news/2026-03-04/aima-raises-regularisation-fees/984951 · https://www.jobbatical.com/blog/portugal-immigration-updates |
 | 2 | Spain | Done | 7 Dec 2026 | 3 open routes detailed (self-employed 1 + 4 years; nomad 1 or 3 years, 20% Spanish-client cap; non-lucrative ~€28,800 a year, Spanish health insurance). Golden Visa stays closed. Sources: https://www.jobbatical.com/blog/spain-digital-nomad-visa-income-smi-increase · https://remoteworkeurope.eu/insights/spain-digital-nomad-visa-2026/ · https://www.inclusion.gob.es |
-| 3 | United Kingdom | To do | | |
-| 4 | Ireland | To do | | |
+| 3 | United Kingdom | Done | 7 Dec 2026 | Global Talent and High Potential Individual detailed (endorsement, fees ~£766 / ~£880 plus £1,035 a year health surcharge, 3-year settlement for most Global Talent, HPI not renewable). Investor visa stays closed. Sources: https://www.gov.uk/government/publications/visa-regulations-revised-table/home-office-immigration-and-nationality-fees-8-october-2026 · https://www.gov.uk/global-talent · https://www.gov.uk/high-potential-individual-visa |
+| 4 | Ireland | Done | 7 Dec 2026 | Critical Skills (2026 thresholds €40,904 / €68,911, €1,000 fee + €300 card, Stamp 4 after 2 years) and Stamp 0 (€50,000 a year) detailed. Investor programme stays closed. Sources: https://enterprise.gov.ie/en/news-and-events/department-news/2025/december/20251202.html · https://www.mhc.ie/latest/insights/minimum-annual-renumeration-thresholds-review · https://www.irishimmigration.ie |
 | 5 | Netherlands | To do | | |
 | 6 | Belgium | To do | | |
 | 7 | Luxembourg | To do | | |

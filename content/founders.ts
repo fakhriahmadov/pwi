@@ -322,9 +322,20 @@ export const countries: Country[] = [
     "inv": 0,
     "prYears": 3,
     "open": true,
-    "note": "Endorsed leaders in tech, research and the arts",
+    "note": "For leaders or rising stars in digital tech, research, academia or the arts, endorsed by an approved UK body (such as the Royal Academy of Engineering or the British Academy)",
     "stay": "Live there",
-    "stayDays": 183
+    "stayDays": 183,
+    "invNote": "None; you need an endorsement or a major prize",
+    "fee": 900,
+    "time": "Endorsement 1–2 months, then visa about 3 weeks",
+    "valid": "Up to 5 years at a time, renewable",
+    "renew": "Still working in your field",
+    "pr": "After 3 years for most endorsed applicants (5 for some)",
+    "need": [
+     "Endorsement from an approved body, or a recognised prize",
+     "Evidence of your track record (publications, products, awards, letters)",
+     "Health surcharge of about £1,035 (€1,200) a year, paid upfront"
+    ]
    },
    {
     "type": "Talent",
@@ -332,9 +343,20 @@ export const countries: Country[] = [
     "inv": 0,
     "prYears": 99,
     "open": true,
-    "note": "For graduates of top-ranked universities in the last 5 years; 2 years (3 for a PhD), no path to settlement on its own",
+    "note": "For graduates of top-ranked universities outside the UK in the last 5 years; you can work, freelance or start a company",
     "stay": "Live there",
-    "stayDays": 183
+    "stayDays": 183,
+    "invNote": "None; about £1,270 (€1,500) in savings",
+    "fee": 1050,
+    "time": "About 3 weeks",
+    "valid": "2 years (3 with a PhD); cannot be extended",
+    "renew": "Cannot be renewed: switch to another visa such as Skilled Worker or Global Talent",
+    "pr": "No path on its own",
+    "need": [
+     "A degree from a university on the Global Universities List, earned in the last 5 years",
+     "English at level B1",
+     "Savings of about £1,270 and the health surcharge paid upfront"
+    ]
    },
    {
     "type": "Investment",
@@ -405,9 +427,20 @@ export const countries: Country[] = [
     "inv": 0,
     "prYears": 5,
     "open": true,
-    "note": "Job offer in a listed role; you can move to Stamp 4 (no work permit needed) after 2 years",
+    "note": "For skilled professionals with a job offer in a listed shortage role (tech, engineering, health, finance); family can join and work",
     "stay": "Live there",
-    "stayDays": 183
+    "stayDays": 183,
+    "invNote": "None; salary of at least about €40,900 (with a degree) or €68,900",
+    "fee": 1300,
+    "time": "About 1–2 months for the permit, then a visa if needed",
+    "valid": "2 years, then Stamp 4 (no permit needed) renewed for up to 5",
+    "renew": "After 2 years move to Stamp 4 if still employed",
+    "pr": "Long-term residence after 5 years",
+    "need": [
+     "A 2-year job offer in a Critical Skills role",
+     "A relevant degree, or experience at the higher salary",
+     "€1,000 permit fee plus €300 for the residence card"
+    ]
    },
    {
     "type": "Passive income",
@@ -415,9 +448,19 @@ export const countries: Country[] = [
     "inv": 0,
     "prYears": 99,
     "open": true,
-    "note": "Income of at least €50,000 a year per person, plus savings for emergencies; no work and no public services",
+    "note": "For people with their own income who want to live in Ireland without working",
     "stay": "Live there",
-    "stayDays": 183
+    "stayDays": 183,
+    "invNote": "None; income of at least €50,000 a year per person, plus savings for emergencies",
+    "fee": 360,
+    "time": "About 2–3 months for the visa",
+    "valid": "1 year, renewable",
+    "renew": "Income and private health insurance kept",
+    "need": [
+     "Income of at least €50,000 a year per person",
+     "Savings to cover any large unexpected costs",
+     "Private health insurance; no work and no public funds"
+    ]
    },
    {
     "type": "Investment",
