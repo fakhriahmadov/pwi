@@ -2669,9 +2669,20 @@ export const countries: Country[] = [
     "inv": 400000,
     "prYears": 7,
     "open": true,
-    "note": "€800,000 in Attica, Thessaloniki, Mykonos, Santorini and larger islands; €400,000 elsewhere; €250,000 only for buildings converted to housing",
+    "note": "For people buying Greek property who want residence for the family without having to live there",
     "stay": "No minimum stay",
-    "stayDays": 0
+    "stayDays": 0,
+    "fee": 2000,
+    "time": "About 6–9 months for the permit; you can live there while it is processed",
+    "valid": "5 years, renewable for as long as you keep the investment",
+    "renew": "Investment still held",
+    "invNote": "€800,000 in Attica, Thessaloniki, Mykonos, Santorini and larger islands; €400,000 elsewhere; €250,000 for converted buildings",
+    "need": [
+     "One property at the full threshold (no splitting across homes)",
+     "No short-term rental such as Airbnb",
+     "Proof the money came from abroad and is legally earned",
+     "Health insurance; €150 fee per adult family member"
+    ]
    },
    {
     "type": "Investment",
@@ -2679,9 +2690,19 @@ export const countries: Country[] = [
     "inv": 350000,
     "prYears": 7,
     "open": true,
-    "note": "€350,000 in approved funds; €500,000 in deposits, bonds or listed shares",
+    "note": "For investors who prefer financial assets to property; no requirement to live in Greece",
     "stay": "No minimum stay",
-    "stayDays": 0
+    "stayDays": 0,
+    "fee": 2000,
+    "time": "About 6–9 months for the permit; you can live there while it is processed",
+    "valid": "5 years, renewable for as long as you keep the investment",
+    "renew": "Investment still held",
+    "invNote": "€350,000 in an approved Greek fund, or €500,000 in deposits, government bonds or listed shares",
+    "need": [
+     "Investment made through a Greek bank or fund",
+     "Proof the money came from abroad and is legally earned",
+     "Health insurance; €150 fee per adult family member"
+    ]
    },
    {
     "type": "Remote work",
@@ -2691,7 +2712,18 @@ export const countries: Country[] = [
     "open": true,
     "note": "At least €3,500 a month net from clients abroad; apply at a Greek consulate (in-country applications ended in 2026)",
     "stay": "Live there",
-    "stayDays": 183
+    "stayDays": 183,
+    "invNote": "None; net income of at least €3,500 a month (20% more for a spouse, 15% more per child)",
+    "fee": 1075,
+    "time": "About 1 month at the consulate, then 2–3 months for the permit",
+    "valid": "1-year visa, then a 2-year permit renewable for 2 more",
+    "renew": "Same remote work and income",
+    "need": [
+     "Contract with a foreign employer or clients",
+     "Proof of income",
+     "Apply at a Greek consulate before travelling",
+     "Health insurance"
+    ]
    },
    {
     "type": "Passive income",
@@ -2701,7 +2733,17 @@ export const countries: Country[] = [
     "open": true,
     "note": "About €3,500 a month passive income; no work in Greece",
     "stay": "Live there",
-    "stayDays": 183
+    "stayDays": 183,
+    "invNote": "None; passive income of at least €3,500 a month (20% more for a spouse, 15% more per child)",
+    "fee": 1075,
+    "time": "About 1 month at the consulate, then 2–3 months for the permit",
+    "valid": "3 years, renewable",
+    "renew": "Same passive income, still no work in Greece",
+    "need": [
+     "Proof of steady passive income (pension, rent, dividends)",
+     "A home rented or bought in Greece",
+     "Health insurance"
+    ]
    }
   ],
   "cost": {
@@ -2765,7 +2807,18 @@ export const countries: Country[] = [
     "open": true,
     "note": "Owning a home there supports a one-year permit, renewed yearly; no fixed minimum price, but rules tightened in 2026",
     "stay": "Live there part of the year",
-    "stayDays": 90
+    "stayDays": 90,
+    "invNote": "Owning a home in Montenegro; no fixed minimum price",
+    "fee": 100,
+    "time": "About 1–2 months",
+    "valid": "1 year, renewed yearly",
+    "renew": "Still owning the home, with means to live on",
+    "need": [
+     "Title deed for a home in Montenegro",
+     "Proof of means to live on",
+     "Health insurance",
+     "Clean criminal record"
+    ]
    },
    {
     "type": "Remote work",
@@ -2773,9 +2826,20 @@ export const countries: Country[] = [
     "inv": 0,
     "prYears": 99,
     "open": true,
-    "note": "Up to 2 years, renewable once (4 in total); income of roughly €1,400–€2,000 a month from abroad, not taxed in Montenegro",
+    "note": "For remote workers employed by, or owning, a company outside Montenegro; the scheme is legislated only until the end of 2026",
     "stay": "Live there",
-    "stayDays": 183
+    "stayDays": 183,
+    "invNote": "None; income from abroad, roughly €1,400–€1,600 a month (no fixed official minimum)",
+    "fee": 100,
+    "time": "About 2–4 weeks",
+    "valid": "2 years, renewable once (4 years in total)",
+    "renew": "Same remote work and income; apply in person 30 days before expiry",
+    "need": [
+     "Contract with a foreign employer or own foreign company",
+     "Proof of income and a place to live",
+     "Health insurance",
+     "Clean criminal record"
+    ]
    },
    {
     "type": "Investment",
