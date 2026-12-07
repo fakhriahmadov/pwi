@@ -1848,33 +1848,34 @@ export const countries: Country[] = [
  },
  {
   "name": "Romania",
-  "route": "Residence for investors and business",
-  "who": "For founders who invest in a Romanian company and create local jobs.",
+  "route": "Long-stay visa for business (investor)",
+  "who": "For founders who invest in their own Romanian company and hire local staff.",
   "inv": 70000,
-  "invNote": "About €70,000 and local jobs",
+  "invNote": "About €50,000 (limited company) to €70,000 (joint-stock company), plus 10–15 local jobs",
   "fee": 100,
   "setup": 1500,
   "acct": 1200,
-  "time": "1–2 months",
+  "time": "2–3 months (business approval, visa, then residence permit)",
   "valid": "1 year, renewable",
   "pr": "After 5 years",
   "cit": 16,
   "pit": "10%",
-  "div": 10,
+  "div": 16,
   "need": [
-   "Investment in a Romanian company",
-   "A plan to create local jobs",
-   "Proof of funds"
+   "Approval of a business plan by the Romanian authorities",
+   "Investment of about €50,000–€70,000 in the company",
+   "At least 10 full-time local jobs (15 for a joint-stock company) within 12 months",
+   "Proof of funds, accommodation and health insurance"
   ],
   "pros": [
+   "Micro-company tax of 1% of turnover (income under €100,000)",
    "10% personal income tax",
-   "Micro-company tax regime",
-   "Strong IT talent"
+   "Strong IT talent and low running costs"
   ],
   "cons": [
-   "Investment and jobs required",
-   "Bureaucracy",
-   "Uneven infrastructure"
+   "Investment and local hiring required",
+   "Dividend tax rose to 16% in 2026",
+   "Slow, paper-heavy administration"
   ],
   "renew": "Investment and jobs kept",
   "stay": "Live in Romania",
@@ -1882,18 +1883,38 @@ export const countries: Country[] = [
   "citizen": "After 8 years",
   "citYears": 8,
   "dual": "Yes",
-  "lang": "Romanian",
+  "lang": "Romanian (B1) and a culture test for citizenship",
   "prYears": 5,
   "english": true,
   "eu": true,
   "alts": [
+   {
+    "type": "Self-employed",
+    "name": "Residence for independent activity",
+    "inv": 0,
+    "prYears": 5,
+    "open": true,
+    "note": "For freelancers and professionals registered in Romania; no work permit needed, long-stay visa first",
+    "stay": "Live in Romania",
+    "stayDays": 183
+   },
+   {
+    "type": "Talent",
+    "name": "EU Blue Card",
+    "inv": 0,
+    "prYears": 5,
+    "open": true,
+    "note": "Job offer with a salary of about the average gross wage (indexed each year) and a degree or relevant experience",
+    "stay": "Live in Romania",
+    "stayDays": 183
+   },
    {
     "type": "Remote work",
     "name": "Digital nomad visa",
     "inv": 0,
     "prYears": 99,
     "open": true,
-    "note": "For people earning from clients abroad",
+    "note": "About 3× the Romanian average gross wage (roughly €5,500 a month) from clients abroad; up to 2 years",
     "stay": "Live there",
     "stayDays": 183
    }
@@ -1907,58 +1928,89 @@ export const countries: Country[] = [
    "permit": "Investor residence · 1 year, renewable",
    "family": "Can join you",
    "market": "EU single market"
-  }
+  },
+  "routeType": "Investment"
  },
  {
   "name": "Bulgaria",
-  "route": "Residence through your company",
-  "who": "No dedicated startup visa: residence comes through a Bulgarian company that hires locally or invests.",
+  "route": "Startup Visa",
+  "who": "For non-EU founders with an innovative or high-tech project approved by the Bulgarian government.",
   "inv": 0,
-  "invNote": "Local jobs or investment, case by case",
+  "invNote": "No fixed investment; the project is scored by the Ministry",
   "fee": 200,
   "setup": 1500,
   "acct": 1200,
-  "time": "1–3 months",
-  "valid": "1 year, renewable",
+  "time": "About 3 months (certificate, visa, then residence permit)",
+  "valid": "Up to 1 year, renewable",
   "pr": "After 5 years",
   "cit": 10,
   "pit": "10%",
   "div": 5,
   "need": [
-   "A Bulgarian company with local staff or investment",
-   "Proof of income and accommodation",
-   "Health insurance"
+   "A Startup Visa certificate for an innovative or high-tech project (applications online since January 2026)",
+   "A business plan that passes the Ministry's points test",
+   "Proof of funds, accommodation and health insurance"
   ],
   "pros": [
    "10% flat company and personal tax",
-   "Lowest running costs in the EU",
-   "EU market access"
+   "5% dividend tax",
+   "Low running costs; euro since January 2026"
   ],
   "cons": [
-   "No dedicated startup visa",
+   "The certificate is not a visa: you still apply for a long-stay visa and residence permit",
    "Smaller investor pool",
    "Slower administration"
   ],
-  "renew": "Company employs locals or keeps the investment",
+  "renew": "Project still active and certificate extended",
   "stay": "Live in Bulgaria most of the year",
   "stayDays": 183,
-  "citizen": "After 5 years",
-  "citYears": 5,
+  "citizen": "After 5 years of permanent residence (about 10 years in total)",
+  "citYears": 10,
   "dual": "Limited",
-  "lang": "Bulgarian test",
+  "lang": "Bulgarian language test for citizenship",
   "prYears": 5,
   "english": false,
   "eu": true,
   "alts": [
    {
-    "type": "Investment",
-    "name": "Residence by investment",
-    "inv": 500000,
+    "type": "Self-employed",
+    "name": "Residence through your own company",
+    "inv": 0,
     "prYears": 5,
     "open": true,
-    "note": "Amounts set by law; case by case",
+    "note": "Company that employs local staff or brings investment; assessed case by case",
+    "stay": "Live in Bulgaria most of the year",
+    "stayDays": 183
+   },
+   {
+    "type": "Investment",
+    "name": "Residence by investment",
+    "inv": 512000,
+    "prYears": 0,
+    "open": true,
+    "note": "About €512,000 (formerly BGN 1 million) in a Bulgarian company or approved fund; leads to permanent residence",
     "stay": "No minimum stay",
     "stayDays": 0
+   },
+   {
+    "type": "Talent",
+    "name": "EU Blue Card",
+    "inv": 0,
+    "prYears": 5,
+    "open": true,
+    "note": "Job offer with a salary of at least the average gross wage and a degree",
+    "stay": "Live in Bulgaria",
+    "stayDays": 183
+   },
+   {
+    "type": "Remote work",
+    "name": "Digital nomad visa",
+    "inv": 0,
+    "prYears": 99,
+    "open": true,
+    "note": "New since December 2025; income of roughly €31,000 a year from clients abroad",
+    "stay": "Live there",
+    "stayDays": 183
    }
   ],
   "cost": {
@@ -1970,14 +2022,15 @@ export const countries: Country[] = [
    "permit": "Residence through your company · 1 year, renewable",
    "family": "Can join you",
    "market": "EU single market"
-  }
+  },
+  "routeType": "Startup"
  },
  {
   "name": "Greece",
-  "route": "Residence by investment",
-  "who": "Long-term residence for founders and investors who invest in Greece.",
+  "route": "Golden Visa (residence by investment)",
+  "who": "Five-year residence for investors and founders who invest in Greek property, companies or funds.",
   "inv": 250000,
-  "invNote": "From €250,000 (property or business)",
+  "invNote": "From €250,000 (startup shares or a property converted to housing); most homes €400,000–€800,000",
   "fee": 2000,
   "setup": 3000,
   "acct": 2000,
@@ -1990,15 +2043,16 @@ export const countries: Country[] = [
   "need": [
    "A qualifying investment",
    "Clean criminal record",
-   "Health insurance"
+   "Health insurance",
+   "Property must be used as a home: no short-term rentals"
   ],
   "pros": [
    "5% dividend tax",
-   "Income tax break for new residents",
-   "Mediterranean quality of life"
+   "50% income tax break for 7 years for new residents moving for work",
+   "€100,000 a year flat tax on foreign income (non-dom regime, up to 15 years)"
   ],
   "cons": [
-   "Investment route, not a startup visa",
+   "Property prices for the Golden Visa doubled in popular areas",
    "Bureaucracy",
    "Smaller venture capital market"
   ],
@@ -2008,7 +2062,7 @@ export const countries: Country[] = [
   "citizen": "After 7 years of living there",
   "citYears": 7,
   "dual": "Yes",
-  "lang": "Greek test",
+  "lang": "Greek (B1) and a citizenship exam",
   "prYears": 7,
   "english": true,
   "eu": true,
@@ -2016,10 +2070,20 @@ export const countries: Country[] = [
    {
     "type": "Real estate",
     "name": "Golden Visa (real estate)",
-    "inv": 250000,
+    "inv": 400000,
     "prYears": 7,
     "open": true,
-    "note": "€250,000 in some areas; €400,000–€800,000 in popular ones",
+    "note": "€800,000 in Attica, Thessaloniki, Mykonos, Santorini and larger islands; €400,000 elsewhere; €250,000 only for buildings converted to housing",
+    "stay": "No minimum stay",
+    "stayDays": 0
+   },
+   {
+    "type": "Investment",
+    "name": "Golden Visa (funds, shares or deposits)",
+    "inv": 350000,
+    "prYears": 7,
+    "open": true,
+    "note": "€350,000 in approved funds; €500,000 in deposits, bonds or listed shares",
     "stay": "No minimum stay",
     "stayDays": 0
    },
@@ -2029,7 +2093,7 @@ export const countries: Country[] = [
     "inv": 0,
     "prYears": 7,
     "open": true,
-    "note": "For people earning from clients abroad",
+    "note": "At least €3,500 a month net from clients abroad; apply at a Greek consulate (in-country applications ended in 2026)",
     "stay": "Live there",
     "stayDays": 183
    },
@@ -2039,7 +2103,7 @@ export const countries: Country[] = [
     "inv": 0,
     "prYears": 7,
     "open": true,
-    "note": "Passive income, no work in Greece",
+    "note": "About €3,500 a month passive income; no work in Greece",
     "stay": "Live there",
     "stayDays": 183
    }
@@ -2053,7 +2117,8 @@ export const countries: Country[] = [
    "permit": "Residence by investment · 5 years, renewable",
    "family": "Included",
    "market": "EU single market"
-  }
+  },
+  "routeType": "Investment"
  },
  {
   "name": "Montenegro",
