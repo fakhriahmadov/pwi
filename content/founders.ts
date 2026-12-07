@@ -3154,9 +3154,19 @@ export const countries: Country[] = [
     "inv": 470000,
     "prYears": 99,
     "open": true,
-    "note": "Property worth at least AED 2 million (about €470,000); 10-year residence",
+    "note": "For property buyers who want long-term residence for the family; no need to live there",
     "stay": "No minimum stay",
-    "stayDays": 0
+    "stayDays": 0,
+    "fee": 1250,
+    "time": "About 2–4 weeks once the documents are ready",
+    "valid": "10 years, renewable",
+    "invNote": "Property worth at least AED 2 million (about €470,000), alone or in a portfolio; mortgaged homes allowed",
+    "renew": "Still owning property of the same value",
+    "need": [
+     "Title deed with a valuation of at least AED 2 million",
+     "Medical test and Emirates ID",
+     "Health insurance"
+    ]
    },
    {
     "type": "Investment",
@@ -3164,9 +3174,19 @@ export const countries: Country[] = [
     "inv": 470000,
     "prYears": 99,
     "open": true,
-    "note": "AED 2 million in an approved fund or company capital, or a company paying AED 250,000 a year in tax",
+    "note": "For investors in UAE companies or approved funds, or owners of large tax-paying companies",
     "stay": "No minimum stay",
-    "stayDays": 0
+    "stayDays": 0,
+    "fee": 1250,
+    "time": "About 2–4 weeks once the documents are ready",
+    "valid": "10 years, renewable",
+    "invNote": "AED 2 million (about €470,000) in an approved fund or company capital, or a company paying AED 250,000 a year in tax",
+    "renew": "Investment or company still in place",
+    "need": [
+     "Bank letter or fund statement for the investment",
+     "Company documents and trade licence where relevant",
+     "Medical test and health insurance"
+    ]
    },
    {
     "type": "Self-employed",
@@ -3174,9 +3194,19 @@ export const countries: Country[] = [
     "inv": 0,
     "prYears": 99,
     "open": true,
-    "note": "5-year self-sponsored residence; a freelance permit plus a degree or about AED 360,000 a year income",
+    "note": "For freelancers and self-employed people who want to sponsor themselves without an employer",
     "stay": "Live there",
-    "stayDays": 183
+    "stayDays": 183,
+    "invNote": "None; a freelance permit plus a degree, or about AED 360,000 a year income over the last 2 years",
+    "fee": 850,
+    "time": "About 2–4 weeks",
+    "valid": "5 years, renewable",
+    "renew": "Freelance permit kept and income or degree still shown",
+    "need": [
+     "Freelance permit from the Ministry of Human Resources",
+     "Bachelor's degree or proof of AED 360,000 a year income",
+     "Medical test and health insurance"
+    ]
    },
    {
     "type": "Remote work",
@@ -3184,9 +3214,19 @@ export const countries: Country[] = [
     "inv": 0,
     "prYears": 99,
     "open": true,
-    "note": "About US$3,500 a month from an employer or own company abroad; 1 year, renewable",
+    "note": "For remote workers employed by, or owning, a company outside the UAE",
     "stay": "Live there",
-    "stayDays": 183
+    "stayDays": 183,
+    "invNote": "None; income of at least about US$3,500 a month",
+    "fee": 560,
+    "time": "About 1–2 weeks",
+    "valid": "1 year, renewable",
+    "renew": "Same remote work and income",
+    "need": [
+     "Employment contract or company ownership abroad",
+     "Last 3 months' payslips or bank statements",
+     "Health insurance valid in the UAE"
+    ]
    }
   ],
   "cost": {
@@ -3247,9 +3287,19 @@ export const countries: Country[] = [
     "inv": 6600000,
     "prYears": 0,
     "open": true,
-    "note": "S$10 million in a Singapore business with hiring targets, or S$25 million in an approved fund; permanent residence from the start",
+    "note": "For established business owners and family offices who want permanent residence from day one",
     "stay": "Live there",
-    "stayDays": 183
+    "stayDays": 183,
+    "invNote": "S$10 million (about €6.6m) in a new or expanding Singapore business with hiring targets, or S$25 million in an approved fund",
+    "time": "About 6–9 months",
+    "valid": "Permanent residence; re-entry permit for 5 years, then reviewed",
+    "renew": "Investment and hiring targets met within 5 years",
+    "pr": "Permanent residence straight away",
+    "need": [
+     "Business turnover of at least S$200 million (or family office assets of S$200 million+)",
+     "Detailed business or investment plan",
+     "Several years of entrepreneurial track record"
+    ]
    },
    {
     "type": "Talent",
@@ -3259,7 +3309,17 @@ export const countries: Country[] = [
     "open": true,
     "note": "Job offer paying at least about S$5,600 a month (more in finance), scored under the COMPASS points system; permanent residence case by case",
     "stay": "Live there",
-    "stayDays": 183
+    "stayDays": 183,
+    "invNote": "None; salary of at least S$5,600 a month (S$6,200 in finance), higher with age; rising to S$6,000 from 2027",
+    "fee": 230,
+    "time": "About 2–3 weeks online",
+    "valid": "Up to 2 years at first, then up to 3",
+    "renew": "Same job, still scoring enough under COMPASS",
+    "need": [
+     "Job offer from a Singapore employer",
+     "Enough COMPASS points (salary, qualifications, employer)",
+     "Degree or strong professional record"
+    ]
    },
    {
     "type": "Talent",
@@ -3269,7 +3329,17 @@ export const countries: Country[] = [
     "open": true,
     "note": "For top talent earning about S$30,000 a month or with outstanding achievements; 5 years, can run several companies",
     "stay": "Live there",
-    "stayDays": 183
+    "stayDays": 183,
+    "invNote": "None; salary of at least S$30,000 a month, or outstanding achievements in arts, sport, science or research",
+    "fee": 230,
+    "time": "About 4–8 weeks",
+    "valid": "5 years, renewable for 5",
+    "renew": "Salary still at the threshold over the past 5 years",
+    "need": [
+     "Salary of S$30,000 a month (last job abroad or new Singapore job)",
+     "Or proof of outstanding achievements",
+     "Lets you start, run and work for several companies at once"
+    ]
    }
   ],
   "cost": {
