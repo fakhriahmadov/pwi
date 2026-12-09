@@ -21,6 +21,8 @@ export const COUNTRY_CATEGORIES = [
   { id: "incorporation", label: "Incorporation", long: "Company formation" },
   { id: "accounting", label: "Accounting", long: "Accounting & tax" },
   { id: "immigration", label: "Immigration", long: "Migration lawyers" },
+  { id: "agency", label: "Agency", long: "Investment & startup agencies" },
+  { id: "accelerator", label: "Accelerator", long: "Accelerators & startup hubs" },
 ] as const;
 /** Site-wide Founder hub sponsors. */
 export const HUB_CATEGORIES = [
@@ -29,7 +31,7 @@ export const HUB_CATEGORIES = [
   { id: "payroll", label: "Payroll & EOR", long: "Payroll & employer of record" },
   { id: "relocation", label: "Relocation", long: "Global immigration & relocation" },
   { id: "insurance", label: "Insurance", long: "Health & startup insurance" },
-  { id: "investors", label: "Investors", long: "Accelerators & investors" },
+  { id: "investors", label: "Global accelerators", long: "Global accelerators & investors" },
   { id: "other", label: "Other", long: "Other" },
 ] as const;
 export const CATEGORIES = [...COUNTRY_CATEGORIES, ...HUB_CATEGORIES];

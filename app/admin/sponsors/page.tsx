@@ -80,7 +80,7 @@ export default async function AdminSponsors({ searchParams }: { searchParams: SP
         {missing > 0 && (
           <form action={importProspects} className="sp-import">
             <input type="hidden" name="back" value={here} />
-            <span><b>{missing} researched compan{missing === 1 ? "y is" : "ies are"} not in your list yet.</b> Incorporation, accounting and migration firms in each country, plus site-wide sponsors.</span>
+            <span><b>{missing} researched compan{missing === 1 ? "y is" : "ies are"} not in your list yet.</b> Law and accounting firms, investment and startup agencies and accelerators in each country, plus site-wide sponsors.</span>
             <button className="btn btn-dark">Add them</button>
           </form>
         )}
@@ -168,7 +168,7 @@ export default async function AdminSponsors({ searchParams }: { searchParams: SP
 
         {view === "coverage" && (
           <>
-            <p className="muted" style={{ margin: 0, fontSize: 14 }}>Each country page has three partner slots. A cell shows how many companies you have for that slot, and turns green when one has signed.</p>
+            <p className="muted" style={{ margin: 0, fontSize: 14 }}>Each country page has five partner slots: three for law and accounting firms, one for an investment or startup agency and one for an accelerator. A cell shows how many companies you have for that slot, and turns green when one has signed.</p>
             <div className="table-box">
               <table className="table sp-cov">
                 <thead><tr><th>Country</th>{COUNTRY_CATEGORIES.map((c) => <th key={c.id}>{c.long}</th>)}<th>Won</th></tr></thead>
