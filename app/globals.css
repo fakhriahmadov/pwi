@@ -1137,6 +1137,7 @@ body:has(.admin) .site-header,body:has(.admin) .site-footer{display:none}
 .sp-cat{font-size:11px;background:var(--sand-2);color:var(--ink-body)}
 .sp-c-incorporation{background:#E8EEF6;color:#27415f}.sp-c-accounting{background:#EAF3EC;color:#285a39}.sp-c-immigration{background:#F6ECE4;color:#7a4422}
 .sp-c-agency{background:#E9EAF7;color:#33367a}.sp-c-accelerator{background:#FBE9EC;color:#8a2235}
+.sp-c-privatebank,.sp-c-advisory,.sp-c-legaltax,.sp-c-trust,.sp-c-residency,.sp-c-education,.sp-c-networks,.sp-c-realestate,.sp-c-lifestyle{background:#F4ECD8;color:#6b5320}
 .sp-global{background:var(--ink);color:var(--paper);font-size:11px}
 .sp-stage-f{display:flex}
 .sp-stage{appearance:none;-webkit-appearance:none;font:inherit;font-size:12px;font-weight:600;min-height:30px;padding:0 26px 0 12px;border:0;border-radius:999px;cursor:pointer;background:var(--sand-2) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23555' stroke-width='1.5'/%3E%3C/svg%3E") no-repeat right 10px center;color:var(--ink-body)}

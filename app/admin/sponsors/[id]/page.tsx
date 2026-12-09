@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { db, dbConfigured } from "@/lib/db";
 import { currentUser } from "@/lib/accounts";
 import { AdminNav } from "../../AdminNav";
-import { STAGES, COUNTRY_CATEGORIES, HUB_CATEGORIES, PRIORITIES, NOTE_KINDS, SPONSOR_COUNTRIES, GLOBAL, categoryLabel, stageLabel, host, safeUrl } from "@/lib/sponsors";
+import { STAGES, COUNTRY_CATEGORIES, HUB_CATEGORIES, OWNER_CATEGORIES, PRIORITIES, NOTE_KINDS, SPONSOR_COUNTRIES, GLOBAL, categoryLabel, stageLabel, host, safeUrl } from "@/lib/sponsors";
 import { saveSponsor, addNote } from "../actions";
 import { DeleteSponsor } from "../DeleteSponsor";
 import { ComposeEmail } from "../ComposeEmail";
@@ -71,7 +71,8 @@ export default async function SponsorPage({ params, searchParams }: { params: Pr
               <div className="field" style={{ flex: "1 1 200px" }}><label htmlFor="f-category">Category</label>
                 <select id="f-category" name="category" className="input" defaultValue={s?.category ?? sp.category ?? "incorporation"}>
                   <optgroup label="Country pages">{COUNTRY_CATEGORIES.map((c) => <option key={c.id} value={c.id}>{c.long}</option>)}</optgroup>
-                  <optgroup label="Founder hub (site-wide)">{HUB_CATEGORIES.map((c) => <option key={c.id} value={c.id}>{c.long}</option>)}</optgroup>
+                  <optgroup label="Founder hub — startups">{HUB_CATEGORIES.map((c) => <option key={c.id} value={c.id}>{c.long}</option>)}</optgroup>
+                  <optgroup label="Founder hub — established founders">{OWNER_CATEGORIES.map((c) => <option key={c.id} value={c.id}>{c.long}</option>)}</optgroup>
                 </select></div>
             </div>
             <div className="row" style={{ ["--g" as string]: "12px" }}>

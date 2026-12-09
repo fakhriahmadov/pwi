@@ -4,7 +4,7 @@ import type { Prisma } from "@prisma/client";
 import { db, dbConfigured } from "@/lib/db";
 import { countries } from "@/content/founders";
 import { AdminNav, AdminIcon } from "../AdminNav";
-import { STAGES, CATEGORIES, COUNTRY_CATEGORIES, HUB_CATEGORIES, GLOBAL, categoryLabel, eur, host, safeUrl } from "@/lib/sponsors";
+import { STAGES, CATEGORIES, COUNTRY_CATEGORIES, HUB_CATEGORIES, OWNER_CATEGORIES, GLOBAL, categoryLabel, eur, host, safeUrl } from "@/lib/sponsors";
 import { researchMissing, researchedFirms } from "@/lib/sponsor-import";
 import { importProspects } from "./actions";
 import { StageSelect } from "./StageSelect";
@@ -82,7 +82,7 @@ export default async function AdminSponsors({ searchParams }: { searchParams: SP
         {missing > 0 && (
           <form action={importProspects} className="sp-import">
             <input type="hidden" name="back" value={here} />
-            <span><b>{missing} researched compan{missing === 1 ? "y is" : "ies are"} not in your list yet.</b> Law and accounting firms, investment and startup agencies and accelerators in each country, plus site-wide sponsors.</span>
+            <span><b>{missing} researched compan{missing === 1 ? "y is" : "ies are"} not in your list yet.</b> Law and accounting firms, agencies and accelerators in each country, plus site-wide sponsors for startup and established founders.</span>
             <button className="btn btn-dark">Add them</button>
           </form>
         )}
@@ -105,7 +105,7 @@ export default async function AdminSponsors({ searchParams }: { searchParams: SP
               <label className="sr" htmlFor="sp-c">Country</label>
               <select id="sp-c" name="country" defaultValue={country ?? ""} className="input adm-sel"><option value="">All countries</option>{countryOpts.map((c) => <option key={c} value={c}>{c === GLOBAL ? "Global (site-wide)" : c}</option>)}</select>
               <label className="sr" htmlFor="sp-k">Category</label>
-              <select id="sp-k" name="category" defaultValue={category ?? ""} className="input adm-sel"><option value="">All categories</option><optgroup label="Country pages">{COUNTRY_CATEGORIES.map((c) => <option key={c.id} value={c.id}>{c.long}</option>)}</optgroup><optgroup label="Founder hub (site-wide)">{HUB_CATEGORIES.map((c) => <option key={c.id} value={c.id}>{c.long}</option>)}</optgroup></select>
+              <select id="sp-k" name="category" defaultValue={category ?? ""} className="input adm-sel"><option value="">All categories</option><optgroup label="Country pages">{COUNTRY_CATEGORIES.map((c) => <option key={c.id} value={c.id}>{c.long}</option>)}</optgroup><optgroup label="Founder hub — startups">{HUB_CATEGORIES.map((c) => <option key={c.id} value={c.id}>{c.long}</option>)}</optgroup><optgroup label="Founder hub — established founders">{OWNER_CATEGORIES.map((c) => <option key={c.id} value={c.id}>{c.long}</option>)}</optgroup></select>
               {view === "list" && <><label className="sr" htmlFor="sp-s">Stage</label><select id="sp-s" name="stage" defaultValue={stage ?? ""} className="input adm-sel"><option value="">All stages</option>{STAGES.map((s) => <option key={s.id} value={s.id}>{s.label}</option>)}</select></>}
               <button className="btn btn-dark">Filter</button>
               {any && <Link href={`/admin/sponsors?view=${view}`} className="adm-clear">Clear</Link>}
@@ -196,9 +196,9 @@ export default async function AdminSponsors({ searchParams }: { searchParams: SP
                       </tr>
                     );
                   })}
-                  <tr className="sp-cov-g">
-                    <td><Link href={link({ view: "list", country: GLOBAL, category: undefined, stage: undefined })} className="sp-name">Founder hub (site-wide)</Link></td>
-                    <td colSpan={3}>
+                  <tr className="sp-cov-g" key="g1">
+                    <td><Link href={link({ view: "list", country: GLOBAL, category: undefined, stage: undefined })} className="sp-name">Founder hub — startups</Link></td>
+                    <td colSpan={COUNTRY_CATEGORIES.length}>
                       <div className="row" style={{ ["--g" as string]: "6px" }}>
                         {HUB_CATEGORIES.filter((k) => k.id !== "other").map((k) => {
                           const cell = all.filter((s) => s.category === k.id);
@@ -207,7 +207,20 @@ export default async function AdminSponsors({ searchParams }: { searchParams: SP
                         })}
                       </div>
                     </td>
-                    <td className="sp-num">{all.filter((s) => s.country === GLOBAL && s.stage === "won").length || "—"}</td>
+                    <td className="sp-num">{all.filter((s) => s.country === GLOBAL && HUB_CATEGORIES.some((k) => k.id === s.category) && s.stage === "won").length || "—"}</td>
+                  </tr>
+                  <tr className="sp-cov-g" key="g2">
+                    <td><Link href={link({ view: "list", country: GLOBAL, category: undefined, stage: undefined })} className="sp-name">Founder hub — established founders</Link></td>
+                    <td colSpan={COUNTRY_CATEGORIES.length}>
+                      <div className="row" style={{ ["--g" as string]: "6px" }}>
+                        {OWNER_CATEGORIES.map((k) => {
+                          const cell = all.filter((s) => s.category === k.id);
+                          const won = cell.some((s) => s.stage === "won");
+                          return <Link key={k.id} href={link({ view: "list", country: undefined, category: k.id, stage: undefined })} className={`sp-cell sp-cell-s${won ? " won" : cell.length ? "" : " none"}`}>{k.label}<small>{won ? "Signed" : `${cell.length}`}</small></Link>;
+                        })}
+                      </div>
+                    </td>
+                    <td className="sp-num">{all.filter((s) => s.country === GLOBAL && OWNER_CATEGORIES.some((k) => k.id === s.category) && s.stage === "won").length || "—"}</td>
                   </tr>
                 </tbody>
               </table>

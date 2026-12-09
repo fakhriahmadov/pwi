@@ -30,14 +30,26 @@ export const HUB_CATEGORIES = [
   { id: "formation", label: "Formation platform", long: "Multi-country formation" },
   { id: "payroll", label: "Payroll & EOR", long: "Payroll & employer of record" },
   { id: "relocation", label: "Relocation", long: "Global immigration & relocation" },
-  { id: "insurance", label: "Insurance", long: "Health & startup insurance" },
-  { id: "investors", label: "Global accelerators", long: "Global accelerators & investors" },
+  { id: "insurance", label: "Insurance", long: "Health, business & private client insurance" },
+  { id: "investors", label: "Accelerators & investors", long: "Accelerators, growth & private equity" },
   { id: "other", label: "Other", long: "Other" },
 ] as const;
-export const CATEGORIES = [...COUNTRY_CATEGORIES, ...HUB_CATEGORIES];
+/** Site-wide sponsors for founders of established and larger companies (owners, exits, family wealth). */
+export const OWNER_CATEGORIES = [
+  { id: "privatebank", label: "Private bank", long: "Private banking & wealth management" },
+  { id: "advisory", label: "M&A advisory", long: "M&A, exits & corporate finance" },
+  { id: "legaltax", label: "Law & tax", long: "International law & tax firms" },
+  { id: "trust", label: "Family office", long: "Family office, trust & fiduciary" },
+  { id: "residency", label: "Residence by investment", long: "Residence & citizenship by investment" },
+  { id: "education", label: "Executive education", long: "Business schools & executive education" },
+  { id: "networks", label: "CEO networks", long: "Founder & CEO networks" },
+  { id: "realestate", label: "Prime property", long: "Prime property & relocation" },
+  { id: "lifestyle", label: "Lifestyle", long: "Private aviation, yachts & concierge" },
+] as const;
+export const CATEGORIES = [...COUNTRY_CATEGORIES, ...HUB_CATEGORIES, ...OWNER_CATEGORIES];
 export const CATEGORY_IDS = CATEGORIES.map((c) => c.id) as string[];
 export const categoryLabel = (id: string) => CATEGORIES.find((c) => c.id === id)?.label ?? id;
-export const isHubCategory = (id: string) => HUB_CATEGORIES.some((c) => c.id === id);
+export const isHubCategory = (id: string) => HUB_CATEGORIES.some((c) => c.id === id) || OWNER_CATEGORIES.some((c) => c.id === id);
 
 export const GLOBAL = "Global";
 export const SPONSOR_COUNTRIES = [GLOBAL, ...countries.map((c) => c.name)];
