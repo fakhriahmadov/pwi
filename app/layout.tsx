@@ -9,6 +9,7 @@ import "@/styles/design-system/tokens.css";
 import "@/styles/design-system/bundle.css";
 import "./globals.css";
 import { JsonLd, organizationLd, websiteLd } from "@/lib/seo";
+import { Analytics } from "@vercel/analytics/next";
 
 // Re-render hourly so events move to "Past" without a redeploy.
 export const revalidate = 3600;
@@ -48,6 +49,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <Header next={next} />
         <main id="main">{children}</main>
         <Footer />
+        <Analytics />
       </body>
     </html>
   );
