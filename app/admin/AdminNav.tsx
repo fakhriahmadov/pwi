@@ -4,7 +4,7 @@ import { db, dbConfigured } from "@/lib/db";
 import { Suspense } from "react";
 import { AdminBusy } from "./AdminBusy";
 
-type Tab = { href: string; key: string; label: string; icon: string; count?: "news" | "registrations" | "enquiries" | "insights" };
+type Tab = { href: string; key: string; label: string; icon: string; count?: "news" | "registrations" | "enquiries" | "insights" | "sponsors" };
 const GROUPS: { title?: string; tabs: Tab[] }[] = [
   { tabs: [{ href: "/admin", key: "home", label: "Overview", icon: "home" }, { href: "/", key: "site", label: "View website", icon: "ext" }] },
   { title: "Content", tabs: [
@@ -24,6 +24,9 @@ const GROUPS: { title?: string; tabs: Tab[] }[] = [
     { href: "/admin?tab=subscribers", key: "subscribers", label: "Subscribers", icon: "users" },
     { href: "/admin/newsletter", key: "newsletter", label: "Newsletter", icon: "mail" },
     { href: "/admin?tab=accounts", key: "accounts", label: "Accounts", icon: "key" },
+  ] },
+  { title: "Partnerships", tabs: [
+    { href: "/admin/sponsors", key: "sponsors", label: "Sponsors", icon: "handshake", count: "sponsors" },
   ] },
 ];
 
@@ -46,6 +49,7 @@ const P: Record<string, string> = {
   globe: "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM3 12h18M12 3c2.5 2.5 3.5 5.5 3.5 9s-1 6.5-3.5 9c-2.5-2.5-3.5-5.5-3.5-9s1-6.5 3.5-9z",
   ext: "M14 4h6v6M20 4l-9 9M18 14v6H4V6h6",
   arrow: "M5 12h14M13 6l6 6-6 6",
+  handshake: "M3 11l4-4 4 2 3-2 3 1 4 4M3 11l3 3M21 12l-5 5a1.5 1.5 0 0 1-2.1 0L9 12.2M11 9l-3 3a1.5 1.5 0 0 0 2 2l3-2M13.5 14.5l1.5 1.5M11.5 16.5l1.5 1.5",
   user: "M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c0-4.4 3.6-8 8-8s8 3.6 8 8",
 };
 export function AdminIcon({ name, size = 18 }: { name: string; size?: number }) {
@@ -55,13 +59,14 @@ export function AdminIcon({ name, size = 18 }: { name: string; size?: number }) 
 async function counts() {
   if (!dbConfigured()) return {};
   try {
-    const [news, registrations, enquiries, insights] = await Promise.all([
+    const [news, registrations, enquiries, insights, sponsors] = await Promise.all([
       db.newsStory.count({ where: { status: "draft" } }),
       db.registration.count({ where: { OR: [{ status: { in: ["PENDING_APPROVAL", "ENQUIRY"] } }, { requestType: { not: null } }] } }),
       db.enquiry.count({ where: { handled: false } }),
       db.article.count({ where: { status: "draft" } }),
+      db.sponsor.count({ where: { nextDate: { lte: new Date(`${new Date().toISOString().slice(0, 10)}T23:59:59Z`) }, stage: { notIn: ["won", "lost"] } } }).catch(() => 0),
     ]);
-    return { news, registrations, enquiries, insights } as Record<string, number>;
+    return { news, registrations, enquiries, insights, sponsors } as Record<string, number>;
   } catch { return {}; }
 }
 

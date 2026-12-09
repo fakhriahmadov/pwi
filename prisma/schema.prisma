@@ -400,3 +400,59 @@ model RateHit {
   count   Int      @default(0)
   resetAt DateTime
 }
+
+// ---------- Sponsors (Admin → Sponsors): sourcing list and CRM for paid partner listings ----------
+/// A company we could sell a sponsorship or partner listing to (Founder hub, a country page, or a service category).
+model Sponsor {
+  id          String        @id @default(cuid())
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+  company     String
+  /// incorporation | accounting | immigration | banking | formation | payroll | relocation | insurance | investors | other
+  category    String
+  /// A Founder hub country, or "Global" for site-wide sponsors
+  country     String
+  city        String?
+  website     String?
+  contactUrl  String?
+  email       String?
+  phone       String?
+  contactName String?
+  contactRole String?
+  linkedin    String?
+  services    String?
+  /// Why they would sponsor (from research or the team)
+  why         String?
+  /// Where the company was found
+  source      String?
+  /// hub (site-wide) | country (a country page listing)
+  placement   String        @default("country")
+  /// prospect | contacted | talking | proposal | won | lost
+  stage       String        @default("prospect")
+  /// 1 high · 2 normal · 3 low
+  priority    Int           @default(2)
+  /// Expected value in euros per year
+  value       Int?
+  owner       String?
+  nextStep    String?
+  nextDate    DateTime?
+  lastContact DateTime?
+  /// Set for companies imported from the research list, so an import never adds them twice
+  seedKey     String?       @unique
+  notes       SponsorNote[]
+  @@index([stage])
+  @@index([country, category])
+}
+
+/// The history of a sponsor: notes, emails, calls, meetings and stage changes.
+model SponsorNote {
+  id        String   @id @default(cuid())
+  createdAt DateTime @default(now())
+  sponsorId String
+  sponsor   Sponsor  @relation(fields: [sponsorId], references: [id], onDelete: Cascade)
+  /// note | email | call | meeting | stage
+  kind      String   @default("note")
+  text      String
+  by        String?
+  @@index([sponsorId, createdAt])
+}
