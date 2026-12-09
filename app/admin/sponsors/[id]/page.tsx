@@ -7,6 +7,8 @@ import { AdminNav } from "../../AdminNav";
 import { STAGES, COUNTRY_CATEGORIES, HUB_CATEGORIES, PRIORITIES, NOTE_KINDS, SPONSOR_COUNTRIES, GLOBAL, categoryLabel, stageLabel, host, safeUrl } from "@/lib/sponsors";
 import { saveSponsor, addNote } from "../actions";
 import { DeleteSponsor } from "../DeleteSponsor";
+import { ComposeEmail } from "../ComposeEmail";
+import { emailKit, greetName, kb, plainCompany } from "@/lib/sponsor-email";
 
 export const metadata: Metadata = { title: "Admin — Sponsor", robots: { index: false } };
 export const dynamic = "force-dynamic";
@@ -23,6 +25,7 @@ export default async function SponsorPage({ params, searchParams }: { params: Pr
   const s = isNew ? null : await db.sponsor.findUnique({ where: { id }, include: { notes: { orderBy: { createdAt: "desc" }, take: 200 } } });
   if (!isNew && !s) notFound();
   const me = await currentUser();
+  const kit = isNew ? null : await emailKit();
   const web = safeUrl(s?.website), contact = safeUrl(s?.contactUrl), li = safeUrl(s?.linkedin);
   const F = (p: { name: string; label: string; v?: string | number | null; type?: string; ph?: string; wide?: boolean; req?: boolean }) => (
     <div className="field" style={{ flex: p.wide ? "2 1 320px" : "1 1 200px" }}>
@@ -46,7 +49,7 @@ export default async function SponsorPage({ params, searchParams }: { params: Pr
           </div>
           {s && <div className="row" style={{ ["--g" as string]: "8px" }}>
             {web && <a className="btn btn-ghost" href={web} target="_blank" rel="noopener noreferrer">Website ↗</a>}
-            {s.email && <a className="btn btn-dark" href={`mailto:${s.email}`}>Email them</a>}
+            <a className="btn btn-dark" href="#compose">Send email</a>
           </div>}
         </div>
         <AdminNav current="sponsors" />
@@ -111,6 +114,12 @@ export default async function SponsorPage({ params, searchParams }: { params: Pr
 
           {s && (
             <aside className="stack" style={{ ["--g" as string]: "16px" }}>
+              <div className="adm-panel stack" id="compose" style={{ ["--g" as string]: "12px" }}>
+                <div className="row between" style={{ alignItems: "baseline" }}><span className="adm-panel-t">Send email</span><Link href="/admin/sponsors/email" className="sp-hint">Email kit →</Link></div>
+                {!s.email && <p className="muted sp-hint" style={{ margin: 0 }}>No email address saved for {s.company} yet. Type one below; save it in the form to keep it.</p>}
+                <ComposeEmail templates={kit!.templates} files={kit!.files.map((f) => ({ id: f.id, name: f.name, size: kb(f.size) }))} back={`/admin/sponsors/${s.id}`}
+                  single={{ id: s.id, to: s.email ?? "" }} preview={{ company: plainCompany(s.company), name: greetName(s), country: s.country === GLOBAL ? "Europe and beyond" : s.country }} />
+              </div>
               <form action={addNote} className="adm-panel stack" style={{ ["--g" as string]: "12px" }}>
                 <input type="hidden" name="id" value={s.id} />
                 <span className="adm-panel-t">Log activity</span>

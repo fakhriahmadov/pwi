@@ -2,7 +2,7 @@ import { Resend } from "resend";
 import nodemailer from "nodemailer";
 import { site } from "@/content/site";
 
-type Mail = { to: string; subject: string; html: string; attachments?: { filename: string; content: Buffer }[]; headers?: Record<string, string> };
+type Mail = { to: string; subject: string; html: string; text?: string; cc?: string; bcc?: string; replyTo?: string; attachments?: { filename: string; content: Buffer }[]; headers?: Record<string, string> };
 
 /**
  * Sends the site's emails. Preferred: the institute's own Google Workspace mailbox over SMTP
@@ -18,7 +18,7 @@ export async function sendMail(m: Mail): Promise<boolean> {
     try {
       await smtp.sendMail({
         from: process.env.EMAIL_FROM || `${site.name} <${user}>`,
-        to: m.to, subject: m.subject, html: m.html, headers: m.headers,
+        to: m.to, cc: m.cc, bcc: m.bcc, replyTo: m.replyTo, subject: m.subject, html: m.html, text: m.text, headers: m.headers,
         attachments: m.attachments?.map((a) => ({ filename: a.filename, content: a.content })),
       });
     } catch (e) {
@@ -36,8 +36,12 @@ export async function sendMail(m: Mail): Promise<boolean> {
   const { error } = await resend.emails.send({
     from: process.env.EMAIL_FROM || `${site.name} <${site.email}>`,
     to: m.to,
+    ...(m.cc ? { cc: m.cc } : {}),
+    ...(m.bcc ? { bcc: m.bcc } : {}),
+    ...(m.replyTo ? { replyTo: m.replyTo } : {}),
     subject: m.subject,
     html: m.html,
+    ...(m.text ? { text: m.text } : {}),
     attachments: m.attachments,
     headers: m.headers,
   });

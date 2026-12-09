@@ -72,6 +72,8 @@ export default async function AdminSponsors({ searchParams }: { searchParams: SP
           </div>
           <div className="row" style={{ ["--g" as string]: "8px" }}>
             <a className="btn btn-ghost" href="/api/admin/export?type=sponsors">Export CSV</a>
+            <Link className="btn btn-ghost" href="/admin/sponsors/email">Email kit</Link>
+            <Link className="btn btn-dark" href={`/admin/sponsors/send?${new URLSearchParams(Object.entries({ country, category, stage, q: q || undefined }).filter(([, v]) => v) as [string, string][])}`}>{any ? "Email these" : "Email several"}</Link>
             <Link className="btn btn-red" href="/admin/sponsors/new">Add sponsor</Link>
           </div>
         </div>

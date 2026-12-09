@@ -456,3 +456,23 @@ model SponsorNote {
   by        String?
   @@index([sponsorId, createdAt])
 }
+
+/// PDFs kept for sponsor emails (sponsorship deck, media kit…). Stored in the database, 4 MB max each.
+model SponsorFile {
+  id        String   @id @default(cuid())
+  createdAt DateTime @default(now())
+  name      String
+  size      Int
+  data      Bytes
+  by        String?
+}
+
+/// Reusable sponsor email texts. {company}, {name} and {country} are filled in for each sponsor.
+model SponsorTemplate {
+  id        String   @id @default(cuid())
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  name      String
+  subject   String
+  body      String   @db.Text
+}
