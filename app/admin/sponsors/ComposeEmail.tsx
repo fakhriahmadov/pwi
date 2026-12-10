@@ -3,7 +3,7 @@ import { useState } from "react";
 import { useFormStatus } from "react-dom";
 import { sendSponsorEmail } from "./email-actions";
 
-type Tpl = { id: string; name: string; subject: string; body: string };
+type Tpl = { id: string; name: string; subject: string; body: string; audience: string[] };
 type FileRow = { id: string; name: string; size: string };
 
 function Send({ label }: { label: string }) {
@@ -15,17 +15,19 @@ function Send({ label }: { label: string }) {
  * The compose box for sponsor emails. One sponsor: To and Cc can be edited. Several: each gets its own copy,
  * with {company}, {name} and {country} filled in. The PDF is a saved one from the Email kit or a new upload.
  */
-export function ComposeEmail({ templates, files, single, back, children, preview, formId }: {
-  formId?: string; templates: Tpl[]; files: FileRow[]; back: string; children?: React.ReactNode;
-  single?: { id: string; to: string }; preview?: { company: string; name: string; country: string };
+export function ComposeEmail({ templates, files, single, back, children, preview, formId, category }: {
+  formId?: string; category?: string; templates: Tpl[]; files: FileRow[]; back: string; children?: React.ReactNode;
+  single?: { id: string; to: string }; preview?: { company: string; name: string; country: string; sender: string };
 }) {
-  const [tpl, setTpl] = useState(templates[0]?.id ?? "");
+  // Start with the template suggested for this kind of sponsor, if there is one.
+  const suggested = category ? templates.find((t) => t.audience.includes(category)) : undefined;
+  const [tpl, setTpl] = useState((suggested ?? templates[0])?.id ?? "");
   const first = templates.find((t) => t.id === tpl);
   const [subject, setSubject] = useState(first?.subject ?? "");
   const [body, setBody] = useState(first?.body ?? "");
   const [att, setAtt] = useState(files[0]?.id ?? (files.length ? "" : "none"));
   const pick = (id: string) => { setTpl(id); const t = templates.find((x) => x.id === id); if (t) { setSubject(t.subject); setBody(t.body); } };
-  const show = (t: string) => preview ? t.replace(/\{company\}/gi, preview.company).replace(/\{name\}/gi, preview.name).replace(/\{country\}/gi, preview.country) : t;
+  const show = (t: string) => preview ? t.replace(/\{company\}/gi, preview.company).replace(/\{name\}/gi, preview.name).replace(/\{country\}/gi, preview.country).replace(/^[ \t]*\{sender\}[ \t]*\n/gim, preview.sender ? `${preview.sender}\n` : "").replace(/\{sender\}/gi, preview.sender || "the Private Wealth Institute team") : t;
 
   return (
     <form id={formId} action={sendSponsorEmail} className="stack sp-compose" style={{ ["--g" as string]: "12px" }}>
@@ -43,14 +45,15 @@ export function ComposeEmail({ templates, files, single, back, children, preview
       {templates.length > 0 && (
         <div className="field"><label htmlFor="m-tpl">Template</label>
           <select id="m-tpl" className="input" value={tpl} onChange={(e) => pick(e.target.value)}>
-            {templates.map((t) => <option key={t.id} value={t.id}>{t.name}</option>)}
+            {templates.map((t) => <option key={t.id} value={t.id}>{t.name}{category && t.audience.includes(category) ? " — suggested" : ""}</option>)}
           </select></div>
       )}
       <div className="field"><label htmlFor="m-subject">Subject</label>
         <input id="m-subject" name="subject" className="input" value={subject} onChange={(e) => setSubject(e.target.value)} required maxLength={200} /></div>
       <div className="field"><label htmlFor="m-body">Message</label>
         <textarea id="m-body" name="body" className="input" rows={12} value={body} onChange={(e) => setBody(e.target.value)} required />
-        <span className="muted sp-hint">{"{company}"}, {"{name}"} and {"{country}"} are filled in for each sponsor{preview ? ` — here: ${preview.company}, ${preview.name}, ${preview.country}` : ""}.</span></div>
+        <span className="muted sp-hint">{"{company}"}, {"{name}"}, {"{country}"} and {"{sender}"} are filled in for each sponsor{preview ? ` — here: ${preview.company}, ${preview.name}, ${preview.country}${preview.sender ? `, ${preview.sender}` : ""}` : ""}.</span>
+        {/\[[^\]\n]{2,}\]/.test(subject + body) && <span className="sp-warn">Fill in the parts in [square brackets] before sending.</span>}</div>
       {preview && (subject.includes("{") || body.includes("{")) && (
         <details className="sp-preview"><summary>Preview as {preview.company} will see it</summary><p><b>{show(subject)}</b></p><p style={{ whiteSpace: "pre-wrap" }}>{show(body)}</p></details>
       )}

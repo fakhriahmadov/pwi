@@ -475,4 +475,6 @@ model SponsorTemplate {
   name      String
   subject   String
   body      String   @db.Text
+  /// Sponsor categories this template is suggested for, comma-separated (empty = any)
+  audience  String?
 }

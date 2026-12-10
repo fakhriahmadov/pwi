@@ -1,27 +1,12 @@
 import { db } from "@/lib/db";
 import { esc } from "@/lib/email";
+import { SUGGESTED } from "@/lib/sponsor-templates";
 
 export const MAX_PDF = 4 * 1024 * 1024; // Vercel accepts request bodies up to 4.5 MB
 export const MAX_BATCH = 25; // one send at a time from the mailbox; keeps each batch well inside the time limit
 
-export type Recipient = { company: string; contactName: string | null; country: string };
+export type Recipient = { company: string; contactName: string | null; country: string; sender?: string };
 
-/** The text a new installation starts with; the team edits it in the Email kit. */
-export const STARTER = {
-  name: "Founder hub partnership",
-  subject: "Partnership with the Private Wealth Institute Founder hub — {country}",
-  body: `Dear {name},
-
-I'm writing from the Private Wealth Institute. Our Founder hub helps founders choose where to incorporate and move: it compares company set-up costs, tax and founder visas across 34 countries, and each country has its own page.
-
-We're inviting a small number of trusted firms in {country} to partner with the hub, so founders who are ready to set up there are introduced to {company}.
-
-I've attached a short overview of the partnership options. Would you be open to a 20-minute call in the coming weeks?
-
-Best regards,
-Private Wealth Institute
-privatewealth.institute/founders`,
-};
 
 /** "Hawksford (Portugal)" → "Hawksford": the bracket is for our list, not for the email. */
 export const plainCompany = (c: string) => c.replace(/\s*\([^)]*\)\s*$/, "").trim() || c;
@@ -29,10 +14,13 @@ export const plainCompany = (c: string) => c.replace(/\s*\([^)]*\)\s*$/, "").tri
 export const greetName = (r: Recipient) => r.contactName?.trim() || `${plainCompany(r.company)} team`;
 
 export function fill(text: string, r: Recipient) {
+  const sender = r.sender?.trim();
   return text
+    .replace(/^[ \t]*\{sender\}[ \t]*\n/gim, sender ? `${sender}\n` : "")
     .replace(/\{company\}/gi, plainCompany(r.company))
     .replace(/\{name\}/gi, greetName(r))
-    .replace(/\{country\}/gi, r.country === "Global" ? "Europe and beyond" : r.country);
+    .replace(/\{country\}/gi, r.country === "Global" ? "Europe and beyond" : r.country)
+    .replace(/\{sender\}/gi, sender || "the Private Wealth Institute team");
 }
 
 /** Plain, personal-looking HTML: the message as written, with links made clickable. */
@@ -44,12 +32,21 @@ export function bodyHtml(text: string) {
 
 export const isPdf = (b: Buffer) => b.length > 4 && b.subarray(0, 5).toString("latin1") === "%PDF-";
 
-/** Templates for the compose box; the starter text is created the first time. */
+/** Text left in [square brackets] that still has to be filled in by hand. */
+export const unfilled = (t: string) => /\[[^\]\n]{2,}\]/.test(t);
+
+const SEL = { id: true, name: true, subject: true, body: true, audience: true } as const;
+/** Templates and saved PDFs for the compose box. An empty kit starts with the suggested templates. */
 export async function emailKit() {
-  let templates = await db.sponsorTemplate.findMany({ orderBy: { updatedAt: "desc" }, select: { id: true, name: true, subject: true, body: true } });
-  if (templates.length === 0) templates = [await db.sponsorTemplate.create({ data: STARTER, select: { id: true, name: true, subject: true, body: true } })];
+  let templates = await db.sponsorTemplate.findMany({ orderBy: { createdAt: "asc" }, select: SEL });
+  if (templates.length === 0) {
+    await db.sponsorTemplate.createMany({ data: SUGGESTED.map((t) => ({ name: t.name, subject: t.subject, body: t.body, audience: t.audience.join(",") })) });
+    templates = await db.sponsorTemplate.findMany({ orderBy: { createdAt: "asc" }, select: SEL });
+  }
+  const names = new Set(templates.map((t) => t.name));
+  const missing = SUGGESTED.filter((t) => !names.has(t.name)).length;
   const files = await db.sponsorFile.findMany({ orderBy: { createdAt: "desc" }, select: { id: true, name: true, size: true, createdAt: true } });
-  return { templates, files };
+  return { templates: templates.map((t) => ({ ...t, audience: t.audience ? t.audience.split(",").filter(Boolean) : [] })), files, missing };
 }
 
 export const kb = (n: number) => (n >= 1024 * 1024 ? `${(n / 1024 / 1024).toFixed(1)} MB` : `${Math.max(1, Math.round(n / 1024))} KB`);

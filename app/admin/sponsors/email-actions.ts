@@ -5,7 +5,9 @@ import { db } from "@/lib/db";
 import { currentUser } from "@/lib/accounts";
 import { sendMail } from "@/lib/email";
 import { stageLabel } from "@/lib/sponsors";
-import { MAX_BATCH, MAX_PDF, bodyHtml, fill, isPdf } from "@/lib/sponsor-email";
+import { MAX_BATCH, MAX_PDF, bodyHtml, fill, isPdf, unfilled } from "@/lib/sponsor-email";
+import { SUGGESTED } from "@/lib/sponsor-templates";
+import { CATEGORY_IDS } from "@/lib/sponsors";
 
 async function admin() {
   const me = await currentUser().catch(() => null);
@@ -45,6 +47,7 @@ export async function sendSponsorEmail(fd: FormData) {
   if (!ids.length) go(back, "Choose at least one sponsor.");
   if (ids.length > MAX_BATCH) go(back, `Send to at most ${MAX_BATCH} sponsors at a time.`);
   if (!subject || !body) go(back, "Write a subject and a message first.");
+  if (unfilled(subject) || unfilled(body)) go(back, "Fill in the parts in [square brackets] before sending.");
 
   // Attachment: a saved PDF, a new upload, or none.
   let file: { name: string; data: Buffer } | null = null;
@@ -68,7 +71,7 @@ export async function sendSponsorEmail(fd: FormData) {
   for (const s of sponsors) {
     const to = (toOverride || s.email || "").trim();
     if (!validEmail(to)) { noEmail++; continue; }
-    const r = { company: s.company, contactName: s.contactName, country: s.country };
+    const r = { company: s.company, contactName: s.contactName, country: s.country, sender: me.name };
     const subj = fill(subject, r), text = fill(body, r);
     const ok = await sendMail({
       to, subject: subj, text, html: bodyHtml(text),
@@ -102,7 +105,8 @@ export async function sendSponsorEmail(fd: FormData) {
 export async function saveTemplate(fd: FormData) {
   await admin();
   const id = str(fd, "id", 40);
-  const data = { name: str(fd, "name", 120) || "Untitled", subject: str(fd, "subject", 200), body: str(fd, "body", 20000) };
+  const audience = fd.getAll("audience").map(String).filter((c) => CATEGORY_IDS.includes(c)).join(",") || null;
+  const data = { name: str(fd, "name", 120) || "Untitled", subject: str(fd, "subject", 200), body: str(fd, "body", 20000), audience };
   if (!data.subject || !data.body) go("/admin/sponsors/email", "A template needs a subject and a message.");
   if (id) await db.sponsorTemplate.update({ where: { id }, data });
   else await db.sponsorTemplate.create({ data });
@@ -132,4 +136,14 @@ export async function deleteFile(fd: FormData) {
   await db.sponsorFile.deleteMany({ where: { id: str(fd, "id", 40) } });
   revalidatePath("/admin/sponsors/email");
   go("/admin/sponsors/email", "PDF deleted.");
+}
+
+/** Adds the suggested templates that are not in the Email kit yet (matched by name, so edited ones are kept). */
+export async function addSuggested() {
+  await admin();
+  const have = new Set((await db.sponsorTemplate.findMany({ select: { name: true } })).map((t) => t.name));
+  const add = SUGGESTED.filter((t) => !have.has(t.name));
+  if (add.length) await db.sponsorTemplate.createMany({ data: add.map((t) => ({ name: t.name, subject: t.subject, body: t.body, audience: t.audience.join(",") })) });
+  revalidatePath("/admin/sponsors/email");
+  go("/admin/sponsors/email", add.length ? `${add.length} suggested template${add.length === 1 ? "" : "s"} added.` : "All suggested templates are already in your kit.");
 }

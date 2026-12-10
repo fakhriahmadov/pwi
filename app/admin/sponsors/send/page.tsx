@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import type { Prisma } from "@prisma/client";
 import { db, dbConfigured } from "@/lib/db";
+import { currentUser } from "@/lib/accounts";
 import { countries } from "@/content/founders";
 import { AdminNav } from "../../AdminNav";
 import { CATEGORIES, STAGES, GLOBAL, categoryLabel, stageLabel } from "@/lib/sponsors";
@@ -29,6 +30,7 @@ export default async function SendToSponsors({ searchParams }: { searchParams: S
     db.sponsor.findMany({ where, orderBy: [{ priority: "asc" }, { country: "asc" }, { company: "asc" }], take: 300, select: { id: true, company: true, country: true, category: true, email: true, contactName: true } }),
     emailKit(),
   ]);
+  const me = await currentUser();
   const reachable = rows.filter((r) => r.email);
   const here = `/admin/sponsors/send?${new URLSearchParams(Object.entries({ country, category, stage, q: q || undefined }).filter(([, v]) => v) as [string, string][])}`;
   const countryOpts = [GLOBAL, ...countries.map((c) => c.name).sort()];
@@ -77,7 +79,7 @@ export default async function SendToSponsors({ searchParams }: { searchParams: S
           <div className="adm-panel stack" style={{ ["--g" as string]: "12px" }}>
             <span className="adm-panel-t">Message</span>
             <ComposeEmail formId="compose" templates={kit.templates} files={kit.files.map((f) => ({ id: f.id, name: f.name, size: kb(f.size) }))} back={here}
-              preview={first ? { company: plainCompany(first.company), name: greetName(first), country: first.country === GLOBAL ? "Europe and beyond" : first.country } : undefined} />
+              category={category ?? (first ? rows.find((r) => r.email)?.category : undefined)} preview={first ? { sender: me?.name || "", company: plainCompany(first.company), name: greetName(first), country: first.country === GLOBAL ? "Europe and beyond" : first.country } : undefined} />
           </div>
         </div>
       </div>

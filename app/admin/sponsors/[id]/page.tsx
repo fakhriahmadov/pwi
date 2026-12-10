@@ -119,7 +119,7 @@ export default async function SponsorPage({ params, searchParams }: { params: Pr
                 <div className="row between" style={{ alignItems: "baseline" }}><span className="adm-panel-t">Send email</span><Link href="/admin/sponsors/email" className="sp-hint">Email kit →</Link></div>
                 {!s.email && <p className="muted sp-hint" style={{ margin: 0 }}>No email address saved for {s.company} yet. Type one below; save it in the form to keep it.</p>}
                 <ComposeEmail templates={kit!.templates} files={kit!.files.map((f) => ({ id: f.id, name: f.name, size: kb(f.size) }))} back={`/admin/sponsors/${s.id}`}
-                  single={{ id: s.id, to: s.email ?? "" }} preview={{ company: plainCompany(s.company), name: greetName(s), country: s.country === GLOBAL ? "Europe and beyond" : s.country }} />
+                  single={{ id: s.id, to: s.email ?? "" }} category={s.category} preview={{ sender: me?.name || "", company: plainCompany(s.company), name: greetName(s), country: s.country === GLOBAL ? "Europe and beyond" : s.country }} />
               </div>
               <form action={addNote} className="adm-panel stack" style={{ ["--g" as string]: "12px" }}>
                 <input type="hidden" name="id" value={s.id} />
